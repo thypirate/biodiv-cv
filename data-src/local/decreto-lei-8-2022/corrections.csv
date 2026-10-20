@@ -1,0 +1,11 @@
+source_page,scientific_name,field,value,note
+32,Ochthebius (Cobalius) gorg,verbatim_name,"Ochthebius (Cobalius) gorgadensis Villastrigo,, I. (2020",name overflows the column rule in the PDF so its tail lands in the category column; rejoined as printed. GBIF matches Ochthebius gorgadensis (11887069)
+32,Ochthebius (Cobalius) gorg,scientific_name,Ochthebius (Cobalius) gorgadensis,same row; the name was cut at the column boundary
+39,Ancistrocerus atlanticus ssp. pseudatlan,verbatim_name,Ancistrocerus atlanticus ssp. pseudatlanticus (Giordani Soika, 1966),rejoined from the category column; GBIF matches the subspecies (5037514)
+39,Ancistrocerus atlanticus ssp. pseudatlan,scientific_name,Ancistrocerus atlanticus ssp. pseudatlanticus,same row
+39,Ancistrocerus contrarius ssp. contrar,verbatim_name,Ancistrocerus contrarius ssp. contrarius (Giordani Soika, 1966),rejoined from the category column; GBIF matches the subspecies (7218009)
+39,Ancistrocerus contrarius ssp. contrar,scientific_name,Ancistrocerus contrarius ssp. contrarius,same row
+40,Ancistrocerus contrarius ssp. alboqua,verbatim_name,Ancistrocerus contrarius ssp. alboquadrimaculatus (Giordani Soika, 1966),rejoined from the category column; GBIF matches the subspecies (5037337)
+40,Ancistrocerus contrarius ssp. alboqua,scientific_name,Ancistrocerus contrarius ssp. alboquadrimaculatus,same row
+40,Nomioides (Nomioides) deceptor capverd y,verbatim_name,"Nomioides (Nomioides) deceptor capverdensis (Pesenko y Pauly, 2005)",rejoined from the category column. GBIF does not hold this subspecies so it stays unmatched
+40,Nomioides (Nomioides) deceptor capverd y,scientific_name,Nomioides (Nomioides) deceptor capverdensis,same row

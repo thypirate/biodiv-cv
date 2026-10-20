@@ -18,6 +18,14 @@ COPY static ./static
 
 ENV PATH="/app/.venv/bin:$PATH"
 
+# A SQLite copy of the bundled data, for anyone who would rather query it with
+# SQL than read the JSON. Built here rather than at boot because every input is
+# already in the image: the result is deterministic, identical across replicas,
+# and read-only at runtime. Railway's filesystem is ephemeral, so a database
+# written after start would be lost on redeploy — this one never is.
+COPY db ./db
+RUN python -m db.example_seed --db /app/db/cvbio.sqlite3
+
 RUN useradd --create-home --uid 10001 app && chown -R app:app /app
 USER app
 
@@ -32,4 +40,10 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
 #
 # One process, no sidecars. The TTL cache lives in memory, so each replica warms
 # its own — scale with replicas, not with workers inside one container.
-CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
+# No --proxy-headers: it would rewrite the peer address from the *first*
+# X-Forwarded-For entry, which the client controls, leaving the rate limiter
+# unable to tell a real address from a claimed one. app/rate_limiter.py reads
+# the header itself and only believes it when the connection came from a peer
+# in CVBIO_TRUSTED_PROXIES (set that to "*" on Railway, where the container is
+# reachable only through Railway's edge).
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

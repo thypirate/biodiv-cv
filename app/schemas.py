@@ -69,8 +69,32 @@ class SpeciesSummary(BaseModel):
     source: str = "Wikipedia (CC BY-SA 4.0)"
 
 
+class NationalProtection(BaseModel):
+    """How Cape Verde's own law lists a taxon.
+
+    Deliberately separate from `ConservationStatus`: that carries GBIF's global
+    IUCN category, while this is the national list, which uses older categories
+    (R, I, LR, PA) with no modern IUCN equivalent. They disagree often, and
+    neither is derived from the other.
+    """
+
+    status: str | None = Field(None, description="Category code as the source prints it")
+    status_criteria: str | None = None
+    status_label: str | None = Field(None, description="The category as printed, in Portuguese")
+    legal_protection: str | None = Field(None, description="The instrument and annex")
+    endemism: str | None = None
+    verbatim_name: str | None = Field(None, description="The name as the source prints it")
+    dataset_id: str | None = None
+    source: str = "local checklist (see /v1/sources)"
+
+
 class SpeciesDetail(Species):
     conservation: ConservationStatus | None = None
+    national_protection: list[NationalProtection] = Field(
+        default_factory=list,
+        description="Every local listing of this taxon — a legal list, a national assessment, "
+        "or both. Separate statements, never merged.",
+    )
     summary: SpeciesSummary | None = None
     occurrence_count_cv: int | None = Field(
         None, description="GBIF occurrence records for this taxon in Cape Verde"
@@ -159,3 +183,95 @@ class Beach(BaseModel):
     island: dict[str, str]
     coordinates: Coordinates | None = None
     sand: str | None = None
+
+
+# --- local data (data-src/local, built into app/data/local by scripts) --------
+
+class LocalDataset(BaseModel):
+    """One local source document or dataset, with its provenance intact."""
+
+    dataset_id: str
+    title: str
+    publisher: str
+    url: str | None = None
+    type: Literal["checklist", "occurrence", "sampling_event", "report_extract", "legal_list"]
+    license: str
+    access: Literal["public", "on_request", "agreement"] = "public"
+    citation: str | None = None
+    temporal_coverage: str | None = None
+    retrieved_at: str | None = None
+    contact: str | None = None
+    notes: str | None = Field(
+        None, description="How the figures were read, and what was deliberately left out"
+    )
+
+
+class Measurement(Linked):
+    """An aggregate figure from a report, tied to a place, a period and a group.
+
+    Reports state counts, rates and totals rather than individual records, so
+    these are kept as measurements instead of being forced into occurrences.
+    """
+
+    measurement_id: str
+    dataset_id: str
+    event_date: str | None = Field(None, description="ISO 8601 date or interval, e.g. 2025-06/2025-10")
+    island_id: str | None = None
+    location_id: str | None = None
+    location_label: str | None = None
+    scientific_name: str | None = Field(None, description="Blank for non-taxon metrics")
+    gbif_usage_key: int | None = Field(None, description="Resolved at build time")
+    measurement_type: str
+    measurement_value: float | None = None
+    value_min: float | None = None
+    value_max: float | None = None
+    value_qualifier: Literal["exact", "approximate", "range", "less_than", "at_least"] = "exact"
+    measurement_unit: str | None = None
+    taxonomic_group: str | None = Field(None, description="As the source groups it, e.g. Líquenes")
+    is_total: bool = Field(
+        False, description="A total the source prints over other rows — never sum it with them"
+    )
+    measurement_remarks: str | None = None
+    source_section: str | None = None
+    license: str | None = None
+
+
+class ChecklistTaxon(Linked):
+    """A taxon as a local checklist or legal list states it.
+
+    The verbatim name is kept exactly as printed; resolved names and keys sit
+    beside it, never over it.
+    """
+
+    dataset_id: str
+    verbatim_name: str
+    scientific_name: str
+    authorship: str | None = None
+    rank: str | None = None
+    kingdom: str | None = None
+    family: str | None = None
+    vernacular_pt: str | None = None
+    vernacular_kea: str | None = None
+    islands: list[str] = Field(default_factory=list)
+    establishment_means: str | None = None
+    endemism: str | None = Field(None, description="cabo_verde, macaronesia, or blank if unstated")
+    national_status: str | None = Field(
+        None, description="Category code as the national list prints it (EN, VU, R, I, LR, PA, EX)"
+    )
+    national_status_label: str | None = Field(None, description="The category as printed")
+    national_status_source: str | None = None
+    status_criteria: str | None = Field(
+        None, description="IUCN criteria behind the category, where the source gives them"
+    )
+    previous_status: str | None = Field(
+        None,
+        description="An earlier assessment the same source prints alongside the current one, "
+        "e.g. the Leyens & Lobin (1996) category in Romeiras et al. (2015)",
+    )
+    legal_protection: str | None = None
+    gbif_usage_key: int | None = Field(None, description="Resolved at build time")
+    gbif_match_type: str | None = Field(None, description="EXACT, FUZZY, HIGHERRANK or NONE")
+    accepted_name: str | None = None
+    inat_taxon_id: int | None = None
+    source_section: str | None = None
+    source_page: int | None = None

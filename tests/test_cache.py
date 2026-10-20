@@ -1,77 +1,175 @@
+"""Tests for app/cache.py.
+
+There is one cache layer: `@cached_redis`, used by every `sources/` function.
+It is read-through with a stale-if-error fallback — a fresh value is served
+without touching the upstream, a stale one only when the upstream fails. These
+pin both halves, because each without the other is a different cache: without
+read-through it spares the upstream nothing, and without the fallback an
+outage becomes a 502.
+"""
+
 import asyncio
+import json
+import time
 
-from app.cache import cache_clear, cached
+import pytest
 
-
-def test_cached_dedupes_concurrent_callers():
-    calls = 0
-
-    @cached(ttl=60)
-    async def fetch(name: str) -> str:
-        nonlocal calls
-        calls += 1
-        await asyncio.sleep(0.01)
-        return name.upper()
-
-    async def run():
-        results = await asyncio.gather(*(fetch("gbif") for _ in range(10)))
-        assert results == ["GBIF"] * 10
-        # A second wave must be served entirely from the cache.
-        await fetch("gbif")
-
-    cache_clear()
-    asyncio.run(run())
-    assert calls == 1
+import app.cache as cache_module
+from app.cache import cached_redis
 
 
-def test_cached_separates_arguments():
-    calls = 0
+class FakeRedis:
+    """Stand-in for app.redis_db, which the cache module imported by name."""
 
-    @cached(ttl=60)
-    async def fetch(key: int) -> int:
-        nonlocal calls
-        calls += 1
-        return key * 2
+    def __init__(self, store=None):
+        self.store = dict(store or {})
+        self.sets = 0
 
-    async def run():
-        assert await fetch(1) == 2
-        assert await fetch(2) == 4
-        assert await fetch(1) == 2
+    async def get_cache(self, key):
+        return self.store.get(key)
 
-    cache_clear()
-    asyncio.run(run())
-    assert calls == 2
+    async def set_cache(self, key, value, ttl=None):
+        self.store[key] = value
+        self.sets += 1
+        return True
 
 
-def test_locks_are_released_after_use():
-    """Every distinct key used to leave a lock behind forever."""
-
-    @cached(ttl=60)
-    async def fetch(i: int) -> int:
-        await asyncio.sleep(0)
-        return i
-
-    async def run():
-        # Distinct keys, plus concurrent callers sharing the same key.
-        await asyncio.gather(*(fetch(i % 50) for i in range(500)))
-
-    cache_clear()
-    asyncio.run(run())
-    assert fetch.cache_locks == {}
+@pytest.fixture
+def fake_redis(monkeypatch):
+    fake = FakeRedis()
+    monkeypatch.setattr(cache_module, "get_cache", fake.get_cache)
+    monkeypatch.setattr(cache_module, "set_cache", fake.set_cache)
+    return fake
 
 
-def test_lock_released_when_upstream_fails():
-    @cached(ttl=60)
-    async def boom(i: int) -> int:
-        raise RuntimeError("upstream down")
+def run(coroutine_factory):
+    """Run a coroutine and let the fire-and-forget Redis writes finish."""
 
-    async def run():
-        for i in range(20):
-            try:
-                await boom(i)
-            except RuntimeError:
-                pass
+    async def scenario():
+        result = await coroutine_factory()
+        if cache_module._pending:
+            await asyncio.gather(*cache_module._pending)
+        return result
 
-    cache_clear()
-    asyncio.run(run())
-    assert boom.cache_locks == {}
+    return asyncio.run(scenario())
+
+
+def test_fresh_data_is_returned_and_stored(fake_redis):
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch(name):
+        calls.append(name)
+        return {"name": name}
+
+    assert run(lambda: fetch("gbif")) == {"name": "gbif"}
+    assert calls == ["gbif"]
+    assert fake_redis.sets == 1
+
+
+def test_a_warm_cache_answers_without_calling_the_upstream(fake_redis):
+    """The point of the cache: /v1/species/top fans out to dozens of calls per
+    request, so a repeat must cost nothing upstream."""
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        return {"ok": True}
+
+    run(lambda: fetch())
+    second = run(lambda: fetch())
+
+    assert second == {"ok": True}
+    assert len(calls) == 1, "the second request went to the upstream"
+
+
+def test_a_stale_entry_is_revalidated(fake_redis):
+    """Past its ttl a value is not served as-is: the upstream is asked again."""
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        return {"generation": len(calls)}
+
+    run(lambda: fetch())
+    # Age the stored entry past its freshness window.
+    key, stored = next(iter(fake_redis.store.items()))
+    entry = json.loads(stored)
+    entry["t"] = time.time() - 3600
+    fake_redis.store[key] = json.dumps(entry)
+
+    assert run(lambda: fetch()) == {"generation": 2}
+    assert len(calls) == 2
+
+
+def test_a_stale_value_is_served_when_the_upstream_fails(fake_redis):
+    attempts = []
+
+    @cached_redis(ttl=60)
+    async def flaky():
+        attempts.append(1)
+        if len(attempts) > 1:
+            raise RuntimeError("upstream is down")
+        return {"name": "gbif"}
+
+    run(lambda: flaky())
+    key, stored = next(iter(fake_redis.store.items()))
+    entry = json.loads(stored)
+    entry["t"] = time.time() - 3600
+    fake_redis.store[key] = json.dumps(entry)
+
+    assert run(lambda: flaky()) == {"name": "gbif"}
+    assert len(attempts) == 2, "it should try the upstream before falling back"
+
+
+def test_it_raises_when_the_upstream_fails_with_a_cold_cache(fake_redis):
+    @cached_redis(ttl=60)
+    async def broken():
+        raise RuntimeError("upstream is down")
+
+    with pytest.raises(RuntimeError):
+        run(lambda: broken())
+
+
+def test_an_unreachable_redis_degrades_instead_of_failing(monkeypatch):
+    """redis_db returns None/False rather than raising when Redis is absent, so
+    every call simply falls through to the upstream."""
+
+    async def no_get(key):
+        return None
+
+    async def no_set(key, value, ttl=None):
+        return False
+
+    monkeypatch.setattr(cache_module, "get_cache", no_get)
+    monkeypatch.setattr(cache_module, "set_cache", no_set)
+
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        return {"ok": True}
+
+    assert run(lambda: fetch()) == {"ok": True}
+    assert run(lambda: fetch()) == {"ok": True}
+    assert len(calls) == 2
+
+
+def test_an_entry_written_by_an_older_version_is_refetched(fake_redis):
+    """Values stored before the envelope format are not mistaken for data."""
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        return {"ok": True}
+
+    run(lambda: fetch())
+    key = next(iter(fake_redis.store))
+    fake_redis.store[key] = json.dumps({"ok": "legacy shape, no timestamp"})
+
+    assert run(lambda: fetch()) == {"ok": True}
+    assert len(calls) == 2

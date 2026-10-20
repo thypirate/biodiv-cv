@@ -338,3 +338,34 @@ def test_router_routes_get_the_default_rate_limit(client):
 def test_health_is_never_rate_limited(client):
     codes = {client.get("/health").status_code for _ in range(150)}
     assert codes == {200}
+
+
+def test_rate_limit_ignores_forwarded_headers_from_untrusted_peers(monkeypatch):
+    """X-Forwarded-For is forgeable by anyone who can reach the service, so it
+    counts for nothing unless the connection came from a trusted proxy.
+    Keying on it unconditionally let a client reset their limit with a header."""
+    from starlette.datastructures import Headers
+    from starlette.requests import Request
+
+    from app.config import settings
+    from app.rate_limiter import client_ip
+
+    def request_with(headers, client=("10.0.0.1", 0)):
+        return Request({"type": "http", "headers": Headers(headers).raw, "client": client})
+
+    spoofed = request_with({"x-forwarded-for": "1.2.3.4, 5.6.7.8, 9.9.9.9"})
+
+    monkeypatch.setattr(settings, "trusted_proxies", [])
+    assert client_ip(spoofed) == "10.0.0.1", "a forged header must not become the key"
+
+    # Behind a trusted proxy, the entry it appended is the real client.
+    monkeypatch.setattr(settings, "trusted_proxies", ["*"])
+    assert client_ip(spoofed) == "9.9.9.9"
+    assert client_ip(request_with({"x-forwarded-for": "203.0.113.5"})) == "203.0.113.5"
+    assert client_ip(request_with({})) == "10.0.0.1"
+
+    # Trust can be narrowed to the networks the proxy actually connects from.
+    monkeypatch.setattr(settings, "trusted_proxies", ["10.0.0.0/8"])
+    assert client_ip(spoofed) == "9.9.9.9"
+    monkeypatch.setattr(settings, "trusted_proxies", ["192.168.0.0/16"])
+    assert client_ip(spoofed) == "10.0.0.1"

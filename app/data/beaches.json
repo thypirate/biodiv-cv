@@ -1,457 +1,813 @@
 [
-  {
-    "id": "beach-praia-de-santa-maria",
-    "name": "Praia de Santa Maria",
-    "island": {
-      "name": "Sal",
-      "href": "/v1/islands/sal"
-    },
-    "coordinates": {
-      "latitude": 16.5914,
-      "longitude": -22.9147
-    },
-    "sand": "golden/white"
+ {
+  "id": "beach-praia-da-bahia",
+  "name": "Bahia Beach (Praia da Bahia)",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-kite-beach",
-    "name": "Kite Beach",
-    "island": {
-      "name": "Sal",
-      "href": "/v1/islands/sal"
-    },
-    "coordinates": {
-      "latitude": 16.614,
-      "longitude": 22.897
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 16.176,
+   "longitude": -22.918
   },
-  {
-    "id": "beach-ponta-preta",
-    "name": "Ponta Preta",
-    "island": {
-      "name": "Sal",
-      "href": "/v1/islands/sal"
-    },
-    "coordinates": {
-      "latitude": 16.6057,
-      "longitude": -22.9297
-    },
-    "sand": "golden"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-cabo-de-santa-maria",
+  "name": "Cabo de Santa Maria (Shipwreck Beach / Praia de Atalanta)",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-serra-negra-costa-da-fragata",
-    "name": "Serra Negra / Costa da Fragata",
-    "island": {
-      "name": "Sal",
-      "href": "/v1/islands/sal"
-    },
-    "coordinates": {
-      "latitude": 16.65,
-      "longitude": -22.88
-    },
-    "sand": "dark"
+  "coordinates": {
+   "latitude": 16.202,
+   "longitude": -22.865
   },
-  {
-    "id": "beach-praia-de-chaves",
-    "name": "Praia de Chaves",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.101,
-      "longitude": -22.92
-    },
-    "sand": "golden"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-ervatão",
+  "name": "Ervatão (Praia do Ervatão)",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-praia-de-santa-monica",
-    "name": "Praia de Santa Monica",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.003,
-      "longitude": -22.918
-    },
-    "sand": "white"
+  "coordinates": null,
+  "sand": "golden"
+ },
+ {
+  "id": "beach-varandinha",
+  "name": "Praia da Varandinha",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-cabo-de-santa-maria",
-    "name": "Cabo de Santa Maria (Shipwreck Beach / Praia de Atalanta)",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.202,
-      "longitude": -22.865
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 15.99,
+   "longitude": -22.9
   },
-  {
-    "id": "beach-praia-de-curralinho",
-    "name": "Praia de Curralinho (Carquejinha)",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.045,
-      "longitude": -22.95
-    },
-    "sand": "white"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-atalanta",
+  "name": "Praia de Atalanta",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-praia-lacação",
-    "name": "Praia da Lacação",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 15.985,
-      "longitude": -22.817
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 16.202,
+   "longitude": -22.865
   },
-  {
-    "id": "beach-praia-de-curral-velho",
-    "name": "Praia de Curral Velho",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 15.95,
-      "longitude": -22.83
-    },
-    "sand": "golden"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-cabral",
+  "name": "Praia de Cabral",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-praia-de-atalanta",
-    "name": "Praia de Atalanta",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.202,
-      "longitude": -22.865
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 16.185,
+   "longitude": -22.918
   },
-  {
-    "id": "beach-praia-de-cabral",
-    "name": "Praia de Cabral",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.185,
-      "longitude": -22.918
-    },
-    "sand": "golden"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-chaves",
+  "name": "Praia de Chaves (Praia da Chave)",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-praia-de-cruz",
-    "name": "Praia de Cruz (Praia d'Cruz)",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.189,
-      "longitude": -22.916
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 16.112,
+   "longitude": -22.917
   },
-  {
-    "id": "beach-praia-da-bahia",
-    "name": "Praia da Bahia",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.168,
-      "longitude": -22.911
-    },
-    "sand": "golden"
+  "sand": "golden/white"
+ },
+ {
+  "id": "beach-praia-de-cruz",
+  "name": "Praia de Cruz (Praia d'Cruz)",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-praia-de-estorial",
-    "name": "Praia de Estorial",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.17,
-      "longitude": -22.914
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 16.177,
+   "longitude": -22.918
   },
-  {
-    "id": "beach-varandinha",
-    "name": "Varandinha",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.04,
-      "longitude": -22.9
-    },
-    "sand": "golden"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-curral-velho",
+  "name": "Praia de Curral Velho",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-ervatão",
-    "name": "Ervatão",
-    "island": {
-      "name": "Boa Vista",
-      "href": "/v1/islands/boa-vista"
-    },
-    "coordinates": {
-      "latitude": 16.04,
-      "longitude": -22.69
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 15.955,
+   "longitude": -22.83
   },
-  {
-    "id": "beach-praia-do-tarrafal",
-    "name": "Praia do Tarrafal",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 15.2837,
-      "longitude": -23.752
-    },
-    "sand": "golden"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-curralinho",
+  "name": "Praia de Curralinho (Carquejinha)",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-quebra-canela",
-    "name": "Quebra Canela (Kebra Canela)",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 14.904,
-      "longitude": -23.517
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 15.976,
+   "longitude": -22.855
   },
-  {
-    "id": "beach-praianha",
-    "name": "Praianha",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 14.904,
-      "longitude": -23.511
-    },
-    "sand": "golden"
+  "sand": "white"
+ },
+ {
+  "id": "beach-praia-de-estorial",
+  "name": "Praia de Estoril",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-praia-de-sao-francisco",
-    "name": "Praia de São Francisco",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 14.975,
-      "longitude": -23.461
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 16.174,
+   "longitude": -22.917
   },
-  {
-    "id": "beach-praia-baixo",
-    "name": "Praia Baixo",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 15.062,
-      "longitude": -23.473
-    },
-    "sand": "dark/black volcanic"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-lacação",
+  "name": "Praia de Lacação",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-ribeira-da-prata",
-    "name": "Ribeira da Prata",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 15.233,
-      "longitude": -23.743
-    },
-    "sand": "dark/black volcanic"
+  "coordinates": {
+   "latitude": 15.972,
+   "longitude": -22.845
   },
-  {
-    "id": "beach-praia-da-gamboa",
-    "name": "Praia da Gamboa",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 14.914,
-      "longitude": -23.509
-    },
-    "sand": "golden"
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-santa-monica",
+  "name": "Praia de Santa Mónica (Santa Monica)",
+  "island": {
+   "name": "Boa Vista",
+   "href": "/v1/islands/boa-vista"
   },
-  {
-    "id": "beach-aguas-belas",
-    "name": "Águas Belas",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 15.139,
-      "longitude": -23.761
-    },
-    "sand": "-"
+  "coordinates": {
+   "latitude": 15.9778,
+   "longitude": -22.8319
   },
-  {
-    "id": "beach-praia-de-mague",
-    "name": "Praia de Mague",
-    "island": {
-      "name": "Santiago",
-      "href": "/v1/islands/santiago"
-    },
-    "coordinates": {
-      "latitude": 15.092,
-      "longitude": -23.491
-    },
-    "sand": "dark"
+  "sand": "white"
+ },
+ {
+  "id": "beach-faja-dagua",
+  "name": "Fajã d'Água",
+  "island": {
+   "name": "Brava",
+   "href": "/v1/islands/brava"
   },
-  {
-    "id": "beach-praia-de-laginha",
-    "name": "Praia de Laginha",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.896,
-      "longitude": -24.992
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 14.863,
+   "longitude": -24.755
   },
-  {
-    "id": "beach-baia-das-gatas",
-    "name": "Baia das Gatas",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.903,
-      "longitude": -24.904
-    },
-    "sand": "golden"
+  "sand": "rock pools + small beach"
+ },
+ {
+  "id": "beach-faja",
+  "name": "Fajã",
+  "island": {
+   "name": "Fogo",
+   "href": "/v1/islands/fogo"
   },
-  {
-    "id": "beach-praia-grande",
-    "name": "Praia Grande",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.863,
-      "longitude": -24.876
-    },
-    "sand": "golden"
+  "coordinates": null,
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-ladrao",
+  "name": "Ladrão",
+  "island": {
+   "name": "Fogo",
+   "href": "/v1/islands/fogo"
   },
-  {
-    "id": "beach-praia-de-sao-pedro",
-    "name": "Praia de São Pedro",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.827,
-      "longitude": -25.066
-    },
-    "sand": "golden"
+  "coordinates": null,
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-ponta-da-salina",
+  "name": "Ponta da Salina (Praia de Salina)",
+  "island": {
+   "name": "Fogo",
+   "href": "/v1/islands/fogo"
   },
-  {
-    "id": "beach-praia-dos-flamengos",
-    "name": "Praia dos Flamengos (Praia de Flamengo)",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.807,
-      "longitude": -25.045
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 15.03,
+   "longitude": -24.33
   },
-  {
-    "id": "beach-salamansa",
-    "name": "Salamansa",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.905,
-      "longitude": -24.944
-    },
-    "sand": "golden"
+  "sand": "volcanic rock + natural pools"
+ },
+ {
+  "id": "beach-praia-de-bocarrom",
+  "name": "Praia de Bocarrom",
+  "island": {
+   "name": "Fogo",
+   "href": "/v1/islands/fogo"
   },
-  {
-    "id": "beach-praia-da-calheta-grande",
-    "name": "Praia da Calheta Grande",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.792,
-      "longitude": -24.949
-    },
-    "sand": "golden"
+  "coordinates": {
+   "latitude": 14.894,
+   "longitude": -24.498
   },
-  {
-    "id": "beach-sandy-beach",
-    "name": "Sandy Beach",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.813,
-      "longitude": -24.871
-    },
-    "sand": "golden"
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-praia-fonte-bila",
+  "name": "Praia de Fonte Bila (Fonte de Vila / Praia Bila)",
+  "island": {
+   "name": "Fogo",
+   "href": "/v1/islands/fogo"
   },
-  {
-    "id": "beach-jon-debra-beach",
-    "name": "Jon Debra Beach",
-    "island": {
-      "name": "São Vicente",
-      "href": "/v1/islands/sao-vicente"
-    },
-    "coordinates": {
-      "latitude": 16.916,
-      "longitude": -24.966
-    },
-    "sand": "dark"
-  }
+  "coordinates": {
+   "latitude": 14.895,
+   "longitude": -24.497
+  },
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-praia-de-nossa-senhora",
+  "name": "Praia de Nossa Senhora",
+  "island": {
+   "name": "Fogo",
+   "href": "/v1/islands/fogo"
+  },
+  "coordinates": {
+   "latitude": 14.9,
+   "longitude": -24.498
+  },
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-praia-do-porto-de-vale-dos-cavaleiros",
+  "name": "Praia do Porto de Vale dos Cavaleiros",
+  "island": {
+   "name": "Fogo",
+   "href": "/v1/islands/fogo"
+  },
+  "coordinates": {
+   "latitude": 14.9,
+   "longitude": -24.5
+  },
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-bitxe-rotxa",
+  "name": "Bitxe Rotxa (Bitche Rocha)",
+  "island": {
+   "name": "Maio",
+   "href": "/v1/islands/maio"
+  },
+  "coordinates": {
+   "latitude": 15.138,
+   "longitude": -23.211
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-porto-ingles",
+  "name": "Porto Inglês",
+  "island": {
+   "name": "Maio",
+   "href": "/v1/islands/maio"
+  },
+  "coordinates": {
+   "latitude": 15.138,
+   "longitude": -23.211
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-preta",
+  "name": "Praia Preta",
+  "island": {
+   "name": "Maio",
+   "href": "/v1/islands/maio"
+  },
+  "coordinates": null,
+  "sand": "dark/black"
+ },
+ {
+  "id": "beach-praia-de-boca-ribeira",
+  "name": "Praia de Boca Ribeira",
+  "island": {
+   "name": "Maio",
+   "href": "/v1/islands/maio"
+  },
+  "coordinates": {
+   "latitude": 15.236,
+   "longitude": -23.094
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-santana",
+  "name": "Praia de Santana (Baía de Santana)",
+  "island": {
+   "name": "Maio",
+   "href": "/v1/islands/maio"
+  },
+  "coordinates": {
+   "latitude": 15.2,
+   "longitude": -23.13
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-do-morro",
+  "name": "Praia do Morro",
+  "island": {
+   "name": "Maio",
+   "href": "/v1/islands/maio"
+  },
+  "coordinates": {
+   "latitude": 15.2,
+   "longitude": -23.18
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praiona",
+  "name": "Praiona (Praia Gonçalo)",
+  "island": {
+   "name": "Maio",
+   "href": "/v1/islands/maio"
+  },
+  "coordinates": null,
+  "sand": "golden"
+ },
+ {
+  "id": "beach-kite-beach",
+  "name": "Kite Beach",
+  "island": {
+   "name": "Sal",
+   "href": "/v1/islands/sal"
+  },
+  "coordinates": {
+   "latitude": 16.599,
+   "longitude": -22.904
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-ponta-preta",
+  "name": "Ponta Preta",
+  "island": {
+   "name": "Sal",
+   "href": "/v1/islands/sal"
+  },
+  "coordinates": {
+   "latitude": 16.6057,
+   "longitude": -22.9297
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-santa-maria",
+  "name": "Praia de Santa Maria",
+  "island": {
+   "name": "Sal",
+   "href": "/v1/islands/sal"
+  },
+  "coordinates": {
+   "latitude": 16.5914,
+   "longitude": -22.9147
+  },
+  "sand": "golden/white"
+ },
+ {
+  "id": "beach-praia-do-porto-antigo",
+  "name": "Praia do Porto Antigo",
+  "island": {
+   "name": "Sal",
+   "href": "/v1/islands/sal"
+  },
+  "coordinates": {
+   "latitude": 16.599,
+   "longitude": -22.904
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-serra-negra-costa-da-fragata",
+  "name": "Serra Negra / Costa da Fragata",
+  "island": {
+   "name": "Sal",
+   "href": "/v1/islands/sal"
+  },
+  "coordinates": {
+   "latitude": 16.64,
+   "longitude": -22.885
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-baixo",
+  "name": "Praia Baixo",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": {
+   "latitude": 15.03,
+   "longitude": -23.545
+  },
+  "sand": "dark/black volcanic"
+ },
+ {
+  "id": "beach-praia-da-gamboa",
+  "name": "Praia da Gamboa (Chã de Areia)",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": {
+   "latitude": 14.915,
+   "longitude": -23.509
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-mague",
+  "name": "Praia de Mague",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": {
+   "latitude": 15.092,
+   "longitude": -23.491
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-de-sao-francisco",
+  "name": "Praia de São Francisco",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": {
+   "latitude": 14.93,
+   "longitude": -23.47
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praianha",
+  "name": "Prainha",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": {
+   "latitude": 14.9055,
+   "longitude": -23.512
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-quebra-canela",
+  "name": "Quebra Canela (Kebra Kanela)",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": {
+   "latitude": 14.9041,
+   "longitude": -23.5171
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-ribeira-da-prata",
+  "name": "Ribeira da Prata (Silver Beach)",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": {
+   "latitude": 15.229,
+   "longitude": -23.745
+  },
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-praia-do-tarrafal-santiago",
+  "name": "Tarrafal Beach (Praia de Tarrafal)",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": {
+   "latitude": 15.2837,
+   "longitude": -23.7602
+  },
+  "sand": "light/golden (sheltered bay)"
+ },
+ {
+  "id": "beach-aguas-belas",
+  "name": "Águas Belas",
+  "island": {
+   "name": "Santiago",
+   "href": "/v1/islands/santiago"
+  },
+  "coordinates": null,
+  "sand": "—"
+ },
+ {
+  "id": "beach-praia-da-ponta-do-sol",
+  "name": "Praia da Ponta do Sol",
+  "island": {
+   "name": "Santo Antão",
+   "href": "/v1/islands/santo-antao"
+  },
+  "coordinates": {
+   "latitude": 17.202,
+   "longitude": -25.093
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-de-sinagoga",
+  "name": "Praia de Sinagoga",
+  "island": {
+   "name": "Santo Antão",
+   "href": "/v1/islands/santo-antao"
+  },
+  "coordinates": {
+   "latitude": 17.19,
+   "longitude": -25.075
+  },
+  "sand": "light/pale"
+ },
+ {
+  "id": "beach-praia-do-frances-santo-antao",
+  "name": "Praia do Francês",
+  "island": {
+   "name": "Santo Antão",
+   "href": "/v1/islands/santo-antao"
+  },
+  "coordinates": {
+   "latitude": 16.959,
+   "longitude": -25.31
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-do-topo",
+  "name": "Praia do Topo",
+  "island": {
+   "name": "Santo Antão",
+   "href": "/v1/islands/santo-antao"
+  },
+  "coordinates": {
+   "latitude": 17.017,
+   "longitude": -25.067
+  },
+  "sand": "—"
+ },
+ {
+  "id": "beach-praia-do-tarrafal",
+  "name": "Tarrafal de Monte Trigo (Praia do Tarrafal)",
+  "island": {
+   "name": "Santo Antão",
+   "href": "/v1/islands/santo-antao"
+  },
+  "coordinates": {
+   "latitude": 16.959,
+   "longitude": -25.31
+  },
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-d-botxe-de-rotcha",
+  "name": "D'Botxe de Rotcha (D'Botche de Rotcha)",
+  "island": {
+   "name": "São Nicolau",
+   "href": "/v1/islands/sao-nicolau"
+  },
+  "coordinates": null,
+  "sand": "pebbles/stones"
+ },
+ {
+  "id": "beach-juncalinho",
+  "name": "Juncalinho",
+  "island": {
+   "name": "São Nicolau",
+   "href": "/v1/islands/sao-nicolau"
+  },
+  "coordinates": {
+   "latitude": 16.613,
+   "longitude": -24.132
+  },
+  "sand": "volcanic rock + natural pools"
+ },
+ {
+  "id": "beach-praia-branca",
+  "name": "Praia Branca",
+  "island": {
+   "name": "São Nicolau",
+   "href": "/v1/islands/sao-nicolau"
+  },
+  "coordinates": {
+   "latitude": 16.642,
+   "longitude": -24.386
+  },
+  "sand": "—"
+ },
+ {
+  "id": "beach-praia-da-luz",
+  "name": "Praia da Luz",
+  "island": {
+   "name": "São Nicolau",
+   "href": "/v1/islands/sao-nicolau"
+  },
+  "coordinates": {
+   "latitude": 16.58,
+   "longitude": -24.373
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-do-barril",
+  "name": "Praia do Barril (Barril Beach)",
+  "island": {
+   "name": "São Nicolau",
+   "href": "/v1/islands/sao-nicolau"
+  },
+  "coordinates": {
+   "latitude": 16.6,
+   "longitude": -24.37
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-do-forçado",
+  "name": "Praia do Forçado",
+  "island": {
+   "name": "São Nicolau",
+   "href": "/v1/islands/sao-nicolau"
+  },
+  "coordinates": {
+   "latitude": 16.54,
+   "longitude": -24.29
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-do-frances-sao-nicolau",
+  "name": "Praia do Francês",
+  "island": {
+   "name": "São Nicolau",
+   "href": "/v1/islands/sao-nicolau"
+  },
+  "coordinates": {
+   "latitude": 16.594,
+   "longitude": -24.4
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-do-tarrafal-de-sao-nicolau",
+  "name": "Praia do Tarrafal de São Nicolau",
+  "island": {
+   "name": "São Nicolau",
+   "href": "/v1/islands/sao-nicolau"
+  },
+  "coordinates": {
+   "latitude": 16.566,
+   "longitude": -24.357
+  },
+  "sand": "black volcanic"
+ },
+ {
+  "id": "beach-baia-das-gatas",
+  "name": "Baía das Gatas",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.903,
+   "longitude": -24.91
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-jon-debra-beach",
+  "name": "Jon Debra Beach",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.916,
+   "longitude": -24.966
+  },
+  "sand": "dark"
+ },
+ {
+  "id": "beach-praia-grande",
+  "name": "Praia Grande",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.847,
+   "longitude": -24.868
+  },
+  "sand": "white"
+ },
+ {
+  "id": "beach-praia-da-calheta-grande",
+  "name": "Praia da Calheta Grande",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.792,
+   "longitude": -24.949
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-de-laginha",
+  "name": "Praia da Laginha",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.8953,
+   "longitude": -24.992
+  },
+  "sand": "golden/white"
+ },
+ {
+  "id": "beach-praia-de-sao-pedro",
+  "name": "Praia de São Pedro",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.824,
+   "longitude": -25.06
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-praia-dos-flamengos",
+  "name": "Praia dos Flamengos (Praia de Flamengo)",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.807,
+   "longitude": -25.045
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-salamansa",
+  "name": "Salamansa",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.9,
+   "longitude": -24.97
+  },
+  "sand": "golden"
+ },
+ {
+  "id": "beach-sandy-beach",
+  "name": "Sandy Beach",
+  "island": {
+   "name": "São Vicente",
+   "href": "/v1/islands/sao-vicente"
+  },
+  "coordinates": {
+   "latitude": 16.813,
+   "longitude": -24.871
+  },
+  "sand": "golden"
+ }
 ]

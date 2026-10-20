@@ -1,0 +1,29 @@
+# Controlled vocabulary for measurements.csv `measurement_type`.
+# Kept in one file so names cannot drift between datasets. The build script
+# refuses to write a seed containing a type that is not listed here.
+#
+# Sea-turtle monitoring
+nest_count
+nesting_female_count
+individuals_tagged_new
+individuals_recaptured
+nests_relocated_to_hatchery
+eggs_relocated_to_hatchery
+hatchlings_released
+hatching_success
+poaching_cases
+poaching_mortality_rate
+individuals_rescued
+proportion_injured
+carcasses_removed
+beach_length_monitored
+marine_litter_removed
+visitor_count
+#
+# National statistics and reports
+species_count
+endemic_species_count
+endemic_genus_count
+threatened_species_count
+proportion_threatened
+protected_area_extent

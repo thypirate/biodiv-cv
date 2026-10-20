@@ -8,7 +8,7 @@ from app.schemas import Link
 if TYPE_CHECKING:  # pragma: no cover
     from fastapi import Request
 
-    from app.schemas import Occurrence
+    from app.schemas import ChecklistTaxon, Measurement, Occurrence
 
 
 def species_links(key: int | None, canonical_name: str | None = None) -> dict[str, Link]:
@@ -30,6 +30,10 @@ def species_links(key: int | None, canonical_name: str | None = None) -> dict[st
         query = urlencode({"scientific_name": canonical_name})
         links["observations"] = Link(
             href=f"/v1/observations?{query}", title="Community observations"
+        )
+        links["measurements"] = Link(
+            href=f"/v1/measurements?{urlencode({'species': canonical_name})}",
+            title="Figures reported for this taxon in Cape Verde",
         )
     return links
 
@@ -74,4 +78,49 @@ def page_links(
         links["prev"] = Link(href=at(max(0, offset - limit)), title="Previous page")
     if total is None or offset + limit < total:
         links["next"] = Link(href=at(offset + limit), title="Next page")
+    return links
+
+
+def measurement_links(measurement: "Measurement") -> dict[str, Link]:
+    """A figure points at the place it describes and the taxon it counts."""
+    links: dict[str, Link] = {
+        "self": Link(
+            href=f"/v1/measurements/{measurement.measurement_id}", title="This measurement"
+        ),
+        "dataset": Link(href="/v1/sources", title="Provenance of every source"),
+    }
+    if measurement.island_id:
+        links["island"] = Link(href=f"/v1/islands/{measurement.island_id}", title="Island")
+    if measurement.location_id:
+        prefix = "/v1/beaches" if measurement.location_id.startswith("beach-") else "/v1/protected-areas"
+        links["location"] = Link(href=f"{prefix}/{measurement.location_id}", title="Site")
+    if measurement.gbif_usage_key:
+        links["species"] = Link(
+            href=f"/v1/species/{measurement.gbif_usage_key}", title="Species profile"
+        )
+    if measurement.scientific_name:
+        query = urlencode({"species": measurement.scientific_name})
+        links["species_measurements"] = Link(
+            href=f"/v1/measurements?{query}", title="Other figures for this taxon"
+        )
+    return links
+
+
+def checklist_links(taxon: "ChecklistTaxon") -> dict[str, Link]:
+    """A listed taxon points at its species profile and what is recorded of it."""
+    links: dict[str, Link] = {"dataset": Link(href="/v1/sources", title="Provenance of every source")}
+    key = taxon.gbif_usage_key
+    if key:
+        links["species"] = Link(href=f"/v1/species/{key}", title="Species profile")
+        links["conservation"] = Link(
+            href=f"/v1/species/{key}/conservation", title="Global IUCN Red List status"
+        )
+        links["occurrences"] = Link(
+            href=f"/v1/occurrences?taxon_key={key}", title="Records of this taxon in Cape Verde"
+        )
+    else:
+        query = urlencode({"name": taxon.scientific_name})
+        links["species"] = Link(
+            href=f"/v1/species/resolve?{query}", title="Resolve this name to a species"
+        )
     return links

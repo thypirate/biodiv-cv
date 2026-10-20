@@ -13,5 +13,23 @@ wheels/
 .env
 .pytest_cache/
 
+# Generated SQLite local dataset (rebuild with `uv run python -m db.example_seed`)
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Local-only scripts. The build pipeline documented in CLAUDE.md is tracked;
+# `scripts/*` rather than `scripts/` because git cannot re-include a file whose
+# parent directory is excluded. Keeps scripts/.cache and __pycache__ ignored.
+scripts/*
+!scripts/refresh_protected_areas.py
+!scripts/build_local_seed.py
+!scripts/extract_decreto_8_2022.py
+!scripts/extract_ine_2016.py
+!scripts/extract_romeiras_2015.py
 
 .DS_Store
+
+# Working notes, not part of the published repo. Move to docs/ if a proposal
+# in here becomes a decision worth versioning.
+scratchpad.md

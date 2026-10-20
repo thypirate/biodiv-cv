@@ -1,0 +1,95 @@
+dataset_id,verbatim_name,scientific_name,authorship,rank,kingdom,family,vernacular_pt,vernacular_kea,islands,establishment_means,endemism,national_status,national_status_label,national_status_source,status_criteria,previous_status,legal_protection,source_section,source_page
+romeiras-2015,Aeonium gorgoneum J.A.Schmidt,Aeonium gorgoneum,J.A.Schmidt,species,Plantae,Crassulaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iii)+2ab(ii,iii)",LR,,Table 1,5
+romeiras-2015,Aristida cardosoi Cout.,Aristida cardosoi,Cout.,species,Plantae,Poaceae,,,,native,cabo_verde,NT,NT,romeiras-2015,,NE,,Table 1,5
+romeiras-2015,Artemisia gorgonum Webb,Artemisia gorgonum,Webb,species,Plantae,Asteraceae,,,,native,cabo_verde,VU,VU,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",VU,,Table 1,5
+romeiras-2015,Asparagus squarrosus J.A.Schmidt,Asparagus squarrosus,J.A.Schmidt,species,Plantae,Asparagaceae,,,,native,cabo_verde,NT,NT,romeiras-2015,,LR,,Table 1,5
+romeiras-2015,Asteriscus daltonii (Webb) Walp. subsp. daltonii,Asteriscus daltonii subsp. daltonii,(Webb) Walp.,species,Plantae,Asteraceae,,,,native,cabo_verde,EN,EN,romeiras-2015,D,EN,,Table 1,5
+romeiras-2015,Asteriscus daltonii (Webb) Walp. subsp. vogelii (Webb) Greuter,Asteriscus daltonii subsp. vogelii,(Webb) Walp. (Webb) Greuter,species,Plantae,Asteraceae,,,,native,cabo_verde,NT,NT,romeiras-2015,,LR,,Table 1,5
+romeiras-2015,Asteriscus smithii (Webb) Walp.,Asteriscus smithii,(Webb) Walp.,species,Plantae,Asteraceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(iii)+2ab(iii),EN,,Table 1,5
+romeiras-2015,Brachiaria lata (Schumach.) C.E.Hubb. subsp. caboverdeana Conert & C.Köhler,Brachiaria lata subsp. caboverdeana,(Schumach.) C.E.Hubb. Conert & C.Köhler,species,Plantae,Poaceae,,,,native,cabo_verde,VU,VU,romeiras-2015,B1ab(iii)+2ab(iii),VU,,Table 1,5
+romeiras-2015,Campanula bravensis (Bolle) A.Chev.,Campanula bravensis,(Bolle) A.Chev.,species,Plantae,Campanulaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",LR,,Table 1,5
+romeiras-2015,Campanula jacobaea C.Sm. ex Webb,Campanula jacobaea,C.Sm. ex Webb,species,Plantae,Campanulaceae,,,,native,cabo_verde,VU,VU,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,5
+romeiras-2015,Campylanthus glaber Benth. subsp. glaber,Campylanthus glaber subsp. glaber,Benth.,species,Plantae,Plantaginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),VU,,Table 1,5
+romeiras-2015,"Campylanthus glaber Benth. subsp. spathulatus (A.Chev.) Brochmann, N.Kilian, Lobin & Rustan",Campylanthus glaber subsp. spathulatus,"Benth. (A.Chev.) Brochmann, N.Kilian, Lobin & Rustan",species,Plantae,Plantaginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii); D,NE,,Table 1,5
+romeiras-2015,Carex antoniensis A.Chev.,Carex antoniensis,A.Chev.,species,Plantae,Cyperaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii); D,CR,,Table 1,5
+romeiras-2015,Carex paniculata L. subsp. hansenii Lewej. & Lobin,Carex paniculata subsp. hansenii,L. Lewej. & Lobin,subspecies,Plantae,Cyperaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii); D,CR,,Table 1,5
+romeiras-2015,"Centaurium tenuiﬂorum (Hoffmanns. & Link) Fritsch subsp. viridense (Bolle) O.Erikss., A.Hansen & Sunding",Centaurium tenuiﬂorum subsp. viridense,"(Hoffmanns. & Link) Fritsch (Bolle) O.Erikss., A.Hansen & Sunding",species,Plantae,Gentianaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,D,NE,,Table 1,5
+romeiras-2015,Conyza feae (Beg.) Wild,Conyza feae,(Beg.) Wild,species,Plantae,Asteraceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",EN,,Table 1,5
+romeiras-2015,Conyza pannosa Webb,Conyza pannosa,Webb,species,Plantae,Asteraceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",EN,,Table 1,5
+romeiras-2015,Conyza schlechtendalii Bolle,Conyza schlechtendalii,Bolle,species,Plantae,Asteraceae,,,,native,cabo_verde,CR,CR,romeiras-2015,D,CR,,Table 1,5
+romeiras-2015,Conyza varia (Webb) Wild,Conyza varia,(Webb) Wild,species,Plantae,Asteraceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",EN,,Table 1,5
+romeiras-2015,Cynanchum daltonii (Decne. ex Webb) Liede & Meve,Cynanchum daltonii,(Decne. ex Webb) Liede & Meve,species,Plantae,Apocynaceae,,,,native,cabo_verde,LC,LC,romeiras-2015,None,NE,,Table 1,5
+romeiras-2015,Diplotaxis antoniensis Rustan,Diplotaxis antoniensis,Rustan,species,Plantae,Brassicaceae,,,,native,cabo_verde,VU,VU,romeiras-2015,D1+2,NE,,Table 1,5
+romeiras-2015,Diplotaxis glauca (Schmidt) O.E.Schulz,Diplotaxis glauca,(Schmidt) O.E.Schulz,species,Plantae,Brassicaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,D,VU,,Table 1,5
+romeiras-2015,Diplotaxis gorgadensis Rustan subsp. brochmannii Rustan,Diplotaxis gorgadensis subsp. brochmannii,Rustan Rustan,species,Plantae,Brassicaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii),VU,,Table 1,5
+romeiras-2015,Diplotaxis gorgadensis Rustan subsp. gorgadensis,Diplotaxis gorgadensis subsp. gorgadensis,Rustan,species,Plantae,Brassicaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,5
+romeiras-2015,Diplotaxis gracilis (Webb) O.E.Schulz,Diplotaxis gracilis,(Webb) O.E.Schulz,species,Plantae,Brassicaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(iii)+2ab(iii),VU,,Table 1,5
+romeiras-2015,Diplotaxis hirta (A.Chev.) Rustan & L.Borgen,Diplotaxis hirta,(A.Chev.) Rustan & L.Borgen,species,Plantae,Brassicaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,5
+romeiras-2015,Diplotaxis sundingii Rustan,Diplotaxis sundingii,Rustan,species,Plantae,Brassicaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii),R,,Table 1,5
+romeiras-2015,Diplotaxis varia Rustan,Diplotaxis varia,Rustan,species,Plantae,Brassicaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),I,,Table 1,5
+romeiras-2015,Diplotaxis vogelli (Webb) Cout.,Diplotaxis vogelli,(Webb) Cout.,species,Plantae,Brassicaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii),I,,Table 1,5
+romeiras-2015,Dracaena draco (L.) L. subsp. caboverdeana Marrero Rodr. & R.S.Almeida,Dracaena draco subsp. caboverdeana,(L.) L. Marrero Rodr. & R.S.Almeida,subspecies,Plantae,Asparagaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,"B1ab(ii,iv)",NE,,Table 1,5
+romeiras-2015,Dryopteris gorgonea J.P.Roux,Dryopteris gorgonea,J.P.Roux,species,Plantae,Polypodiaceae,,,,native,cabo_verde,DD,DD,romeiras-2015,,NE,,Table 1,5
+romeiras-2015,Echium hypertropicum Webb,Echium hypertropicum,Webb,species,Plantae,Boraginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),EN,,Table 1,5
+romeiras-2015,Echium stenosiphon Webb subsp. glabrescens (Pett.) Romeiras & Maria C.Duarte,Echium stenosiphon subsp. glabrescens,Webb (Pett.) Romeiras & Maria C.Duarte,subspecies,Plantae,Boraginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),LR,,Table 1,6
+romeiras-2015,Echium stenosiphon Webb subsp. lindbergii (Pett.) Bramwell,Echium stenosiphon subsp. lindbergii,Webb (Pett.) Bramwell,subspecies,Plantae,Boraginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),I,,Table 1,6
+romeiras-2015,Echium stenosiphon Webb subsp. stenosiphon,Echium stenosiphon subsp. stenosiphon,Webb,subspecies,Plantae,Boraginaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii),VU,,Table 1,6
+romeiras-2015,Echium vulcanorum A.Chev.,Echium vulcanorum,A.Chev.,species,Plantae,Boraginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),EN,,Table 1,6
+romeiras-2015,Eragrostis conertii Lobin,Eragrostis conertii,Lobin,species,Plantae,Poaceae,,,,native,cabo_verde,DD,DD,romeiras-2015,,R,,Table 1,6
+romeiras-2015,Erysimum caboverdeanum (A.Chev.) Sunding,Erysimum caboverdeanum,(A.Chev.) Sunding,species,Plantae,Brassicaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii),EN,,Table 1,6
+romeiras-2015,Euphorbia tuckeyana Steud. ex Webb,Euphorbia tuckeyana,Steud. ex Webb,species,Plantae,Euphorbiaceae,,,,native,cabo_verde,NT,NT,romeiras-2015,,VU,,Table 1,6
+romeiras-2015,Fagonia mayana Schlecht.,Fagonia mayana,Schlecht.,species,Plantae,Zygophyllaceae,,,,native,cabo_verde,DD,DD,romeiras-2015,,NE,,Table 1,6
+romeiras-2015,Forsskaolea procridifolia Webb,Forsskaolea procridifolia,Webb,species,Plantae,Urticaceae,,,,native,cabo_verde,NT,NT,romeiras-2015,,NE,,Table 1,6
+romeiras-2015,"Frankenia ericifolia C.Sm. ex DC. subsp. caboverdeana Brochmann, Lobin & Sunding",Frankenia ericifolia subsp. caboverdeana,"C.Sm. ex DC. Brochmann, Lobin & Sunding",species,Plantae,Frankeniaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,6
+romeiras-2015,"Frankenia ericifolia C.Sm. ex DC. subsp. montana Brochmann, Lobin & Sunding",Frankenia ericifolia subsp. montana,"C.Sm. ex DC. Brochmann, Lobin & Sunding",species,Plantae,Frankeniaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(iii)+2ab(iii),EN,,Table 1,6
+romeiras-2015,Globularia amygdalifolia Webb,Globularia amygdalifolia,Webb,species,Plantae,Plantaginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),VU,,Table 1,6
+romeiras-2015,Habenaria petromedusa Webb,Habenaria petromedusa,Webb,species,Plantae,Orchidaceae,,,,native,cabo_verde,EX,EX,romeiras-2015,,NE,,Table 1,6
+romeiras-2015,Helianthemum gorgoneum Webb,Helianthemum gorgoneum,Webb,species,Plantae,Cistaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",NE,,Table 1,6
+romeiras-2015,"Helichrysum nicolai N.Kilian, Galbany & Oberpr.",Helichrysum nicolai,"N.Kilian, Galbany & Oberpr.",species,Plantae,Asteraceae,,,,native,cabo_verde,CR,CR,romeiras-2015,D,NE,,Table 1,6
+romeiras-2015,Kickxia elegans (G.Forst.) D.A.Sutton subsp. dichondrifolia (Benth.) Rustan & Brochmann,Kickxia elegans subsp. dichondrifolia,(G.Forst.) D.A.Sutton (Benth.) Rustan & Brochmann,species,Plantae,Plantaginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",NE,,Table 1,6
+romeiras-2015,Kickxia elegans (G. Forst.) D.A.Sutton subsp. elegans,Kickxia elegans subsp. elegans,(G. Forst.) D.A.Sutton,species,Plantae,Plantaginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(iv)+2ab(iv),NE,,Table 1,6
+romeiras-2015,Kickxia elegans (G. Forst.) D.A.Sutton subsp. webbiana (Sunding) Rustan &,Kickxia elegans subsp. webbiana,(G. Forst.) D.A.Sutton (Sunding) Rustan &,species,Plantae,Plantaginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii)Brochmann,NE,,Table 1,6
+romeiras-2015,Launaea gorgadensis (Bolle) N.Kilian,Launaea gorgadensis,(Bolle) N.Kilian,species,Plantae,Asteraceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(iii),LR,,Table 1,6
+romeiras-2015,Launaea picridioides (Webb) B.L.Rob.,Launaea picridioides,(Webb) B.L.Rob.,species,Plantae,Asteraceae,,,,native,cabo_verde,VU,VU,romeiras-2015,B1ab(ii)+2ab(ii),LR,,Table 1,6
+romeiras-2015,"Launaea thalassica N.Kilian, Brochmann & Rustan",Launaea thalassica,"N.Kilian, Brochmann & Rustan",species,Plantae,Asteraceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(iii)+2ab(iii),R,,Table 1,6
+romeiras-2015,Lavandula rotundifolia Benth.,Lavandula rotundifolia,Benth.,species,Plantae,Lamiaceae,,,,native,cabo_verde,NT,NT,romeiras-2015,,LR,,Table 1,6
+romeiras-2015,Limonium braunii (Bolle) A.Chev.,Limonium braunii,(Bolle) A.Chev.,species,Plantae,Plumbaginaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,6
+romeiras-2015,Limonium brunneri Kuntze,Limonium brunneri,Kuntze,species,Plantae,Plumbaginaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,"B1ab(ii,iii,iv)",LR,,Table 1,6
+romeiras-2015,Limonium jovibarba Kuntze,Limonium jovibarba,Kuntze,species,Plantae,Plumbaginaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii); D,R,,Table 1,6
+romeiras-2015,Limonium lobinii N.Kilian & Leyens,Limonium lobinii,N.Kilian & Leyens,species,Plantae,Plumbaginaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii); D,R,,Table 1,6
+romeiras-2015,"Limonium sundingii Leyens, Lobin, N.Kilian & Erben",Limonium sundingii,"Leyens, Lobin, N.Kilian & Erben",species,Plantae,Plumbaginaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,D,R,,Table 1,6
+romeiras-2015,Lobularia canariensis (DC.) L.Borgen subsp. fruticosa (Webb) L.Borgen,Lobularia canariensis subsp. fruticosa,(DC.) L.Borgen (Webb) L.Borgen,species,Plantae,Brassicaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",I,,Table 1,6
+romeiras-2015,Lobularia canariensis (DC.) L.Borgen subsp. spathulata (J.A.Schmidt) L.Borgen,Lobularia canariensis subsp. spathulata,(DC.) L.Borgen (J.A.Schmidt) L.Borgen,species,Plantae,Brassicaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(iii),I,,Table 1,6
+romeiras-2015,Lotus alianus J.H.Kirkbr.,Lotus alianus,J.H.Kirkbr.,species,Plantae,Fabaceae,,,,native,cabo_verde,NE,NE,romeiras-2015,,NE,,Table 1,6
+romeiras-2015,Lotus arborescens Lowe ex Cout.,Lotus arborescens,Lowe ex Cout.,species,Plantae,Fabaceae,,,,native,cabo_verde,NE,NE,romeiras-2015,,R,,Table 1,6
+romeiras-2015,Lotus brunneri Webb,Lotus brunneri,Webb,species,Plantae,Fabaceae,,,,native,cabo_verde,NE,NE,romeiras-2015,,LR,,Table 1,7
+romeiras-2015,Lotus jacobaeus L.,Lotus jacobaeus,L.,species,Plantae,Fabaceae,,,,native,cabo_verde,NE,NE,romeiras-2015,,NE,,Table 1,7
+romeiras-2015,Lotus latifolius Brand,Lotus latifolius,Brand,species,Plantae,Fabaceae,,,,native,cabo_verde,NE,NE,romeiras-2015,,NE,,Table 1,7
+romeiras-2015,Lotus purpureus Webb,Lotus purpureus,Webb,species,Plantae,Fabaceae,,,,native,cabo_verde,NE,NE,romeiras-2015,,NE,,Table 1,7
+romeiras-2015,Micromeria forbesii Benth.,Micromeria forbesii,Benth.,species,Plantae,Lamiaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,"B1ab(ii,iv)+2ab(ii,iv)",I,,Table 1,7
+romeiras-2015,Papaver gorgoneum Cout. subsp. gorgoneum,Papaver gorgoneum subsp. gorgoneum,Cout.,subspecies,Plantae,Papaveraceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii),VU,,Table 1,7
+romeiras-2015,Papaver gorgoneum Cout. subsp. theresias Kadereit & Lobin,Papaver gorgoneum subsp. theresias,Cout. Kadereit & Lobin,subspecies,Plantae,Papaveraceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii); D,NE,,Table 1,7
+romeiras-2015,Paronychia illecebroides Webb,Paronychia illecebroides,Webb,species,Plantae,Caryophyllaceae,,,,native,cabo_verde,NT,NT,romeiras-2015,,LR,,Table 1,7
+romeiras-2015,Periploca chevalieri Browicz,Periploca chevalieri,Browicz,species,Plantae,Apocynaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),EN,,Table 1,7
+romeiras-2015,Phagnalon melanoleucum Webb,Phagnalon melanoleucum,Webb,species,Plantae,Asteraceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,7
+romeiras-2015,Phoenix atlantica A.Chev.,Phoenix atlantica,A.Chev.,species,Plantae,Arecaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(iii)+2ab(iii),NE,,Table 1,7
+romeiras-2015,Polycarpaea gayi Webb,Polycarpaea gayi,Webb,species,Plantae,Caryophyllaceae,,,,native,cabo_verde,NT,NT,romeiras-2015,,LR,,Table 1,7
+romeiras-2015,Pulicaria burchardii Hutch. subsp. longifolia E.Gamal-Eldin,Pulicaria burchardii subsp. longifolia,Hutch. E.Gamal-Eldin,species,Plantae,Asteraceae,,,,native,cabo_verde,DD,DD,romeiras-2015,,NE,,Table 1,7
+romeiras-2015,Pulicaria diffusa (Shuttlew. ex S.Brunner) Pett.,Pulicaria diffusa,(Shuttlew. ex S.Brunner) Pett.,species,Plantae,Asteraceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(iv)+2ab(iv),VU,,Table 1,7
+romeiras-2015,Sideroxylon marginatum (Decne. ex Webb) Cout.,Sideroxylon marginatum,(Decne. ex Webb) Cout.,species,Plantae,Sapotaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),EN,,Table 1,7
+romeiras-2015,Solanum rigidum Lam.,Solanum rigidum,Lam.,species,Plantae,Solanaceae,,,,native,cabo_verde,VU,VU,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,7
+romeiras-2015,Sonchus daltonii Webb,Sonchus daltonii,Webb,species,Plantae,Asteraceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(iv)+2ab(iv),I,,Table 1,7
+romeiras-2015,"Sporobolus minutus Link subsp. confertus (J.A.Schmidt) Lobin, N.Kilian & Leyens",Sporobolus minutus subsp. confertus,"Link (J.A.Schmidt) Lobin, N.Kilian & Leyens",subspecies,Plantae,Poaceae,,,,native,cabo_verde,DD,DD,romeiras-2015,,R,,Table 1,7
+romeiras-2015,Stachytarpheta fallax A.E.Gonç.,Stachytarpheta fallax,A.E.Gonç.,species,Plantae,Verbenaceae,,,,native,cabo_verde,EX,EX,romeiras-2015,,NE,,Table 1,7
+romeiras-2015,Teline stenopetala (Webb & Berthel.) Webb & Berthel. subsp. santoantaoi Marrero Rodr.,Teline stenopetala subsp. santoantaoi,(Webb & Berthel.) Webb & Berthel. Marrero Rodr.,species,Plantae,Fabaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,D,NE,,Table 1,7
+romeiras-2015,Tolpis farinulosa (Webb) J.A.Schmidt,Tolpis farinulosa,(Webb) J.A.Schmidt,species,Plantae,Asteraceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),I,,Table 1,7
+romeiras-2015,Tornabenea annua Bég. ex A.Chev.,Tornabenea annua,Bég. ex A.Chev.,species,Plantae,Apiaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),VU,,Table 1,7
+romeiras-2015,Tornabenea bischoffii J.A.Schmidt,Tornabenea bischoffii,J.A.Schmidt,species,Plantae,Apiaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),VU,,Table 1,7
+romeiras-2015,Tornabenea humilis Lobin & K.H.Schmidt,Tornabenea humilis,Lobin & K.H.Schmidt,species,Plantae,Apiaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,7
+romeiras-2015,Tornabenea insularis Parl. ex Webb,Tornabenea insularis,Parl. ex Webb,species,Plantae,Apiaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,D,LR,,Table 1,7
+romeiras-2015,Tornabenea ribeirensis K.H.Schmidt & Lobin,Tornabenea ribeirensis,K.H.Schmidt & Lobin,species,Plantae,Apiaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(iii)+2ab(iii),NE,,Table 1,7
+romeiras-2015,Tornabenea tenuissima (A.Chev.) A.Hansen & Sunding,Tornabenea tenuissima,(A.Chev.) A.Hansen & Sunding,species,Plantae,Apiaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii),VU,,Table 1,7
+romeiras-2015,Umbilicus schmidtii Bolle,Umbilicus schmidtii,Bolle,species,Plantae,Crassulaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),R,,Table 1,7
+romeiras-2015,Verbascum capitis-viridis Hub.-Mor.,Verbascum capitis-viridis,Hub.-Mor.,species,Plantae,Scrophulariaceae,,,,native,cabo_verde,VU,VU,romeiras-2015,"B1ab(ii,iii)+2ab(ii,iii)",VU,,Table 1,7
+romeiras-2015,Verbascum cystolithicum (Pett.) Hub.-Mor.,Verbascum cystolithicum,(Pett.) Hub.-Mor.,species,Plantae,Scrophulariaceae,,,,native,cabo_verde,EN,EN,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,7
+romeiras-2015,Withania chevalieri A.E.Gonç.,Withania chevalieri,A.E.Gonç.,species,Plantae,Solanaceae,,,,native,cabo_verde,CR,CR,romeiras-2015,B1ab(ii)+2ab(ii),NE,,Table 1,7

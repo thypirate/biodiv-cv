@@ -5,7 +5,8 @@ import asyncio
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.links import page_links
-from app.schemas import ConservationStatus, Page, Species, SpeciesDetail
+from app.data.reference import national_listings_by_gbif_key
+from app.schemas import NationalProtection, ConservationStatus, Page, Species, SpeciesDetail
 from app.sources import gbif, wikipedia
 from app.clients import optional
 from app.rate_limiter import limiter
@@ -101,7 +102,28 @@ async def _build_detail(key: int, *, with_summary: bool = True) -> SpeciesDetail
         summary=summary,
         occurrence_count_cv=count,
         gbif_url=f"https://www.gbif.org/species/{key}",
+        national_protection=_national_protection(key),
     )
+
+
+def _national_protection(key: int) -> list[NationalProtection]:
+    """Every Cape Verde listing of this taxon — often more than one.
+
+    A local lookup, not an upstream call: the checklist is bundled and its GBIF
+    keys were resolved at build time, so this cannot fail or slow the response.
+    """
+    return [
+        NationalProtection(
+            status=taxon.national_status,
+            status_label=taxon.national_status_label,
+            status_criteria=taxon.status_criteria,
+            legal_protection=taxon.legal_protection,
+            endemism=taxon.endemism,
+            verbatim_name=taxon.verbatim_name,
+            dataset_id=taxon.dataset_id,
+        )
+        for taxon in national_listings_by_gbif_key().get(key, ())
+    ]
 
 
 async def _none() -> None:

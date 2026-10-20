@@ -30,10 +30,13 @@ class Settings(BaseSettings):
     http_retries: int = 2
     user_agent: str = "cv-biodiv-open-data-api/0.1 (+https://github.com/)"
 
-    # In-process cache
+    # How long a cached value counts as fresh and is served without asking the
+    # upstream at all.
     cache_ttl: int = 900          # 15 min for normal lookups
     cache_ttl_long: int = 86400   # 24 h for near-static reference data
-    cache_maxsize: int = 4096
+    # A stale value is kept this many times longer, usable only when the
+    # upstream fails. 15 min fresh keeps a 3 h fallback; 24 h keeps 12 days.
+    cache_fallback_factor: int = 12
 
     # NoDecode so we can accept a plain comma-separated string as well as JSON.
     # Typing `https://a.example,https://b.example` into a hosting dashboard is
@@ -51,6 +54,22 @@ class Settings(BaseSettings):
 
             return json.loads(text)
         return [item.strip() for item in text.split(",") if item.strip()]
+
+    # Which peers may speak for a client. `X-Forwarded-For` is forgeable by
+    # anyone who can reach the service directly, so it is honoured only when
+    # the connection itself came from one of these. Empty means trust nobody
+    # and count requests against the socket address — safe by default, and
+    # wrong only in that everyone behind a proxy would share one bucket.
+    # On Railway, where the container is reachable only through Railway's
+    # edge, set CVBIO_TRUSTED_PROXIES="*".
+    trusted_proxies: Annotated[list[str], NoDecode] = []
+
+    @field_validator("trusted_proxies", mode="before")
+    @classmethod
+    def _split_proxies(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        return [item.strip() for item in value.split(",") if item.strip()]
 
     redis_host: str = "localhost"
     redis_port: int = 6379

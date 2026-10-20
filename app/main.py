@@ -12,7 +12,7 @@ from pathlib import Path
 
 from app import clients
 from app.config import settings
-from app.routers import beaches, meta, occurrences, protected_areas, species
+from app.routers import beaches, checklist, measurements, meta, occurrences, protected_areas, species
 from app.redis_db import  init_redis, close_redis
 from app.rate_limiter import limiter
 from slowapi import _rate_limit_exceeded_handler
@@ -69,6 +69,8 @@ app.include_router(species.router)
 app.include_router(occurrences.router)
 app.include_router(protected_areas.router)
 app.include_router(beaches.router)
+app.include_router(measurements.router)
+app.include_router(checklist.router)
 
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"

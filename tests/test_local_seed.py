@@ -1,0 +1,207 @@
+"""Tests for the local-data seed in app/data/local.
+
+The seed is generated from the CSVs in data-src/local by
+scripts/build_local_seed.py, so these tests guard the properties the build
+promises: the files parse into the schemas, provenance is complete, the
+controlled vocabulary holds, and ids line up with the reference data.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from app.data.reference import ISLANDS, protected_areas
+from app.schemas import ChecklistTaxon, LocalDataset, Measurement
+
+LOCAL = Path(__file__).resolve().parent.parent / "app" / "data" / "local"
+SRC = Path(__file__).resolve().parent.parent / "data-src" / "local"
+
+
+def _load(name: str) -> list[dict]:
+    return json.loads((LOCAL / name).read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def datasets() -> list[LocalDataset]:
+    return [LocalDataset(**row) for row in _load("datasets.json")]
+
+
+@pytest.fixture(scope="module")
+def taxa() -> list[ChecklistTaxon]:
+    return [ChecklistTaxon(**row) for row in _load("taxa.json")]
+
+
+@pytest.fixture(scope="module")
+def measurements() -> list[Measurement]:
+    return [Measurement(**row) for row in _load("measurements.json")]
+
+
+def test_every_dataset_states_its_provenance(datasets):
+    assert datasets
+    for dataset in datasets:
+        assert dataset.title and dataset.publisher and dataset.license
+        assert dataset.citation, f"{dataset.dataset_id} has no citation"
+
+
+def test_rows_belong_to_a_declared_dataset(datasets, taxa, measurements):
+    known = {dataset.dataset_id for dataset in datasets}
+    for row in (*taxa, *measurements):
+        assert row.dataset_id in known
+
+
+def test_measurement_types_come_from_the_vocabulary(measurements):
+    lines = (SRC / "measurement_types.txt").read_text(encoding="utf-8").splitlines()
+    vocabulary = {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+    used = {measurement.measurement_type for measurement in measurements}
+    assert used <= vocabulary, f"undeclared types: {sorted(used - vocabulary)}"
+
+
+def test_place_ids_match_the_reference_data(measurements, taxa):
+    island_ids = {island.id for island in ISLANDS}
+    beaches = json.loads(
+        (LOCAL.parent / "beaches.json").read_text(encoding="utf-8")
+    )
+    location_ids = {row["id"] for row in beaches} | {area.id for area in protected_areas()}
+
+    for measurement in measurements:
+        if measurement.island_id:
+            assert measurement.island_id in island_ids
+        if measurement.location_id:
+            assert measurement.location_id in location_ids
+    for taxon in taxa:
+        for island in taxon.islands:
+            assert island in island_ids
+
+
+def test_measurement_ids_are_unique(measurements):
+    ids = [measurement.measurement_id for measurement in measurements]
+    assert len(ids) == len(set(ids))
+
+
+def test_a_repeated_listing_stays_distinguishable(taxa):
+    """Decreto-Lei 8/2022 prints Pseudocyphellaria aurata twice, either side of
+    a page break. Both rows are kept, so the page has to tell them apart."""
+    rows = [(taxon.dataset_id, taxon.verbatim_name, taxon.source_page) for taxon in taxa]
+    assert len(rows) == len(set(rows))
+
+    repeated = [
+        taxon for taxon in taxa
+        if taxon.verbatim_name.startswith("Pseudocyphellaria aurata")
+    ]
+    assert {taxon.source_page for taxon in repeated} == {11, 12}
+
+
+def test_measurements_carry_a_value_and_a_period(measurements):
+    for measurement in measurements:
+        assert measurement.event_date, f"{measurement.measurement_id} has no period"
+        has_value = measurement.measurement_value is not None
+        has_range = measurement.value_min is not None or measurement.value_max is not None
+        assert has_value or has_range, f"{measurement.measurement_id} has no number"
+
+
+def test_source_totals_are_flagged_so_they_are_not_summed(measurements):
+    """INE prints group totals beside their parts; summing both double-counts."""
+    totals = [m for m in measurements if m.is_total]
+    assert totals, "the INE tables include totals, so some rows should be flagged"
+    for measurement in totals:
+        assert measurement.measurement_remarks, f"{measurement.measurement_id} is unexplained"
+
+    # The INE rows name the parts they cover, so a consumer can exclude them.
+    ine_totals = [m for m in totals if m.dataset_id == "ine-2016"]
+    assert ine_totals
+    for measurement in ine_totals:
+        assert "total of" in measurement.measurement_remarks
+
+
+def test_known_species_counts_match_the_source(measurements):
+    """Spot-check figures printed in INE table 1.2-1 and the Livro Branco."""
+    by_id = {m.measurement_id: m for m in measurements}
+
+    national_2016 = [
+        m for m in measurements
+        if m.dataset_id == "ine-2016"
+        and m.measurement_type == "species_count"
+        and m.event_date == "2016"
+        and m.taxonomic_group == "Total"
+        and m.location_label == "Cabo Verde"
+    ]
+    assert [m.measurement_value for m in national_2016] == [3311]
+
+    assert by_id["livro-branco-2020-003"].measurement_value == 587
+    assert by_id["livro-branco-2020-003"].measurement_type == "endemic_species_count"
+
+
+def test_national_status_keeps_the_decrees_own_categories(taxa):
+    listed = [taxon for taxon in taxa if taxon.dataset_id == "decreto-lei-8-2022"]
+    assert len(listed) > 900
+
+    codes = {taxon.national_status for taxon in listed if taxon.national_status}
+    # R (Raro), I (Indeterminado) and PA (Desaparecido) have no modern IUCN
+    # equivalent and must survive the build unmapped.
+    assert {"R", "I", "PA"} <= codes
+
+    for taxon in listed:
+        assert taxon.legal_protection and taxon.legal_protection.startswith("Decreto-Lei 8/2022")
+        if taxon.national_status:
+            assert taxon.national_status_label, f"{taxon.verbatim_name} lost its printed category"
+
+
+def test_verbatim_names_survive_the_ligature_repair(taxa):
+    """The decree's PDF drops the f of fi/fl ligatures; the extractor restores it."""
+    names = {taxon.verbatim_name for taxon in taxa}
+    assert any(name.startswith("Palicella filamentosa") for name in names)
+    assert not any(" ilamentosa" in name or name.startswith("ilamentosa") for name in names)
+
+
+def test_resolved_keys_never_overwrite_the_verbatim_name(taxa):
+    for taxon in taxa:
+        assert taxon.verbatim_name
+        assert taxon.scientific_name
+        if taxon.gbif_match_type == "EXACT":
+            assert taxon.gbif_usage_key, f"{taxon.scientific_name} matched but has no key"
+
+
+def test_romeiras_matches_the_figures_the_paper_states(taxa):
+    """The paper's abstract gives 78% of 92 taxa as threatened: 29.3% CR,
+    41.3% EN, 7.6% VU. Two further taxa are already extinct."""
+    rows = [taxon for taxon in taxa if taxon.dataset_id == "romeiras-2015"]
+    assessed = [taxon for taxon in rows if taxon.national_status != "EX"]
+
+    assert len(rows) == 94
+    assert len(assessed) == 92
+    counts = {}
+    for taxon in assessed:
+        counts[taxon.national_status] = counts.get(taxon.national_status, 0) + 1
+    assert counts["CR"] == 27
+    assert counts["EN"] == 38
+    assert counts["VU"] == 7
+
+
+def test_the_sea_turtle_law_lists_all_five_species(taxa):
+    rows = [taxon for taxon in taxa if taxon.dataset_id == "decreto-legislativo-1-2018"]
+
+    assert {taxon.scientific_name for taxon in rows} == {
+        "Chelonia mydas",
+        "Dermochelys coriacea",
+        "Eretmochelys imbricata",
+        "Caretta caretta",
+        "Lepidochelys olivacea",
+    }
+    assert all(taxon.national_status == "VU" for taxon in rows)
+    assert all(taxon.vernacular_pt for taxon in rows)
+
+
+def test_turtle_series_keep_each_report_edition_apart(measurements):
+    """Editions revise their own history: the 2022 report raised 2021 by 779
+    nests, and later reports give 7 256 for 2019 where it gives 7 232. Each
+    edition is its own dataset so the revisions stay visible."""
+    nests = {
+        (m.dataset_id, m.event_date): m.measurement_value
+        for m in measurements
+        if m.measurement_type == "nest_count" and m.dataset_id.startswith("turtle-foundation")
+    }
+
+    assert nests[("turtle-foundation-ar-2022", "2021")] == 36146
+    assert nests[("turtle-foundation-ar-2022", "2019")] == 7232
+    assert nests[("turtle-foundation-ar-2022", "2009")] == 1602

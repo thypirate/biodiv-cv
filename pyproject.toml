@@ -5,7 +5,7 @@ description = "Stateless open API aggregating biodiversity data for Cape Verde"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "cachetools>=7.1.7",
+    "aiosqlite>=0.22.1",
     "fastapi>=0.141.1",
     "httpx>=0.28.1",
     "pydantic-settings>=2.15.0",

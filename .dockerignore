@@ -12,3 +12,5 @@ README.md
 Dockerfile
 .dockerignore
 railway.toml
+db/*.sqlite3
+db/__pycache__/

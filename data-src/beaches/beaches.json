@@ -1,0 +1,1257 @@
+{
+  "dataset": "Beaches of Cape Verde (Cabo Verde) — comprehensive edition with coordinates",
+  "description": "A source-referenced, island-by-island inventory of named beaches across the Cape Verde archipelago, now with coordinates. There is no official national registry of every beach; small unnamed coves are not all documented.",
+  "compiled_on": "2026-09-02",
+  "coordinate_precision_legend": {
+    "beach": "Exact coordinates published for the beach itself (usually a dedicated Wikipedia article).",
+    "approx_settlement": "Coordinates of the nearest named settlement (with published coordinates) that the beach sits at or beside — good to within ~1 km.",
+    "approx_area": "Rough position derived from neighbouring sourced points along the same coast — accurate to a few km only.",
+    "null": "No locatable source found; coordinates deliberately omitted rather than fabricated.",
+    "unverified": "Carried over from the hand-maintained seed without a cited source; neither the beach nor its coordinates have been verified."
+  },
+  "safety_note": "Trade winds and strong Atlantic currents make many beaches unsafe for casual swimming. The Fogo–Brava channel is reputed to be the roughest sea in the country. Lifeguards exist mainly on parts of Sal and Boa Vista.",
+  "completeness_disclaimer": "Beaches are included only when at least one cited source names them. Sal and Maio are each reported (S12) to have ~12 beaches, more than are individually named here. Entries with coord_precision 'unverified' and no sources came from the earlier hand-maintained file and still need a source.",
+  "coordinate_datum": "WGS84 (decimal degrees). Negative longitude = West.",
+  "sources": {
+    "S1": {
+      "name": "Wikipedia — List of beaches of Cape Verde",
+      "url": "https://en.wikipedia.org/wiki/List_of_beaches_of_Cape_Verde"
+    },
+    "S2": {
+      "name": "Paulina on the Road — 20 Best Beaches in Cape Verde",
+      "url": "https://paulinaontheroad.com/best-beaches-in-cape-verde/"
+    },
+    "S3": {
+      "name": "CapeVerde.co.uk — Best beaches in Sal and Boa Vista",
+      "url": "https://www.capeverde.co.uk/blog/the-best-beaches-in-sal-and-boa-vista"
+    },
+    "S4": {
+      "name": "VOIHotels — Best beaches in Cape Verde",
+      "url": "https://www.voihotels.com/en/travel-stories/best-beaches-cape-verde"
+    },
+    "S5": {
+      "name": "Made For Travellers — Which Cape Verde island has the best beaches",
+      "url": "https://madefortravellers.com/cape-verde-island-best-beaches/"
+    },
+    "S6": {
+      "name": "CaboWork — 10 Best Beaches in Cape Verde",
+      "url": "https://cabowork.com/beaches-in-cape-verde/"
+    },
+    "S7": {
+      "name": "The Trip Verdict — Best Beaches in Cabo Verde",
+      "url": "https://www.thetripverdict.com/best-beaches-in-cabo-verde"
+    },
+    "S9": {
+      "name": "Barcelo Guide — Beaches on the island of Santiago",
+      "url": "https://www.barcelo.com/guia-turismo/en/cape-verde/praia-cabo-verde/things-to-do/beaches-island-of-santiago/"
+    },
+    "S10": {
+      "name": "CapeVerdeIslands.org — Top 5 beaches of Cape Verde",
+      "url": "https://capeverdeislands.org/top-5-beaches-cape-verde-2"
+    },
+    "S12": {
+      "name": "CaboVerde-Info.com — Praias (per-island beach counts)",
+      "url": "https://www.caboverde-info.com/Identidade/Geografia/Artigos/Praias"
+    },
+    "S13": {
+      "name": "Wikipedia — Quebra Canela",
+      "url": "https://en.wikipedia.org/wiki/Quebra_Canela"
+    },
+    "S14": {
+      "name": "Wikipedia — Prainha, Praia",
+      "url": "https://en.wikipedia.org/wiki/Prainha,_Praia"
+    },
+    "S15": {
+      "name": "La Conciergerie — 5 best beaches in Santiago Island",
+      "url": "https://www.laconciergerie.cv/discover-the-5-best-beaches-in-santiago-island-cape-verde-2/"
+    },
+    "S16": {
+      "name": "Wikipedia — Praia dos Flamengos",
+      "url": "https://en.wikipedia.org/wiki/Praia_dos_Flamengos"
+    },
+    "S17": {
+      "name": "Cape Verde Travel Guide — São Vicente island",
+      "url": "https://caboverdetravelguide.com/en/sao-vicente-island/"
+    },
+    "S18": {
+      "name": "Villa Maio / Discover Cape Verde — Beach adventures",
+      "url": "https://www.villamaio.com/most-beautiful-beach-adventures-cape-verde/"
+    },
+    "S19": {
+      "name": "Visit Cabo Verde — 18 praias secretas",
+      "url": "https://www.visit-caboverde.com/blog/18-praias-secretas-em-cabo-verde-para-explorar"
+    },
+    "S20": {
+      "name": "Ilha de Fogo — Praias",
+      "url": "https://ilhadefogo.org/praias-2/"
+    },
+    "S21": {
+      "name": "Ilha de Fogo — Município de São Filipe",
+      "url": "https://ilhadefogo.org/sobre-o-fogo/municipio-de-sao-filipe/"
+    },
+    "S22": {
+      "name": "Visit Cabo Verde — Melhores locais para descontrair (Santo Antão)",
+      "url": "https://www.visit-caboverde.com/blog/destino-de-praia-e-puro-relaxamento-melhores-locais-para-descontrair-nas-ilhas-de-cabo-verde"
+    },
+    "S23": {
+      "name": "Visit Cabo Verde — São Nicolau island",
+      "url": "https://www.visit-caboverde.com/en/islands/sao-nicolau-island"
+    },
+    "S24": {
+      "name": "Wikipedia — Praia Branca",
+      "url": "https://en.wikipedia.org/wiki/Praia_Branca"
+    },
+    "S25": {
+      "name": "Aproxima Viagem — Boavista, a ilha da tranquilidade",
+      "url": "https://www.aproximaviagem.pt/la-fora/boavista-ilha-da-tranquilidade/"
+    },
+    "S26": {
+      "name": "Alma de Viajante — Visitar a ilha da Boa Vista",
+      "url": "https://www.almadeviajante.com/visitar-ilha-boa-vista-cabo-verde/"
+    },
+    "S27": {
+      "name": "Viajar Entre Viagens — Boa Vista",
+      "url": "https://viajarentreviagens.pt/cabo-verde/boa-vista-a-ilha-da-felicidade/"
+    },
+    "S28": {
+      "name": "VagaMundos — Boa Vista (Praia d'Cruz festival)",
+      "url": "https://www.vagamundos.pt/visitar-ilha-da-boa-vista-roteiro/"
+    },
+    "S29": {
+      "name": "TopAtlantico blog — Conheça todas as ilhas",
+      "url": "https://blog.topatlantico.pt/ferias-na-praia/cabo-verde-nao-e-so-sal-e-boa-vista-conheca-todas-as-ilhas"
+    },
+    "S31": {
+      "name": "isitourism-caboverde — Brava, a ilha das flores",
+      "url": "https://isitourism-caboverde.com/st_location/cabo-verde/brava/"
+    },
+    "S33": {
+      "name": "VagaMundos — Visitar a Ilha do Sal (Porto Antigo)",
+      "url": "https://www.vagamundos.pt/visitar-ilha-do-sal-roteiro/"
+    },
+    "S34": {
+      "name": "Glitter Guide / SAPO — Santiago (São Francisco)",
+      "url": "https://sapo.pt/artigo/glitter-guide-cabo-verde-69e3658f2a6983a5f92bf7a7"
+    },
+    "S35": {
+      "name": "Wikipedia — Praia de Santa Maria",
+      "url": "https://en.wikipedia.org/wiki/Praia_de_Santa_Maria"
+    },
+    "S36": {
+      "name": "Wikipedia — Ponta Preta (Southern Sal)",
+      "url": "https://en.wikipedia.org/wiki/Ponta_Preta_(Southern_Sal)"
+    },
+    "S37": {
+      "name": "Wikipedia — Ponta da Fragata / Costa da Fragata",
+      "url": "https://en.wikipedia.org/wiki/Ponta_da_Fragata"
+    },
+    "S38": {
+      "name": "Wikipedia — Praia de Chaves",
+      "url": "https://en.wikipedia.org/wiki/Praia_de_Chaves"
+    },
+    "S39": {
+      "name": "Wikipedia — Praia de Santa Mónica",
+      "url": "https://en.wikipedia.org/wiki/Praia_de_Santa_M%C3%B3nica"
+    },
+    "S40": {
+      "name": "Wikipedia — Praia de Carquejinha",
+      "url": "https://en.wikipedia.org/wiki/Praia_de_Carquejinha"
+    },
+    "S41": {
+      "name": "Wikipedia — Praia de Atalanta (Cabo Santa Maria shipwreck)",
+      "url": "https://en.wikipedia.org/wiki/Praia_de_Atalanta"
+    },
+    "S42": {
+      "name": "Wikipedia — Sal Rei",
+      "url": "https://en.wikipedia.org/wiki/Sal_Rei"
+    },
+    "S43": {
+      "name": "Wikipedia — Praia de Cabral",
+      "url": "https://en.wikipedia.org/wiki/Praia_de_Cabral"
+    },
+    "S44": {
+      "name": "Wikipedia — Baía de Tarrafal (Santiago)",
+      "url": "https://en.wikipedia.org/wiki/Ba%C3%ADa_de_Tarrafal"
+    },
+    "S45": {
+      "name": "Wikipedia — Ribeira da Prata (Santiago)",
+      "url": "https://en.wikipedia.org/wiki/Ribeira_da_Prata"
+    },
+    "S46": {
+      "name": "Wikipedia — Matiota (Praia da Laginha, Mindelo)",
+      "url": "https://en.wikipedia.org/wiki/Matiota"
+    },
+    "S47": {
+      "name": "Wikipedia — Baía das Gatas",
+      "url": "https://en.wikipedia.org/wiki/Ba%C3%ADa_das_Gatas"
+    },
+    "S48": {
+      "name": "Wikipedia — São Pedro, Cape Verde",
+      "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Pedro,_Cape_Verde"
+    },
+    "S49": {
+      "name": "Wikipedia — Porto Inglês (Cidade do Maio)",
+      "url": "https://en.wikipedia.org/wiki/Porto_Ingl%C3%AAs"
+    },
+    "S50": {
+      "name": "Wikipedia — Tarrafal de Monte Trigo (Santo Antão)",
+      "url": "https://en.wikipedia.org/wiki/Tarrafal_de_Monte_Trigo"
+    },
+    "S51": {
+      "name": "Wikipedia — Ponta do Sol, Cape Verde (Santo Antão)",
+      "url": "https://en.wikipedia.org/wiki/Ponta_do_Sol,_Cape_Verde"
+    },
+    "S52": {
+      "name": "Wikipedia — Tarrafal de São Nicolau",
+      "url": "https://en.wikipedia.org/wiki/Tarrafal_de_S%C3%A3o_Nicolau,_Cape_Verde"
+    },
+    "S53": {
+      "name": "Wikipedia — Juncalinho",
+      "url": "https://en.wikipedia.org/wiki/Juncalinho"
+    },
+    "S54": {
+      "name": "Wikipedia — Boa Vista, Cape Verde (island beach list)",
+      "url": "https://en.wikipedia.org/wiki/Boa_Vista,_Cape_Verde"
+    },
+    "S55": {
+      "name": "Wikipedia — Santa Maria, Cape Verde (town)",
+      "url": "https://en.wikipedia.org/wiki/Santa_Maria,_Cape_Verde"
+    },
+    "S56": {
+      "name": "Wikipedia — Praia (capital)",
+      "url": "https://en.wikipedia.org/wiki/Praia"
+    },
+    "S57": {
+      "name": "Wikipedia — Ribeira do Calhau (Calhau, São Vicente)",
+      "url": "https://en.wikipedia.org/wiki/Ribeira_do_Calhau"
+    },
+    "S58": {
+      "name": "Wikipedia — São Filipe, Cape Verde",
+      "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Filipe,_Cape_Verde"
+    },
+    "S59": {
+      "name": "Wikipedia — Fogo, Cape Verde",
+      "url": "https://en.wikipedia.org/wiki/Fogo,_Cape_Verde"
+    }
+  },
+  "island_notes": {
+    "Sal": "~12 beaches reported (S12); flat and arid, main tourist beaches in the south around Santa Maria.",
+    "Boa Vista": "Long wild beaches and dunes; major sea-turtle nesting island; humpback whales offshore Dec–May near Sal Rei (S27).",
+    "Maio": "~12 mostly smaller beaches (S12); quiet, undeveloped, turtle nesting.",
+    "Santiago": "Mountainous; north-coast Tarrafal is sheltered and among the more swimmable; mix of golden and black volcanic sand.",
+    "São Vicente": "~10 beaches (S12); Laginha (city beach) and Baía das Gatas (music festival) best known.",
+    "Santo Antão": "A hiking island; beaches mostly black volcanic sand, main one at Tarrafal de Monte Trigo (S12, S22).",
+    "Fogo": "Volcanic; black-sand beaches mostly NOT for swimming (S20); Salina/São Jorge natural pools are the main safe bathing spot.",
+    "São Nicolau": "Black-sand beaches; Tarrafal's sands reputedly rich in iodine/titanium for thalassotherapy (S23); Juncalinho natural pools.",
+    "Brava": "Smallest inhabited island; few sand beaches, known for the natural pools at Fajã d'Água; roughest surrounding seas.",
+    "Santa Luzia / Branco / Raso": "Uninhabited protected reserves; not tourist beach destinations (Santa Luzia visit needs authorization)."
+  },
+  "beaches": [
+    {
+      "id": "beach-praia-da-bahia",
+      "name": "Bahia Beach (Praia da Bahia)",
+      "island": "Boa Vista",
+      "nearest_town": "Sal Rei",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 16.176,
+      "longitude": -22.918,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S42",
+      "sources": [
+        "S5",
+        "S42"
+      ]
+    },
+    {
+      "id": "beach-cabo-de-santa-maria",
+      "name": "Cabo de Santa Maria (Shipwreck Beach / Praia de Atalanta)",
+      "island": "Boa Vista",
+      "nearest_town": "NE coast, ~6 km NE of Sal Rei",
+      "sand": "golden",
+      "swimmable": "no — exposed/hazardous",
+      "latitude": 16.202,
+      "longitude": -22.865,
+      "coord_precision": "beach",
+      "coord_source": "S41",
+      "sources": [
+        "S27",
+        "S41"
+      ]
+    },
+    {
+      "id": "beach-ervatão",
+      "name": "Ervatão (Praia do Ervatão)",
+      "island": "Boa Vista",
+      "nearest_town": "SE coast",
+      "sand": "golden",
+      "swimmable": "no — major turtle nesting beach",
+      "latitude": null,
+      "longitude": null,
+      "coord_precision": null,
+      "coord_source": null,
+      "sources": [
+        "S54"
+      ],
+      "note": "One of Cape Verde's most important loggerhead turtle nesting beaches; precise coordinates not sourced here."
+    },
+    {
+      "id": "beach-varandinha",
+      "name": "Praia da Varandinha",
+      "island": "Boa Vista",
+      "nearest_town": "SW coast",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 15.99,
+      "longitude": -22.9,
+      "coord_precision": "approx_area",
+      "coord_source": "S54",
+      "sources": [
+        "S54"
+      ],
+      "note": "Southwest beach known for small sea caves; exact coordinates uncertain."
+    },
+    {
+      "id": "beach-praia-de-atalanta",
+      "name": "Praia de Atalanta",
+      "island": "Boa Vista",
+      "sand": "golden",
+      "latitude": 16.202,
+      "longitude": -22.865,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-de-cabral",
+      "name": "Praia de Cabral",
+      "island": "Boa Vista",
+      "nearest_town": "Sal Rei",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 16.185,
+      "longitude": -22.918,
+      "coord_precision": "beach",
+      "coord_source": "S43",
+      "sources": [
+        "S42",
+        "S43"
+      ],
+      "note": "Sal Rei's main tourist beach; where island accommodation is concentrated."
+    },
+    {
+      "id": "beach-praia-de-chaves",
+      "name": "Praia de Chaves (Praia da Chave)",
+      "island": "Boa Vista",
+      "nearest_town": "near Rabil",
+      "sand": "golden/white",
+      "swimmable": "caution — winds/currents",
+      "latitude": 16.112,
+      "longitude": -22.917,
+      "coord_precision": "beach",
+      "coord_source": "S38",
+      "sources": [
+        "S1",
+        "S3",
+        "S4",
+        "S38"
+      ]
+    },
+    {
+      "id": "beach-praia-de-cruz",
+      "name": "Praia de Cruz (Praia d'Cruz)",
+      "island": "Boa Vista",
+      "nearest_town": "Sal Rei",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 16.177,
+      "longitude": -22.918,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S42",
+      "sources": [
+        "S5",
+        "S28",
+        "S42"
+      ],
+      "note": "Hosts the August Praia d'Cruz music festival."
+    },
+    {
+      "id": "beach-praia-de-curral-velho",
+      "name": "Praia de Curral Velho",
+      "island": "Boa Vista",
+      "nearest_town": "Curral Velho (south)",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 15.955,
+      "longitude": -22.83,
+      "coord_precision": "approx_area",
+      "coord_source": "S40",
+      "sources": [
+        "S25",
+        "S26"
+      ]
+    },
+    {
+      "id": "beach-praia-de-curralinho",
+      "name": "Praia de Curralinho (Carquejinha)",
+      "island": "Boa Vista",
+      "nearest_town": "south coast",
+      "sand": "white",
+      "swimmable": "caution",
+      "latitude": 15.976,
+      "longitude": -22.855,
+      "coord_precision": "beach",
+      "coord_source": "S40",
+      "sources": [
+        "S25",
+        "S40"
+      ],
+      "data_conflict": "Wikipedia documents this ~8 km south-coast stretch as Praia de Carquejinha; 'Curralinho' is a local/alternative name. One English source misplaces a 'Curralinho' on Sal."
+    },
+    {
+      "id": "beach-praia-de-estorial",
+      "name": "Praia de Estoril",
+      "island": "Boa Vista",
+      "nearest_town": "Sal Rei (south side)",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 16.174,
+      "longitude": -22.917,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S42",
+      "sources": [
+        "S5",
+        "S42"
+      ]
+    },
+    {
+      "id": "beach-praia-lacação",
+      "name": "Praia de Lacação",
+      "island": "Boa Vista",
+      "nearest_town": "south coast",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 15.972,
+      "longitude": -22.845,
+      "coord_precision": "approx_area",
+      "coord_source": "S39",
+      "sources": [
+        "S25"
+      ]
+    },
+    {
+      "id": "beach-praia-de-santa-monica",
+      "name": "Praia de Santa Mónica (Santa Monica)",
+      "island": "Boa Vista",
+      "nearest_town": "Povoação Velha (5 km N)",
+      "sand": "white",
+      "swimmable": "generally not — strong rip currents",
+      "latitude": 15.9778,
+      "longitude": -22.8319,
+      "coord_precision": "beach",
+      "coord_source": "S39",
+      "sources": [
+        "S4",
+        "S6",
+        "S39"
+      ],
+      "data_conflict": "Length cited 11–18 km depending on source."
+    },
+    {
+      "id": "beach-faja-dagua",
+      "name": "Fajã d'Água",
+      "island": "Brava",
+      "nearest_town": "Fajã d'Água (west coast)",
+      "sand": "rock pools + small beach",
+      "swimmable": "yes (natural pools)",
+      "latitude": 14.863,
+      "longitude": -24.755,
+      "coord_precision": "approx_area",
+      "coord_source": "S31",
+      "sources": [
+        "S29",
+        "S31"
+      ],
+      "note": "Brava's signature bathing spot; approximate."
+    },
+    {
+      "id": "beach-faja",
+      "name": "Fajã",
+      "island": "Fogo",
+      "nearest_town": "—",
+      "sand": "black volcanic",
+      "swimmable": "caution",
+      "latitude": null,
+      "longitude": null,
+      "coord_precision": null,
+      "coord_source": null,
+      "sources": [
+        "S12"
+      ],
+      "note": "Location not precisely sourced."
+    },
+    {
+      "id": "beach-ladrao",
+      "name": "Ladrão",
+      "island": "Fogo",
+      "nearest_town": "—",
+      "sand": "black volcanic",
+      "swimmable": "caution",
+      "latitude": null,
+      "longitude": null,
+      "coord_precision": null,
+      "coord_source": null,
+      "sources": [
+        "S12"
+      ],
+      "note": "Location not precisely sourced."
+    },
+    {
+      "id": "beach-ponta-da-salina",
+      "name": "Ponta da Salina (Praia de Salina)",
+      "island": "Fogo",
+      "nearest_town": "São Jorge / Mosteiros (NE)",
+      "sand": "volcanic rock + natural pools",
+      "swimmable": "yes (natural pools)",
+      "latitude": 15.03,
+      "longitude": -24.33,
+      "coord_precision": "approx_area",
+      "coord_source": "S59",
+      "sources": [
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "note": "The island's best safe bathing spot; approximate near Mosteiros."
+    },
+    {
+      "id": "beach-praia-de-bocarrom",
+      "name": "Praia de Bocarrom",
+      "island": "Fogo",
+      "nearest_town": "São Filipe (old town)",
+      "sand": "black volcanic",
+      "swimmable": "caution",
+      "latitude": 14.894,
+      "longitude": -24.498,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S58",
+      "sources": [
+        "S20"
+      ],
+      "note": "Site of São João/São Pedro flag festivals."
+    },
+    {
+      "id": "beach-praia-fonte-bila",
+      "name": "Praia de Fonte Bila (Fonte de Vila / Praia Bila)",
+      "island": "Fogo",
+      "nearest_town": "São Filipe",
+      "sand": "black volcanic",
+      "swimmable": "no — constant waves/currents",
+      "latitude": 14.895,
+      "longitude": -24.497,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S58",
+      "sources": [
+        "S1",
+        "S20",
+        "S21",
+        "S58"
+      ],
+      "note": "Town beach of São Filipe; part of a ~5 km black-sand stretch to Praia de Nossa Senhora."
+    },
+    {
+      "id": "beach-praia-de-nossa-senhora",
+      "name": "Praia de Nossa Senhora",
+      "island": "Fogo",
+      "nearest_town": "São Filipe",
+      "sand": "black volcanic",
+      "swimmable": "no — waves/currents",
+      "latitude": 14.9,
+      "longitude": -24.498,
+      "coord_precision": "approx_area",
+      "coord_source": "S58",
+      "sources": [
+        "S20"
+      ]
+    },
+    {
+      "id": "beach-praia-do-porto-de-vale-dos-cavaleiros",
+      "name": "Praia do Porto de Vale dos Cavaleiros",
+      "island": "Fogo",
+      "nearest_town": "São Filipe (port)",
+      "sand": "black volcanic",
+      "swimmable": "caution",
+      "latitude": 14.9,
+      "longitude": -24.5,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S58",
+      "sources": [
+        "S21"
+      ]
+    },
+    {
+      "id": "beach-bitxe-rotxa",
+      "name": "Bitxe Rotxa (Bitche Rocha)",
+      "island": "Maio",
+      "nearest_town": "Vila do Maio / Porto Inglês",
+      "sand": "golden",
+      "swimmable": "yes",
+      "latitude": 15.138,
+      "longitude": -23.211,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S49",
+      "sources": [
+        "S2",
+        "S18",
+        "S49"
+      ]
+    },
+    {
+      "id": "beach-porto-ingles",
+      "name": "Porto Inglês",
+      "island": "Maio",
+      "sand": "golden",
+      "latitude": 15.138,
+      "longitude": -23.211,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-preta",
+      "name": "Praia Preta",
+      "island": "Maio",
+      "nearest_town": "—",
+      "sand": "dark/black",
+      "swimmable": "check access",
+      "latitude": null,
+      "longitude": null,
+      "coord_precision": null,
+      "coord_source": null,
+      "sources": [
+        "S9"
+      ],
+      "access_note": "Reported as not always visitable."
+    },
+    {
+      "id": "beach-praia-de-boca-ribeira",
+      "name": "Praia de Boca Ribeira",
+      "island": "Maio",
+      "sand": "golden",
+      "latitude": 15.236,
+      "longitude": -23.094,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-de-santana",
+      "name": "Praia de Santana (Baía de Santana)",
+      "island": "Maio",
+      "nearest_town": "east coast",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 15.2,
+      "longitude": -23.13,
+      "coord_precision": "approx_area",
+      "coord_source": "S49",
+      "sources": [
+        "S10",
+        "S19"
+      ],
+      "note": "Approximate; east-coast crescent bay."
+    },
+    {
+      "id": "beach-praia-do-morro",
+      "name": "Praia do Morro",
+      "island": "Maio",
+      "nearest_town": "Morro",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 15.2,
+      "longitude": -23.18,
+      "coord_precision": "approx_area",
+      "coord_source": "S49",
+      "sources": [
+        "S12"
+      ],
+      "note": "Approximate; Morro village, northern Maio."
+    },
+    {
+      "id": "beach-praiona",
+      "name": "Praiona (Praia Gonçalo)",
+      "island": "Maio",
+      "nearest_town": "near Alcatraz (east shore)",
+      "sand": "golden",
+      "swimmable": "yes (no facilities)",
+      "latitude": null,
+      "longitude": null,
+      "coord_precision": null,
+      "coord_source": null,
+      "sources": [
+        "S18"
+      ],
+      "note": "Deserted east-coast beach; exact coordinates not sourced."
+    },
+    {
+      "id": "beach-kite-beach",
+      "name": "Kite Beach",
+      "island": "Sal",
+      "nearest_town": "near Santa Maria",
+      "sand": "golden",
+      "swimmable": "not recommended — watersports",
+      "latitude": 16.599,
+      "longitude": -22.904,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S55",
+      "sources": [
+        "S3",
+        "S55"
+      ]
+    },
+    {
+      "id": "beach-ponta-preta",
+      "name": "Ponta Preta",
+      "island": "Sal",
+      "nearest_town": "Santa Maria (SW)",
+      "sand": "golden",
+      "swimmable": "caution — surf/kitesurf",
+      "latitude": 16.6057,
+      "longitude": -22.9297,
+      "coord_precision": "beach",
+      "coord_source": "S36",
+      "sources": [
+        "S3",
+        "S36"
+      ]
+    },
+    {
+      "id": "beach-praia-de-santa-maria",
+      "name": "Praia de Santa Maria",
+      "island": "Sal",
+      "nearest_town": "Santa Maria",
+      "sand": "golden/white",
+      "swimmable": "yes",
+      "latitude": 16.5914,
+      "longitude": -22.9147,
+      "coord_precision": "beach",
+      "coord_source": "S35",
+      "sources": [
+        "S1",
+        "S3",
+        "S4",
+        "S6",
+        "S35"
+      ]
+    },
+    {
+      "id": "beach-praia-do-porto-antigo",
+      "name": "Praia do Porto Antigo",
+      "island": "Sal",
+      "nearest_town": "Santa Maria area",
+      "sand": "golden",
+      "swimmable": "yes",
+      "latitude": 16.599,
+      "longitude": -22.904,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S55",
+      "sources": [
+        "S33",
+        "S55"
+      ]
+    },
+    {
+      "id": "beach-serra-negra-costa-da-fragata",
+      "name": "Serra Negra / Costa da Fragata",
+      "island": "Sal",
+      "nearest_town": "east coast",
+      "sand": "dark",
+      "swimmable": "no — turtle nesting/conservation area",
+      "latitude": 16.64,
+      "longitude": -22.885,
+      "coord_precision": "approx_area",
+      "coord_source": "S37",
+      "sources": [
+        "S7",
+        "S37"
+      ]
+    },
+    {
+      "id": "beach-praia-baixo",
+      "name": "Praia Baixo",
+      "island": "Santiago",
+      "nearest_town": "near São Domingos",
+      "sand": "dark/black volcanic",
+      "swimmable": "caution",
+      "latitude": 15.03,
+      "longitude": -23.545,
+      "coord_precision": "approx_area",
+      "coord_source": "S56",
+      "sources": [
+        "S1",
+        "S15"
+      ],
+      "note": "SE-coast beach; exact coordinates uncertain."
+    },
+    {
+      "id": "beach-praia-da-gamboa",
+      "name": "Praia da Gamboa (Chã de Areia)",
+      "island": "Santiago",
+      "nearest_town": "Praia",
+      "sand": "golden",
+      "swimmable": "caution — city beach",
+      "latitude": 14.915,
+      "longitude": -23.509,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S56",
+      "sources": [
+        "S1",
+        "S56"
+      ]
+    },
+    {
+      "id": "beach-praia-de-mague",
+      "name": "Praia de Mague",
+      "island": "Santiago",
+      "sand": "dark",
+      "latitude": 15.092,
+      "longitude": -23.491,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-de-sao-francisco",
+      "name": "Praia de São Francisco",
+      "island": "Santiago",
+      "nearest_town": "east of Praia",
+      "sand": "golden",
+      "swimmable": "yes",
+      "latitude": 14.93,
+      "longitude": -23.47,
+      "coord_precision": "approx_area",
+      "coord_source": "S56",
+      "sources": [
+        "S15",
+        "S34"
+      ],
+      "note": "Deserted bay east of the capital; exact coordinates uncertain."
+    },
+    {
+      "id": "beach-praianha",
+      "name": "Prainha",
+      "island": "Santiago",
+      "nearest_town": "Praia (S of centre)",
+      "sand": "golden",
+      "swimmable": "caution — city beach",
+      "latitude": 14.9055,
+      "longitude": -23.512,
+      "coord_precision": "beach",
+      "coord_source": "S14",
+      "sources": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "id": "beach-quebra-canela",
+      "name": "Quebra Canela (Kebra Kanela)",
+      "island": "Santiago",
+      "nearest_town": "Praia",
+      "sand": "golden",
+      "swimmable": "yes",
+      "latitude": 14.9041,
+      "longitude": -23.5171,
+      "coord_precision": "beach",
+      "coord_source": "S13",
+      "sources": [
+        "S13",
+        "S15",
+        "S34"
+      ]
+    },
+    {
+      "id": "beach-ribeira-da-prata",
+      "name": "Ribeira da Prata (Silver Beach)",
+      "island": "Santiago",
+      "nearest_town": "Ribeira da Prata (~7 km SW of Tarrafal)",
+      "sand": "black volcanic",
+      "swimmable": "yes (when calm)",
+      "latitude": 15.229,
+      "longitude": -23.745,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S45",
+      "sources": [
+        "S15",
+        "S18",
+        "S45"
+      ]
+    },
+    {
+      "id": "beach-praia-do-tarrafal-santiago",
+      "name": "Tarrafal Beach (Praia de Tarrafal)",
+      "island": "Santiago",
+      "nearest_town": "Tarrafal (north)",
+      "sand": "light/golden (sheltered bay)",
+      "swimmable": "yes (sheltered)",
+      "latitude": 15.2837,
+      "longitude": -23.7602,
+      "coord_precision": "beach",
+      "coord_source": "S44",
+      "sources": [
+        "S1",
+        "S6",
+        "S9",
+        "S15",
+        "S44"
+      ]
+    },
+    {
+      "id": "beach-aguas-belas",
+      "name": "Águas Belas",
+      "island": "Santiago",
+      "nearest_town": "—",
+      "sand": "—",
+      "swimmable": "caution",
+      "latitude": null,
+      "longitude": null,
+      "coord_precision": null,
+      "coord_source": null,
+      "sources": [
+        "S9"
+      ],
+      "note": "Location not precisely sourced."
+    },
+    {
+      "id": "beach-praia-da-ponta-do-sol",
+      "name": "Praia da Ponta do Sol",
+      "island": "Santo Antão",
+      "nearest_town": "Ponta do Sol (north)",
+      "sand": "dark",
+      "swimmable": "caution",
+      "latitude": 17.202,
+      "longitude": -25.093,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S51",
+      "sources": [
+        "S22",
+        "S51"
+      ]
+    },
+    {
+      "id": "beach-praia-de-sinagoga",
+      "name": "Praia de Sinagoga",
+      "island": "Santo Antão",
+      "nearest_town": "Ribeira Grande (north)",
+      "sand": "light/pale",
+      "swimmable": "caution",
+      "latitude": 17.19,
+      "longitude": -25.075,
+      "coord_precision": "approx_area",
+      "coord_source": "S51",
+      "sources": [
+        "S22"
+      ],
+      "note": "North-coast beach between Ribeira Grande and Ponta do Sol; approximate."
+    },
+    {
+      "id": "beach-praia-do-frances-santo-antao",
+      "name": "Praia do Francês",
+      "island": "Santo Antão",
+      "nearest_town": "Tarrafal de Monte Trigo",
+      "sand": "dark",
+      "swimmable": "caution",
+      "latitude": 16.959,
+      "longitude": -25.31,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S50",
+      "sources": [
+        "S22"
+      ],
+      "note": "Sands with reputed medicinal properties; at/near Tarrafal de Monte Trigo."
+    },
+    {
+      "id": "beach-praia-do-topo",
+      "name": "Praia do Topo",
+      "island": "Santo Antão",
+      "nearest_town": "near Porto Novo",
+      "sand": "—",
+      "swimmable": "yes (wind-protected)",
+      "latitude": 17.017,
+      "longitude": -25.067,
+      "coord_precision": "approx_area",
+      "coord_source": "S50",
+      "sources": [
+        "S2"
+      ],
+      "note": "Just outside Porto Novo (São Vicente ferry arrival); approximate."
+    },
+    {
+      "id": "beach-praia-do-tarrafal",
+      "name": "Tarrafal de Monte Trigo (Praia do Tarrafal)",
+      "island": "Santo Antão",
+      "nearest_town": "Tarrafal de Monte Trigo (west)",
+      "sand": "black volcanic",
+      "swimmable": "yes (relatively calm)",
+      "latitude": 16.959,
+      "longitude": -25.31,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S50",
+      "sources": [
+        "S12",
+        "S22",
+        "S50"
+      ]
+    },
+    {
+      "id": "beach-d-botxe-de-rotcha",
+      "name": "D'Botxe de Rotcha (D'Botche de Rotcha)",
+      "island": "São Nicolau",
+      "nearest_town": "east of Ribeira Brava",
+      "sand": "pebbles/stones",
+      "swimmable": "caution",
+      "latitude": null,
+      "longitude": null,
+      "coord_precision": null,
+      "coord_source": null,
+      "sources": [
+        "S19"
+      ],
+      "note": "Small quiet pebble beach; exact coordinates not sourced."
+    },
+    {
+      "id": "beach-juncalinho",
+      "name": "Juncalinho",
+      "island": "São Nicolau",
+      "nearest_town": "Juncalinho village (NE)",
+      "sand": "volcanic rock + natural pools",
+      "swimmable": "yes (natural pools, when calm)",
+      "latitude": 16.613,
+      "longitude": -24.132,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S53",
+      "sources": [
+        "S12",
+        "S19",
+        "S53"
+      ]
+    },
+    {
+      "id": "beach-praia-branca",
+      "name": "Praia Branca",
+      "island": "São Nicolau",
+      "nearest_town": "Praia Branca village (NW)",
+      "sand": "—",
+      "swimmable": "caution",
+      "latitude": 16.642,
+      "longitude": -24.386,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S24",
+      "sources": [
+        "S23",
+        "S24"
+      ]
+    },
+    {
+      "id": "beach-praia-da-luz",
+      "name": "Praia da Luz",
+      "island": "São Nicolau",
+      "sand": "dark",
+      "latitude": 16.58,
+      "longitude": -24.373,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-do-barril",
+      "name": "Praia do Barril (Barril Beach)",
+      "island": "São Nicolau",
+      "nearest_town": "between Tarrafal SN and Ribeira da Prata",
+      "sand": "dark",
+      "swimmable": "caution",
+      "latitude": 16.6,
+      "longitude": -24.37,
+      "coord_precision": "approx_area",
+      "coord_source": "S52",
+      "sources": [
+        "S12",
+        "S23"
+      ],
+      "note": "Approximate; on the coast route north of Tarrafal de São Nicolau."
+    },
+    {
+      "id": "beach-praia-do-forçado",
+      "name": "Praia do Forçado",
+      "island": "São Nicolau",
+      "sand": "dark",
+      "latitude": 16.54,
+      "longitude": -24.29,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-do-frances-sao-nicolau",
+      "name": "Praia do Francês",
+      "island": "São Nicolau",
+      "sand": "dark",
+      "latitude": 16.594,
+      "longitude": -24.4,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-do-tarrafal-de-sao-nicolau",
+      "name": "Praia do Tarrafal de São Nicolau",
+      "island": "São Nicolau",
+      "nearest_town": "Tarrafal de São Nicolau (SW)",
+      "sand": "black volcanic",
+      "swimmable": "yes (with care)",
+      "latitude": 16.566,
+      "longitude": -24.357,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S52",
+      "sources": [
+        "S12",
+        "S23",
+        "S52"
+      ],
+      "note": "Sands reputedly rich in iodine/titanium (thalassotherapy)."
+    },
+    {
+      "id": "beach-baia-das-gatas",
+      "name": "Baía das Gatas",
+      "island": "São Vicente",
+      "nearest_town": "Baía das Gatas (NE of Mindelo)",
+      "sand": "golden",
+      "swimmable": "yes (natural pool)",
+      "latitude": 16.903,
+      "longitude": -24.91,
+      "coord_precision": "beach",
+      "coord_source": "S47",
+      "sources": [
+        "S1",
+        "S47"
+      ],
+      "note": "Baía das Gatas music festival each August (full-moon weekend)."
+    },
+    {
+      "id": "beach-jon-debra-beach",
+      "name": "Jon Debra Beach",
+      "island": "São Vicente",
+      "sand": "dark",
+      "latitude": 16.916,
+      "longitude": -24.966,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-grande",
+      "name": "Praia Grande",
+      "island": "São Vicente",
+      "nearest_town": "Calhau (east coast)",
+      "sand": "white",
+      "swimmable": "caution — windsurf conditions",
+      "latitude": 16.847,
+      "longitude": -24.868,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S57",
+      "sources": [
+        "S16",
+        "S17",
+        "S57"
+      ]
+    },
+    {
+      "id": "beach-praia-da-calheta-grande",
+      "name": "Praia da Calheta Grande",
+      "island": "São Vicente",
+      "sand": "golden",
+      "latitude": 16.792,
+      "longitude": -24.949,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    },
+    {
+      "id": "beach-praia-de-laginha",
+      "name": "Praia da Laginha",
+      "island": "São Vicente",
+      "nearest_town": "Mindelo (Matiota)",
+      "sand": "golden/white",
+      "swimmable": "yes (calm, sheltered)",
+      "latitude": 16.8953,
+      "longitude": -24.992,
+      "coord_precision": "beach",
+      "coord_source": "S46",
+      "sources": [
+        "S17",
+        "S46"
+      ]
+    },
+    {
+      "id": "beach-praia-de-sao-pedro",
+      "name": "Praia de São Pedro",
+      "island": "São Vicente",
+      "nearest_town": "São Pedro",
+      "sand": "golden",
+      "swimmable": "caution — strong wind",
+      "latitude": 16.824,
+      "longitude": -25.06,
+      "coord_precision": "approx_settlement",
+      "coord_source": "S48",
+      "sources": [
+        "S17",
+        "S18",
+        "S48"
+      ]
+    },
+    {
+      "id": "beach-praia-dos-flamengos",
+      "name": "Praia dos Flamengos (Praia de Flamengo)",
+      "island": "São Vicente",
+      "nearest_town": "~2.5 km SE of São Pedro",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 16.807,
+      "longitude": -25.045,
+      "coord_precision": "beach",
+      "coord_source": "S16",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "id": "beach-salamansa",
+      "name": "Salamansa",
+      "island": "São Vicente",
+      "nearest_town": "Salamansa (north)",
+      "sand": "golden",
+      "swimmable": "caution",
+      "latitude": 16.9,
+      "longitude": -24.97,
+      "coord_precision": "approx_area",
+      "coord_source": "S47",
+      "sources": [
+        "S12"
+      ],
+      "note": "Fishing-village beach ~4 km west of Baía das Gatas; approximate."
+    },
+    {
+      "id": "beach-sandy-beach",
+      "name": "Sandy Beach",
+      "island": "São Vicente",
+      "sand": "golden",
+      "latitude": 16.813,
+      "longitude": -24.871,
+      "coord_precision": "unverified",
+      "sources": [],
+      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+    }
+  ],
+  "coordinate_fields_note": "Each beach has flat 'latitude' and 'longitude' fields (WGS84 decimal degrees; negative longitude = West), plus 'coord_precision' and 'coord_source'. null latitude/longitude means no locatable source was found.",
+  "id_note": "Each beach's id is pinned here, not derived at build time: an id is a public link, so it must survive a rename, a respelling, or a rebuild from scratch. scripts/refresh_beaches.py copies it through and refuses to run if one is missing or repeated; use --assign-ids to mint ids for newly added beaches."
+}

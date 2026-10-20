@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.cache import cached, cached_redis
+from app.cache import cached_redis
 from app.clients import get_json
 from app.config import settings
 from app.schemas import SpeciesSummary
