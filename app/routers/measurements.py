@@ -4,7 +4,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
-from app.data.reference import local_datasets, local_measurements
+from app.data.reference import local_datasets, local_measurements, local_retrieved_at
 from app.links import measurement_links, page_links
 from app.rate_limiter import limiter
 from app.schemas import Measurement, Page
@@ -73,14 +73,16 @@ async def list_measurements(
         for measurement in rows[offset : offset + limit]
     ]
 
+    sources = sorted({measurement.dataset_id for measurement in rows})
     return Page[Measurement](
         total=len(rows),
         limit=limit,
         offset=offset,
         end_of_records=offset + limit >= len(rows),
         results=window,
-        sources=sorted({measurement.dataset_id for measurement in rows}),
+        sources=sources,
         links=page_links(request, limit=limit, offset=offset, total=len(rows)),
+        retrieved_at=local_retrieved_at(sources),
     )
 
 

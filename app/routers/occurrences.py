@@ -116,4 +116,5 @@ async def observations(
         results=results,
         sources=["inaturalist"],
         links=page_links(request, limit=limit, offset=offset, total=total),
+        retrieved_at=data.get("_retrieved_at"),
     )

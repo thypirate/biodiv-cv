@@ -369,3 +369,20 @@ def test_rate_limit_ignores_forwarded_headers_from_untrusted_peers(monkeypatch):
     assert client_ip(spoofed) == "9.9.9.9"
     monkeypatch.setattr(settings, "trusted_proxies", ["192.168.0.0/16"])
     assert client_ip(spoofed) == "10.0.0.1"
+
+
+def test_observations_report_when_they_were_fetched(client, monkeypatch):
+    """The iNaturalist response carries the fetch time; the router used to drop
+    it, leaving /v1/observations the only upstream page with a null."""
+
+    async def observations(**_kwargs):
+        return {
+            "results": [],
+            "total_results": 0,
+            "_retrieved_at": "2026-10-20T12:00:00Z",
+        }
+
+    monkeypatch.setattr(inaturalist, "observations", observations)
+    body = client.get("/v1/observations").json()
+
+    assert body["retrieved_at"] == "2026-10-20T12:00:00Z"

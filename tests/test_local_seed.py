@@ -205,3 +205,35 @@ def test_turtle_series_keep_each_report_edition_apart(measurements):
     assert nests[("turtle-foundation-ar-2022", "2021")] == 36146
     assert nests[("turtle-foundation-ar-2022", "2019")] == 7232
     assert nests[("turtle-foundation-ar-2022", "2009")] == 1602
+
+
+def test_every_resolved_name_is_committed(taxa, measurements):
+    """The seed must be rebuildable from a fresh clone.
+
+    GBIF resolutions used to live in a gitignored cache, so `--offline` on a
+    clean checkout produced a seed with every gbif_usage_key missing — 975
+    species links silently gone, exit code 0. They now live in
+    data-src/local/gbif_matches.csv, and this fails if a key in the seed has no
+    row behind it.
+    """
+    import csv
+
+    path = SRC / "gbif_matches.csv"
+    assert path.exists(), "the committed match table is what makes offline builds complete"
+
+    with path.open(encoding="utf-8") as handle:
+        matches = {
+            (row["scientific_name"], row["kingdom"]): row for row in csv.DictReader(handle)
+        }
+
+    keyed = [taxon for taxon in taxa if taxon.gbif_usage_key]
+    assert len(keyed) > 900, "the seed should carry the resolutions it was built with"
+
+    for taxon in keyed:
+        row = matches.get((taxon.scientific_name, taxon.kingdom or ""))
+        assert row, f"{taxon.scientific_name} has a key in the seed but no row in the table"
+        assert int(row["gbif_usage_key"]) == taxon.gbif_usage_key
+
+    for measurement in measurements:
+        if measurement.gbif_usage_key:
+            assert (measurement.scientific_name, "") in matches

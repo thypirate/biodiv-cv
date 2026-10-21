@@ -4,7 +4,7 @@ from typing import Any
 
 from fastapi import APIRouter, Query, Request
 
-from app.data.reference import local_taxa
+from app.data.reference import local_retrieved_at, local_taxa
 from app.links import checklist_links, page_links
 from app.rate_limiter import limiter
 from app.schemas import ChecklistTaxon, Page
@@ -82,14 +82,16 @@ async def list_taxa(
         for taxon in rows[offset : offset + limit]
     ]
 
+    sources = sorted({taxon.dataset_id for taxon in rows})
     return Page[ChecklistTaxon](
         total=len(rows),
         limit=limit,
         offset=offset,
         end_of_records=offset + limit >= len(rows),
         results=window,
-        sources=sorted({taxon.dataset_id for taxon in rows}),
+        sources=sources,
         links=page_links(request, limit=limit, offset=offset, total=len(rows)),
+        retrieved_at=local_retrieved_at(sources),
     )
 
 

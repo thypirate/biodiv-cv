@@ -41,6 +41,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -51,7 +52,6 @@ from app.schemas import ChecklistTaxon, LocalDataset, Measurement  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data-src" / "local"
 OUT = ROOT / "app" / "data" / "local"
-CACHE = Path(__file__).resolve().parent / ".cache"
 
 GBIF_MATCH = "https://api.gbif.org/v1/species/match"
 INAT_TAXA = "https://api.inaturalist.org/v1/taxa"
@@ -75,63 +75,101 @@ def _get(url: str, params: dict[str, str]) -> dict:
 
 
 class Resolver:
-    """GBIF and iNaturalist lookups, cached on disk between runs."""
+    """Name resolutions, held in a **committed** CSV rather than a local cache.
+
+    `data-src/local/gbif_matches.csv` is part of the repository because it is a
+    build *input*, not a by-product: without it an offline build has no keys to
+    give, and it used to produce a seed with every `gbif_usage_key` silently
+    missing — 975 species links quietly turned into none, exit code 0. A
+    contributor fixing one typo in a CSV would have shipped that.
+
+    So resolutions live beside the data they resolve, are reviewable in a diff,
+    and make `--offline` produce byte-identical output to an online run. Only a
+    name that is *new* needs the network, and then only once, after which it is
+    committed too.
+    """
+
+    FIELDS = [
+        "scientific_name",
+        "kingdom",
+        "gbif_usage_key",
+        "gbif_match_type",
+        "gbif_confidence",
+        "accepted_name",
+        "inat_taxon_id",
+        "resolved_at",
+    ]
 
     def __init__(self, *, offline: bool) -> None:
         self.offline = offline
-        CACHE.mkdir(exist_ok=True)
-        self.gbif_path = CACHE / "gbif_match.json"
-        self.inat_path = CACHE / "inat_taxa.json"
-        self.gbif: dict[str, dict] = self._load(self.gbif_path)
-        self.inat: dict[str, int | None] = self._load(self.inat_path)
+        self.path = SRC / "gbif_matches.csv"
+        self.rows: dict[tuple[str, str], dict] = {}
         self.calls = 0
+        self.added = 0
 
-    @staticmethod
-    def _load(path: Path) -> dict:
-        if path.exists():
-            return json.loads(path.read_text(encoding="utf-8"))
-        return {}
+        if self.path.exists():
+            with self.path.open(encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    self.rows[(row["scientific_name"], row["kingdom"])] = row
+
+    @property
+    def resolved(self) -> int:
+        return sum(1 for row in self.rows.values() if row.get("gbif_usage_key"))
 
     def save(self) -> None:
-        self.gbif_path.write_text(json.dumps(self.gbif, indent=1, sort_keys=True), encoding="utf-8")
-        self.inat_path.write_text(json.dumps(self.inat, indent=1, sort_keys=True), encoding="utf-8")
-
-    def _checkpoint(self) -> None:
-        """Save every so often: a first run is ~1000 requests, and losing them
-        all to a Ctrl-C or a dropped connection would be a waste."""
-        if self.calls % 50 == 0:
-            self.save()
+        ordered = sorted(self.rows.values(), key=lambda row: (row["kingdom"], row["scientific_name"]))
+        with self.path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=self.FIELDS)
+            writer.writeheader()
+            writer.writerows({field: row.get(field, "") for field in self.FIELDS} for row in ordered)
 
     def match(self, name: str, kingdom: str | None) -> dict:
-        """GBIF backbone match. `strict` so a near-miss is reported, not assumed."""
-        key = f"{name}|{kingdom or ''}"
-        if key not in self.gbif:
+        """GBIF backbone match. `strict`, so a near-miss is reported, not assumed."""
+        key = (name, kingdom or "")
+        row = self.rows.get(key)
+        if row is None:
             if self.offline:
                 return {}
             result = _get(GBIF_MATCH, {"name": name, "kingdom": kingdom or "", "strict": "true"})
             self.calls += 1
-            self.gbif[key] = {
-                "usageKey": result.get("usageKey"),
-                "matchType": result.get("matchType", "NONE"),
-                "confidence": result.get("confidence"),
-                "scientificName": result.get("scientificName"),
-                "status": result.get("status"),
+            self.added += 1
+            row = self.rows[key] = {
+                "scientific_name": name,
+                "kingdom": kingdom or "",
+                "gbif_usage_key": result.get("usageKey") or "",
+                "gbif_match_type": result.get("matchType") or "NONE",
+                "gbif_confidence": result.get("confidence") or "",
+                "accepted_name": result.get("scientificName") or "",
+                "inat_taxon_id": "",
+                "resolved_at": datetime.now(timezone.utc).date().isoformat(),
             }
-            self._checkpoint()
-        return self.gbif[key]
+            if self.calls % 50 == 0:
+                self.save()  # a first run is ~1000 requests; do not lose them to a Ctrl-C
 
-    def inat_id(self, name: str) -> int | None:
+        return {
+            "usageKey": int(row["gbif_usage_key"]) if row.get("gbif_usage_key") else None,
+            "matchType": row.get("gbif_match_type") or "NONE",
+            "confidence": row.get("gbif_confidence") or None,
+            "scientificName": row.get("accepted_name") or None,
+        }
+
+    def inat_id(self, name: str, kingdom: str | None) -> int | None:
         """iNaturalist has its own taxonomy with no GBIF key, so match by name."""
-        if name not in self.inat:
-            if self.offline:
-                return None
-            result = _get(INAT_TAXA, {"q": name, "per_page": "1"})
-            self.calls += 1
-            time.sleep(INAT_DELAY)
-            results = result.get("results") or []
-            self.inat[name] = results[0].get("id") if results else None
-            self._checkpoint()
-        return self.inat[name]
+        key = (name, kingdom or "")
+        row = self.rows.get(key)
+        if row is None:
+            return None
+        if row.get("inat_taxon_id"):
+            return int(row["inat_taxon_id"])
+        if self.offline or row.get("inat_taxon_id") == "none":
+            return None
+
+        result = _get(INAT_TAXA, {"q": name, "per_page": "1"})
+        self.calls += 1
+        time.sleep(INAT_DELAY)
+        results = result.get("results") or []
+        row["inat_taxon_id"] = str(results[0]["id"]) if results else "none"
+        return int(row["inat_taxon_id"]) if results else None
 
 
 def check_links(datasets) -> list[str]:
@@ -284,7 +322,7 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
                 f" (p{taxon.source_page})"
             )
         if with_inat and taxon.gbif_match_type == "EXACT":
-            taxon.inat_taxon_id = resolver.inat_id(taxon.scientific_name)
+            taxon.inat_taxon_id = resolver.inat_id(taxon.scientific_name, taxon.kingdom)
 
     for measurement in measurements:
         if measurement.scientific_name:
@@ -292,6 +330,26 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
             measurement.gbif_usage_key = match.get("usageKey")
 
     resolver.save()
+
+    keyed = sum(1 for taxon in taxa if taxon.gbif_usage_key)
+    if keyed < resolver.resolved:
+        problems.append(
+            f"the seed would carry {keyed} GBIF keys but data-src/local/gbif_matches.csv "
+            f"holds {resolver.resolved} — resolutions were lost, not gained"
+        )
+    unresolved = sorted(
+        {(taxon.scientific_name, taxon.kingdom or "") for taxon in taxa if not taxon.gbif_usage_key}
+        - {key for key, row in resolver.rows.items() if not row.get("gbif_usage_key")}
+    )
+    if unresolved:
+        problems.append(
+            f"{len(unresolved)} names are not in gbif_matches.csv"
+            + (" — rerun without --offline to resolve and commit them" if offline else "")
+        )
+    if problems:
+        for problem in problems:
+            print(f"  ! {problem}", file=sys.stderr)
+        sys.exit(f"{len(problems)} problems — nothing written")
 
     exact = sum(1 for taxon in taxa if taxon.gbif_match_type == "EXACT")
     report.append(f"{len(datasets)} datasets, {len(taxa)} taxa, {len(measurements)} measurements")

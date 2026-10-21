@@ -246,3 +246,24 @@ def test_assessment_criteria_are_kept(client):
     assert body["total"] == 27  # 29.3% of the 92 assessed taxa, as the paper states
     assert any(row["status_criteria"] for row in body["results"])
     assert all(row["endemism"] == "cabo_verde" for row in body["results"])
+
+
+def test_retrieved_at_reports_when_the_data_was_obtained(client):
+    """Not the request time — a client already knows that. For bundled data it
+    is the date the source document was read, which datasets.csv records."""
+    everything = client.get("/v1/measurements", params={"limit": 1}).json()
+    one_source = client.get(
+        "/v1/measurements", params={"dataset": "ine-2016", "limit": 1}
+    ).json()
+
+    assert everything["retrieved_at"], "a paginated response must say how old its data is"
+    assert one_source["retrieved_at"] == "2026-10-16"
+    # Across datasets the freshest wins, so it is never older than any one of them.
+    assert everything["retrieved_at"] >= one_source["retrieved_at"]
+
+
+def test_an_empty_page_still_says_how_old_the_seed_is(client):
+    body = client.get("/v1/checklist", params={"q": "zzzz-no-such-taxon"}).json()
+
+    assert body["total"] == 0
+    assert body["retrieved_at"], "an empty result is still an answer from dated data"

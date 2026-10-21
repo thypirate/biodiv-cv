@@ -27,7 +27,12 @@ class Page(Linked, Generic[T]):
     results: list[T]
     sources: list[str] = Field(default_factory=list, description="Upstream datasets used")
     retrieved_at: str | None = Field(
-        None, description="Cached data can be older than the request."
+        None,
+        description=(
+            "When this data was obtained, not when you asked for it: the upstream fetch "
+            "for live data — unchanged when the answer came from cache, so it shows how "
+            "old the data is — or the date the source document was read for bundled data."
+        ),
     )
 
 class Taxonomy(BaseModel):

@@ -3,6 +3,17 @@
 An open API aggregating biodiversity observations, species
 information, conservation status and protected areas for **Cape Verde**.
 
+Live at **<https://nosbiodiv.cv>** — [interactive docs](https://nosbiodiv.cv/docs),
+[OpenAPI spec](https://nosbiodiv.cv/openapi.json).
+
+Cabo Verde's biodiversity data is scattered: some in global databases that know
+little about the islands, much of it in national statistics, legal annexes and
+NGO monitoring reports that exist only as PDFs. This brings both together behind
+one API, with every figure traceable to the document it came from — so anyone
+building for Cabo Verde can query it instead of re-typing it, and can check who
+said what. Contributions of local data are welcome; see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Quick start
 
 ```bash
@@ -186,4 +197,18 @@ uv run pytest
 
 ## Licence
 
-Licensed under MIT for the code.
+**The code** is MIT.
+
+**The data is not ours to license.** Every record stays under the terms of
+whoever produced it, and those terms differ: GBIF and iNaturalist records are
+per-dataset and per-observation (CC0, CC BY or CC BY-NC), Wikipedia summaries
+are CC BY-SA 4.0, the INGT protected-area layer is CC BY 4.0, WDPA is
+non-commercial, and the national statistics and NGO reports are cited with
+attribution required unless their publisher says otherwise.
+
+`GET /v1/sources` lists every source behind a response with its licence,
+citation and a note on how it was read; paginated responses name the datasets
+they drew on in `sources`, and `retrieved_at` says when that data was obtained.
+Before reusing anything, check the terms of the specific sources involved and
+cite them — especially for anything commercial, where the non-commercial and
+share-alike terms above bite.

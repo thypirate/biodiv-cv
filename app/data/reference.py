@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from functools import lru_cache
 from pathlib import Path
 
@@ -107,3 +108,23 @@ def national_listings_by_gbif_key() -> dict[int, tuple[ChecklistTaxon, ...]]:
         if taxon.gbif_usage_key and taxon.national_status:
             index.setdefault(taxon.gbif_usage_key, []).append(taxon)
     return {key: tuple(value) for key, value in index.items()}
+
+
+def local_retrieved_at(dataset_ids: Iterable[str] | None = None) -> str | None:
+    """When the local data in a response was obtained from its sources.
+
+    The bundled seed is not fetched per request, so there is no "now" to
+    report: the honest answer is the date each dataset was taken from its
+    document, which `datasets.csv` records. For a response drawing on several,
+    the most recent wins — that is the age of the freshest thing in it. With no
+    datasets named (an empty result page), it falls back to the whole seed.
+    """
+    wanted = set(dataset_ids) if dataset_ids else None
+    dates = [
+        dataset.retrieved_at
+        for dataset in local_datasets()
+        if dataset.retrieved_at and (wanted is None or dataset.dataset_id in wanted)
+    ]
+    if not dates and wanted:
+        dates = [dataset.retrieved_at for dataset in local_datasets() if dataset.retrieved_at]
+    return max(dates) if dates else None
