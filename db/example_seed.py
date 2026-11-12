@@ -86,7 +86,8 @@ CREATE TABLE islands (
                     CHECK (island_group IN ('Barlavento', 'Sotavento')),
     area_km2        REAL    NOT NULL,
     highest_point_m INTEGER NOT NULL,
-    inhabited       INTEGER NOT NULL CHECK (inhabited IN (0, 1))  -- boolean
+    inhabited       INTEGER NOT NULL CHECK (inhabited IN (0, 1)), -- boolean
+    payload         TEXT NOT NULL
 );
 
 CREATE TABLE sources (
@@ -118,7 +119,14 @@ CREATE TABLE sites (
     marine               INTEGER CHECK (marine IN (0, 1)),   -- WDPA only; NULL for INGT rows
     area_ha              REAL,
     reported_area_km2    REAL,
-    year_established     INTEGER
+    year_established     INTEGER,
+    payload              TEXT NOT NULL
+);
+
+CREATE TABLE beach_sources (
+    id   TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    url  TEXT NOT NULL
 );
 
 -- Local data: documents held outside GBIF/iNaturalist/IUCN. One row per
@@ -136,7 +144,8 @@ CREATE TABLE local_datasets (
     temporal_coverage TEXT,
     retrieved_at TEXT,
     contact     TEXT,
-    notes       TEXT                                  -- how it was read, what was left out
+    notes       TEXT,                                 -- how it was read, what was left out
+    payload     TEXT NOT NULL
 );
 
 CREATE TABLE local_taxa (
@@ -149,11 +158,13 @@ CREATE TABLE local_taxa (
     kingdom         TEXT,
     family          TEXT,
     vernacular_pt   TEXT,
+    vernacular_kea  TEXT,
     islands         TEXT,                             -- ';'-separated island ids
     establishment_means TEXT,
     endemism        TEXT,
     national_status TEXT,                             -- code as printed (CR, R, I, LR, PA…)
     national_status_label TEXT,
+    national_status_source TEXT,
     status_criteria TEXT,
     previous_status TEXT,
     legal_protection TEXT,
@@ -162,7 +173,8 @@ CREATE TABLE local_taxa (
     accepted_name   TEXT,
     inat_taxon_id   INTEGER,
     source_section  TEXT,
-    source_page     INTEGER
+    source_page     INTEGER,
+    payload         TEXT NOT NULL
 );
 
 CREATE TABLE local_measurements (
@@ -185,16 +197,19 @@ CREATE TABLE local_measurements (
                     CHECK (is_total IN (0, 1)),
     measurement_remarks TEXT,
     source_section  TEXT,
-    license         TEXT
+    license         TEXT,
+    payload         TEXT NOT NULL
 );
 
 CREATE INDEX idx_sites_island ON sites(island_id);
+CREATE INDEX idx_sites_kind ON sites(kind, id);
 CREATE INDEX idx_taxa_dataset ON local_taxa(dataset_id);
 CREATE INDEX idx_taxa_gbif ON local_taxa(gbif_usage_key);
 CREATE INDEX idx_taxa_status ON local_taxa(national_status);
 CREATE INDEX idx_measurements_dataset ON local_measurements(dataset_id);
 CREATE INDEX idx_measurements_type ON local_measurements(measurement_type);
 CREATE INDEX idx_measurements_island ON local_measurements(island_id);
+PRAGMA user_version = 1;
 """
 
 # The upstreams, described once. `local_datasets` carries the local ones.
@@ -224,9 +239,12 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
     connection.executescript(SCHEMA)
 
     connection.executemany(
-        "INSERT INTO islands VALUES (?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO islands VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         [
-            (i.id, i.name, i.capital or None, i.group, i.area_km2, i.highest_point_m, int(i.inhabited))
+            (
+                i.id, i.name, i.capital or None, i.group, i.area_km2, i.highest_point_m,
+                int(i.inhabited), json.dumps(i.model_dump(mode="json"), ensure_ascii=False),
+            )
             for i in ISLANDS
         ],
     )
@@ -241,8 +259,8 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
     connection.executemany(
         "INSERT INTO sites (id, island_id, name, description, kind, latitude, longitude, wdpa_id,"
         " legal_instrument, legal_instrument_url, url, data_quality, iucn_category, marine,"
-        " area_ha, reported_area_km2, year_established)"
-        " VALUES (?, ?, ?, ?, 'protected_area', ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?)",
+        " area_ha, reported_area_km2, year_established, payload)"
+        " VALUES (?, ?, ?, ?, 'protected_area', ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)",
         [
             (
                 area.id,
@@ -260,6 +278,7 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
                 area.area_ha,
                 area.reported_area_km2,
                 getattr(area, "year_established", None),
+                json.dumps(area.model_dump(mode="json"), ensure_ascii=False),
             )
             for area in areas
         ],
@@ -268,7 +287,7 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
     beaches = json.loads(BEACHES.read_text(encoding="utf-8"))
     connection.executemany(
         "INSERT INTO sites (id, island_id, name, description, kind, latitude, longitude,"
-        " data_quality) VALUES (?, ?, ?, ?, 'beach', ?, ?, 'ingt')",
+        " data_quality, payload) VALUES (?, ?, ?, ?, 'beach', ?, ?, 'ingt', ?)",
         [
             (
                 beach["id"],
@@ -277,42 +296,51 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
                 beach.get("sand"),
                 (beach.get("coordinates") or {}).get("latitude"),
                 (beach.get("coordinates") or {}).get("longitude"),
+                json.dumps(beach, ensure_ascii=False),
             )
             for beach in beaches
         ],
     )
 
+    beach_sources = json.loads((ROOT / "app" / "data" / "beach_sources.json").read_text(encoding="utf-8"))
     connection.executemany(
-        "INSERT INTO local_datasets VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO beach_sources (id, name, url) VALUES (?, ?, ?)",
+        [(source_id, source["name"], source["url"]) for source_id, source in beach_sources.items()],
+    )
+
+    connection.executemany(
+        "INSERT INTO local_datasets VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [
             (
                 d.dataset_id, d.title, d.publisher, d.url, d.type, d.license, d.access,
                 d.citation, d.temporal_coverage, d.retrieved_at, d.contact, d.notes,
+                json.dumps(d.model_dump(mode="json"), ensure_ascii=False),
             )
             for d in local_datasets()
         ],
     )
     connection.executemany(
         "INSERT INTO local_taxa (dataset_id, verbatim_name, scientific_name, authorship, rank,"
-        " kingdom, family, vernacular_pt, islands, establishment_means, endemism, national_status,"
-        " national_status_label, status_criteria, previous_status, legal_protection,"
+        " kingdom, family, vernacular_pt, vernacular_kea, islands, establishment_means, endemism, national_status,"
+        " national_status_label, national_status_source, status_criteria, previous_status, legal_protection,"
         " gbif_usage_key, gbif_match_type, accepted_name, inat_taxon_id, source_section,"
-        " source_page)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        " source_page, payload)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [
             (
                 t.dataset_id, t.verbatim_name, t.scientific_name, t.authorship, t.rank, t.kingdom,
-                t.family, t.vernacular_pt, ";".join(t.islands) or None, t.establishment_means,
-                t.endemism, t.national_status, t.national_status_label, t.status_criteria,
+                t.family, t.vernacular_pt, t.vernacular_kea, ";".join(t.islands) or None, t.establishment_means,
+                t.endemism, t.national_status, t.national_status_label, t.national_status_source, t.status_criteria,
                 t.previous_status, t.legal_protection, t.gbif_usage_key, t.gbif_match_type,
                 t.accepted_name, t.inat_taxon_id, t.source_section, t.source_page,
+                json.dumps(t.model_dump(mode="json"), ensure_ascii=False),
             )
             for t in local_taxa()
         ],
     )
     connection.executemany(
         "INSERT INTO local_measurements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
-        " ?, ?, ?)",
+        " ?, ?, ?, ?)",
         [
             (
                 m.measurement_id, m.dataset_id, m.event_date, m.island_id, m.location_id,
@@ -320,6 +348,7 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
                 m.measurement_value, m.value_min, m.value_max, m.value_qualifier,
                 m.measurement_unit, m.taxonomic_group, int(m.is_total), m.measurement_remarks,
                 m.source_section, m.license,
+                json.dumps(m.model_dump(mode="json"), ensure_ascii=False),
             )
             for m in local_measurements()
         ],
@@ -329,7 +358,7 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
     return {
         table: connection.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
         for table in ("islands", "sources", "sites", "local_datasets", "local_taxa",
-                      "local_measurements")
+                      "local_measurements", "beach_sources")
     }
 
 

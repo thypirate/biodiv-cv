@@ -4,7 +4,8 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
-from app.data.reference import INGT_NOTE, INGT_SOURCE, protected_areas
+from app import database
+from app.data.reference import INGT_NOTE, INGT_SOURCE
 from app.schemas import ProtectedArea
 from app.sources import protectedplanet
 from app.clients import optional
@@ -13,12 +14,13 @@ from app.rate_limiter import limiter
 router = APIRouter(prefix="/v1/protected-areas", tags=["protected areas"])
 
 
-async def _load() -> tuple[list[ProtectedArea], bool]:
+async def _load(request: Request) -> tuple[list[ProtectedArea], bool]:
     """Official INGT data by default; WDPA instead when a token is configured."""
     live = await optional(protectedplanet.list_areas(limit=100))
     if live:
         return live, True
-    return list(protected_areas()), False
+    rows = await database.protected_areas(request.app.state.database)
+    return [ProtectedArea.model_validate(row) for row in rows], False
 
 
 @router.get("", summary="Protected areas of Cape Verde")
@@ -31,7 +33,7 @@ async def list_areas(
     ),
     marine: bool | None = Query(None, description="WDPA only; INGT does not classify these"),
 ) -> dict[str, Any]:
-    areas, from_wdpa = await _load()
+    areas, from_wdpa = await _load(request)
 
     if island:
         needle = island.casefold()
@@ -55,7 +57,7 @@ async def list_areas(
 @router.get("/designations", summary="Legal categories, with counts")
 @limiter.limit("120/minute")
 async def designations(request: Request) -> list[dict[str, Any]]:
-    areas, _ = await _load()
+    areas, _ = await _load(request)
     counts: dict[str, dict[str, Any]] = {}
     for area in areas:
         if not area.designation:
@@ -73,7 +75,7 @@ async def designations(request: Request) -> list[dict[str, Any]]:
 @router.get("/{area_id}", response_model=ProtectedArea, summary="A single protected area")
 @limiter.limit("120/minute")
 async def get_area(request: Request, area_id: str) -> ProtectedArea:
-    areas, _ = await _load()
+    areas, _ = await _load(request)
     for area in areas:
         if area.id == area_id:
             return area

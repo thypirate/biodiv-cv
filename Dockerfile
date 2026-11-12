@@ -18,11 +18,9 @@ COPY static ./static
 
 ENV PATH="/app/.venv/bin:$PATH"
 
-# A SQLite copy of the bundled data, for anyone who would rather query it with
-# SQL than read the JSON. Built here rather than at boot because every input is
-# already in the image: the result is deterministic, identical across replicas,
-# and read-only at runtime. Railway's filesystem is ephemeral, so a database
-# written after start would be lost on redeploy — this one never is.
+# Build the read-only SQLite runtime store from the bundled local/reference
+# data. Build-time generation keeps it deterministic and identical across
+# replicas; app/database.py opens this file read-only at startup.
 COPY db ./db
 RUN python -m db.example_seed --db /app/db/cvbio.sqlite3
 

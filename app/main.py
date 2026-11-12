@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 
 from pathlib import Path
 
-from app import clients
+from app import clients, database
 from app.config import settings
 from app.routers import beaches, checklist, measurements, meta, occurrences, protected_areas, species
 from app.redis_db import  init_redis, close_redis
@@ -31,11 +31,17 @@ please cite them in anything you build.
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await init_redis()
-    await clients.startup()
-    yield
-    await clients.shutdown()
-    await close_redis()
+    app.state.database = await database.open_database()
+    try:
+        await init_redis()
+        await clients.startup()
+        try:
+            yield
+        finally:
+            await clients.shutdown()
+            await close_redis()
+    finally:
+        await app.state.database.close()
 
 
 

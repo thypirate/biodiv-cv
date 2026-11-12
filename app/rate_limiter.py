@@ -8,7 +8,7 @@ from app.config import settings
 
 
 def _limiter_storage_uri() -> str:
-    if not settings.redis_enabled:
+    if settings.testing:
         return "memory://"
     auth = ""
     if settings.redis_pwd:
@@ -75,5 +75,5 @@ limiter = Limiter(
     key_func=client_ip,
     default_limits=["120/minute"],
     storage_uri=_limiter_storage_uri(),
-    in_memory_fallback_enabled=True,
+    in_memory_fallback_enabled=False,
 )

@@ -1,41 +1,30 @@
 from __future__ import annotations
 
-import json
-from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
 
-from app.data.reference import BEACH_SOURCES
+from app import database
 from app.schemas import Beach
 from app.rate_limiter import limiter
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-
 router = APIRouter(prefix="/v1/beaches", tags=["beaches"])
-
-
-@lru_cache
-def _load_beaches() -> tuple[Beach, ...]:
-    raw = json.loads((DATA_DIR / "beaches.json").read_text(encoding="utf-8"))
-    return tuple(Beach(**row) for row in raw)
 
 @router.get("", summary="Beaches of Cape Verde")
 @limiter.limit("120/minute")
 async def list_beaches(request: Request) -> dict[str, Any]:
-    beaches = _load_beaches()
+    connection = request.app.state.database
+    beaches = [Beach.model_validate(row) for row in await database.beaches(connection)]
     return {
         "total": len(beaches),
         "results": beaches,
-        "sources": BEACH_SOURCES,
+        "sources": await database.beach_sources(connection),
     }
 
 @router.get("/{beach_id}", response_model=Beach, summary="A single beach")
 @limiter.limit("120/minute")
 async def get_beach(request: Request, beach_id: str) -> Beach:
-    beaches = _load_beaches()
-    for beach in beaches:
-        if beach.id == beach_id:
-            return beach
-    raise HTTPException(status_code=404, detail=f"Beach '{beach_id}' not found")
+    row = await database.beach(request.app.state.database, beach_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail=f"Beach '{beach_id}' not found")
+    return Beach.model_validate(row)

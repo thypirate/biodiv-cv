@@ -8,10 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from app.data.reference import BEACH_SOURCES, ISLANDS
+from app.data.reference import ISLANDS
 
 ROOT = Path(__file__).resolve().parent.parent
 SERVED = ROOT / "app" / "data" / "beaches.json"
+SERVED_SOURCES = ROOT / "app" / "data" / "beach_sources.json"
 COMPILED = ROOT / "data-src" / "beaches" / "beaches.json"
 
 
@@ -56,8 +57,9 @@ def test_every_beach_comes_from_the_compiled_source(beaches):
 
 def test_sources_are_served_and_cited(beaches):
     compiled = json.loads(COMPILED.read_text(encoding="utf-8"))
-    assert {code.lower() for code in compiled["sources"]} == set(BEACH_SOURCES)
-    for source in BEACH_SOURCES.values():
+    sources = json.loads(SERVED_SOURCES.read_text(encoding="utf-8"))
+    assert {code.lower() for code in compiled["sources"]} == set(sources)
+    for source in sources.values():
         assert source["name"] and source["url"]
 
 

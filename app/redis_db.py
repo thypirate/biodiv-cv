@@ -13,12 +13,11 @@ redis: Redis | None = None
 
 
 async def init_redis() -> None:
-    """Connect at app startup. Never raises: an unreachable Redis is a
-    degraded mode, not a boot failure."""
+    """Connect at startup; Redis is required outside test mode."""
     global redis
 
-    if not settings.redis_enabled:
-        log.info("Redis disabled")
+    if settings.testing:
+        log.info("Redis disabled in test mode")
         redis = None
         return
 
@@ -37,13 +36,11 @@ async def init_redis() -> None:
     try:
         await client.ping()
     except (RedisError, OSError) as exc:
-        log.warning(
-            "Redis unavailable at %s:%s (%s);",
-            settings.redis_host, settings.redis_port, exc,
-        )
         await _quietly_close(client)
         redis = None
-        return
+        raise RuntimeError(
+            f"Required Redis is unavailable at {settings.redis_host}:{settings.redis_port}"
+        ) from exc
 
     redis = client
     log.info("Redis connected at %s:%s db=%s",

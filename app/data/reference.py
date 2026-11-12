@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable
 from functools import lru_cache
 from pathlib import Path
 
@@ -55,14 +54,6 @@ INGT_NOTE = (
     "is not bundled — fetch it from the WFS URL in `source.geometry`."
 )
 
-# The 55 sources the beach inventory cites, generated beside beaches.json by
-# scripts/refresh_beaches.py from data-src/beaches/beaches.json. Served as-is
-# at /v1/beaches so every beach can be traced back to whoever named it.
-BEACH_SOURCES: dict[str, dict[str, str]] = json.loads(
-    (DATA_DIR / "beach_sources.json").read_text(encoding="utf-8")
-)
-
-
 # --- local data ------------------------------------------------------------
 #
 # Built from the reviewable CSVs in data-src/local by
@@ -91,40 +82,3 @@ def local_measurements() -> tuple[Measurement, ...]:
     """Aggregate figures from reports and national statistics."""
     raw = json.loads((LOCAL_DIR / "measurements.json").read_text(encoding="utf-8"))
     return tuple(Measurement(**row) for row in raw)
-
-
-@lru_cache
-def national_listings_by_gbif_key() -> dict[int, tuple[ChecklistTaxon, ...]]:
-    """GBIF usage key -> every listing of it, for enriching /v1/species.
-
-    A taxon is often named by more than one source: Caretta caretta is in both
-    Decreto-Lei 8/2022 and the sea turtle law, and endemic plants are in both
-    the decree and the Romeiras assessment. Each listing is kept with its own
-    source and category, because they are separate statements that sometimes
-    disagree — merging them would invent a verdict no source gave.
-    """
-    index: dict[int, list[ChecklistTaxon]] = {}
-    for taxon in local_taxa():
-        if taxon.gbif_usage_key and taxon.national_status:
-            index.setdefault(taxon.gbif_usage_key, []).append(taxon)
-    return {key: tuple(value) for key, value in index.items()}
-
-
-def local_retrieved_at(dataset_ids: Iterable[str] | None = None) -> str | None:
-    """When the local data in a response was obtained from its sources.
-
-    The bundled seed is not fetched per request, so there is no "now" to
-    report: the honest answer is the date each dataset was taken from its
-    document, which `datasets.csv` records. For a response drawing on several,
-    the most recent wins — that is the age of the freshest thing in it. With no
-    datasets named (an empty result page), it falls back to the whole seed.
-    """
-    wanted = set(dataset_ids) if dataset_ids else None
-    dates = [
-        dataset.retrieved_at
-        for dataset in local_datasets()
-        if dataset.retrieved_at and (wanted is None or dataset.dataset_id in wanted)
-    ]
-    if not dates and wanted:
-        dates = [dataset.retrieved_at for dataset in local_datasets() if dataset.retrieved_at]
-    return max(dates) if dates else None

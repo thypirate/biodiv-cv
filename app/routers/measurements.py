@@ -4,39 +4,12 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
-from app.data.reference import local_datasets, local_measurements, local_retrieved_at
+from app import database
 from app.links import measurement_links, page_links
 from app.rate_limiter import limiter
 from app.schemas import Measurement, Page
 
 router = APIRouter(prefix="/v1/measurements", tags=["measurements"])
-
-
-def _matches(
-    measurement: Measurement,
-    *,
-    island: str | None,
-    species: str | None,
-    type_: str | None,
-    year: str | None,
-    dataset: str | None,
-    include_totals: bool,
-) -> bool:
-    if island and measurement.island_id != island:
-        return False
-    if species and (measurement.scientific_name or "").casefold() != species.casefold():
-        return False
-    if type_ and measurement.measurement_type != type_:
-        return False
-    if dataset and measurement.dataset_id != dataset:
-        return False
-    if year and not (measurement.event_date or "").startswith(year):
-        # A nesting season is an interval ("2025-06/2025-10"), so a year
-        # matches when the period starts in it.
-        return False
-    if not include_totals and measurement.is_total:
-        return False
-    return True
 
 
 @router.get("", response_model=Page[Measurement], summary="Figures from local reports and statistics")
@@ -56,33 +29,33 @@ async def list_measurements(
     limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
 ) -> Page[Measurement]:
-    rows = [
-        measurement for measurement in local_measurements()
-        if _matches(
-            measurement,
-            island=island,
-            species=species,
-            type_=type,
-            year=year,
-            dataset=dataset,
-            include_totals=include_totals,
-        )
-    ]
-    window = [
-        measurement.model_copy(update={"links": measurement_links(measurement)})
-        for measurement in rows[offset : offset + limit]
-    ]
-
-    sources = sorted({measurement.dataset_id for measurement in rows})
-    return Page[Measurement](
-        total=len(rows),
+    connection = request.app.state.database
+    total, rows, sources = await database.measurement_page(
+        connection,
+        island=island,
+        species=species,
+        type_=type,
+        year=year,
+        dataset=dataset,
+        include_totals=include_totals,
         limit=limit,
         offset=offset,
-        end_of_records=offset + limit >= len(rows),
+    )
+    measurements = [Measurement.model_validate(row) for row in rows]
+    window = [
+        measurement.model_copy(update={"links": measurement_links(measurement)})
+        for measurement in measurements
+    ]
+
+    return Page[Measurement](
+        total=total,
+        limit=limit,
+        offset=offset,
+        end_of_records=offset + limit >= total,
         results=window,
         sources=sources,
-        links=page_links(request, limit=limit, offset=offset, total=len(rows)),
-        retrieved_at=local_retrieved_at(sources),
+        links=page_links(request, limit=limit, offset=offset, total=total),
+        retrieved_at=await database.local_retrieved_at(connection, sources),
     )
 
 
@@ -90,7 +63,9 @@ async def list_measurements(
 @limiter.limit("120/minute")
 async def types(request: Request) -> list[dict[str, Any]]:
     counts: dict[str, dict[str, Any]] = {}
-    for measurement in local_measurements():
+    rows = await database.all_measurements(request.app.state.database)
+    for row in rows:
+        measurement = Measurement.model_validate(row)
         row = counts.setdefault(
             measurement.measurement_type,
             {
@@ -117,10 +92,14 @@ async def types(request: Request) -> list[dict[str, Any]]:
 @router.get("/{measurement_id}", response_model=Measurement, summary="A single measurement")
 @limiter.limit("120/minute")
 async def get_measurement(request: Request, measurement_id: str) -> Measurement:
-    for measurement in local_measurements():
-        if measurement.measurement_id == measurement_id:
-            return measurement.model_copy(update={"links": measurement_links(measurement)})
-    known = {dataset.dataset_id for dataset in local_datasets()}
+    row = await database.measurement(request.app.state.database, measurement_id)
+    if row:
+        measurement = Measurement.model_validate(row)
+        return measurement.model_copy(update={"links": measurement_links(measurement)})
+    known = {
+        dataset["dataset_id"]
+        for dataset in await database.local_datasets(request.app.state.database)
+    }
     raise HTTPException(
         status_code=404,
         detail=f"Measurement '{measurement_id}' not found. Ids are prefixed by dataset: {sorted(known)}",

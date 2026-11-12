@@ -26,30 +26,30 @@ uv run main.py           # http://127.0.0.1:8000
 
 ## Endpoints
 
-| Endpoint                               | What it does                                                                                  |
-| -------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `GET /health`                          | Liveness, plus cache hit rate and what the cache has done since boot                          |
-| `GET /v1/species/search?q=`            | Search the GBIF backbone by scientific or common name                                         |
-| `GET /v1/species/resolve?name=`        | Fuzzy-match a scientific name to a full profile                                               |
-| `GET /v1/species/top?limit=`           | Most-recorded species in Cape Verde                                                           |
+| Endpoint                               | What it does                                                                                              |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `GET /health`                          | Liveness, plus cache hit rate and what the cache has done since boot                                      |
+| `GET /v1/species/search?q=`            | Search the GBIF backbone by scientific or common name                                                     |
+| `GET /v1/species/resolve?name=`        | Fuzzy-match a scientific name to a full profile                                                           |
+| `GET /v1/species/top?limit=`           | Most-recorded species in Cape Verde                                                                       |
 | `GET /v1/species/{key}`                | Merged profile: taxonomy, common names, IUCN status, Wikipedia summary, record count, national protection |
-| `GET /v1/species/{key}/conservation`   | IUCN Red List category alone                                                                  |
-| `GET /v1/occurrences`                  | Records in Cape Verde — filter by taxon, name, year, basis of record, coordinates             |
-| `GET /v1/occurrences/stats`            | National totals, breakdown by kingdom, basis of record and year                               |
-| `GET /v1/observations`                 | Community observations from iNaturalist                                                       |
-| `GET /v1/protected-areas`              | All 47 protected areas, filterable by island and legal category                               |
-| `GET /v1/protected-areas/designations` | The five legal categories, with counts and total area                                         |
-| `GET /v1/protected-areas/{id}`         | One protected area, with area, centroid, bbox and establishing decree                         |
-| `GET /v1/islands`                      | The ten islands, with area and highest point                                                  |
-| `GET /v1/islands/{id}`                 | One island                                                                                    |
-| `GET /v1/sources`                      | Every source — upstream APIs and the ten local datasets — with licence and provenance         |
-| `GET /v1/beaches`                      | Lists known beaches in Cape Verde                                                             |
-| `GET /v1/beaches/{id}`                 | One beach in Cape Verde                                                                       |
-| `GET /v1/checklist`                    | Taxa on Cape Verde's own lists — filter by island, endemism, national category, kingdom, text |
-| `GET /v1/checklist/statuses`           | National threat categories, with counts and the labels each source prints                     |
-| `GET /v1/measurements`                 | Figures from national statistics and monitoring reports — filter by island, species, type, year |
-| `GET /v1/measurements/types`           | The measurement vocabulary in use, with counts, units and datasets                            |
-| `GET /v1/measurements/{id}`            | One measurement, with its provenance                                                          |
+| `GET /v1/species/{key}/conservation`   | IUCN Red List category alone                                                                              |
+| `GET /v1/occurrences`                  | Records in Cape Verde — filter by taxon, name, year, basis of record, coordinates                         |
+| `GET /v1/occurrences/stats`            | National totals, breakdown by kingdom, basis of record and year                                           |
+| `GET /v1/observations`                 | Community observations from iNaturalist                                                                   |
+| `GET /v1/protected-areas`              | All 47 protected areas, filterable by island and legal category                                           |
+| `GET /v1/protected-areas/designations` | The five legal categories, with counts and total area                                                     |
+| `GET /v1/protected-areas/{id}`         | One protected area, with area, centroid, bbox and establishing decree                                     |
+| `GET /v1/islands`                      | The ten islands, with area and highest point                                                              |
+| `GET /v1/islands/{id}`                 | One island                                                                                                |
+| `GET /v1/sources`                      | Every source — upstream APIs and the ten local datasets — with licence and provenance                     |
+| `GET /v1/beaches`                      | Lists known beaches in Cape Verde                                                                         |
+| `GET /v1/beaches/{id}`                 | One beach in Cape Verde                                                                                   |
+| `GET /v1/checklist`                    | Taxa on Cape Verde's own lists — filter by island, endemism, national category, kingdom, text             |
+| `GET /v1/checklist/statuses`           | National threat categories, with counts and the labels each source prints                                 |
+| `GET /v1/measurements`                 | Figures from national statistics and monitoring reports — filter by island, species, type, year           |
+| `GET /v1/measurements/types`           | The measurement vocabulary in use, with counts, units and datasets                                        |
+| `GET /v1/measurements/{id}`            | One measurement, with its provenance                                                                      |
 
 Species and occurrence responses carry hypermedia `_links` — see
 [Hypermedia (HATEOAS)](#hypermedia-hateoas).
@@ -66,7 +66,7 @@ Two habits of this data are worth knowing before you query it.
 
 **Nothing is merged.** Where sources disagree, every statement is served. A
 species profile therefore carries `conservation` (GBIF's global IUCN category)
-*and* a `national_protection` array, which may hold several entries:
+_and_ a `national_protection` array, which may hold several entries:
 
 ```bash
 curl 'http://127.0.0.1:8000/v1/species/2768857'   # Asparagus squarrosus
@@ -77,10 +77,18 @@ curl 'http://127.0.0.1:8000/v1/species/2768857'   # Asparagus squarrosus
   "canonical_name": "Asparagus squarrosus",
   "conservation": { "code": "LC", "source": "GBIF / IUCN Red List" },
   "national_protection": [
-    { "status": "LR", "status_label": "Risco Baixo (LR)",
-      "legal_protection": "Decreto-Lei 8/2022, Anexo I", "dataset_id": "decreto-lei-8-2022" },
-    { "status": "NT", "status_label": "NT",
-      "status_criteria": null, "dataset_id": "romeiras-2015" }
+    {
+      "status": "LR",
+      "status_label": "Risco Baixo (LR)",
+      "legal_protection": "Decreto-Lei 8/2022, Anexo I",
+      "dataset_id": "decreto-lei-8-2022"
+    },
+    {
+      "status": "NT",
+      "status_label": "NT",
+      "status_criteria": null,
+      "dataset_id": "romeiras-2015"
+    }
   ]
 }
 ```
@@ -156,28 +164,27 @@ An occurrence links back at its taxon and out at the original record:
 }
 ```
 
-## SQLite copy
+## SQLite runtime data
 
-The same bundled data, as a database, for anyone who would rather use SQL:
+Local/reference API routes read from a read-only SQLite database. Its source
+files remain reviewable in `data-src/` and `app/data/`; rebuild the database
+after changing those inputs:
 
 ```bash
 uv run python -m db.example_seed          # writes db/cvbio.sqlite3
 uv run python -m db.example_seed --check  # verify a clean build, write nothing
 ```
 
-It is derived, never a source of truth — every row comes from `app/data/`, so
-the build is deterministic and offline. Tables: `islands`, `sources`, `sites`
-(protected areas and beaches), `local_datasets`, `local_taxa`,
-`local_measurements`. The API does not read it.
+The file is derived from the bundled data, so its build is deterministic and
+offline. It contains islands, sources, sites, beach provenance, local datasets,
+checklist taxa, and measurements. The API opens it read-only at startup and
+fails startup if it is missing or has an unsupported schema version. Redis is
+required in production and is the only cache for upstream responses.
 
-The Docker image builds it at *build* time, which is what makes it safe on
-Railway: the filesystem there is ephemeral, so anything written after start is
-lost on redeploy, and each replica would otherwise hold its own copy. No volume
-is needed while the file stays read-only. If something ever writes to it, mount
-a volume at `/data`, set `CVBIO_SQLITE_PATH=/data/cvbio.sqlite3` and
-`RAILWAY_RUN_UID=0` (volumes mount as root; this image runs as uid 10001), keep
-one replica, and move the build into the start command so a failed seed fails
-the deploy.
+The Docker image builds the database before startup, so Railway's ephemeral
+filesystem and multiple replicas are not a problem: each image has the same
+immutable database, and no volume is needed. Publishing updated local data
+means rebuilding and deploying the image.
 
 ```sql
 -- where two sources disagree about the same taxon

@@ -20,6 +20,16 @@ def test_islands(client):
     assert {i["group"] for i in islands} == {"Barlavento", "Sotavento"}
 
 
+def test_beaches_are_served_from_the_sqlite_seed(client):
+    body = client.get("/v1/beaches").json()
+
+    assert body["total"] == 64
+    assert len(body["sources"]) == 55
+    first = body["results"][0]
+    assert body["sources"]["s1"]["name"]
+    assert client.get(f"/v1/beaches/{first['id']}").json() == first
+
+
 def test_sources_lists_licences(client):
     sources = {s["key"]: s for s in client.get("/v1/sources").json()}
     assert sources["gbif"]["enabled"] is True

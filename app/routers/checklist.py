@@ -4,48 +4,12 @@ from typing import Any
 
 from fastapi import APIRouter, Query, Request
 
-from app.data.reference import local_retrieved_at, local_taxa
+from app import database
 from app.links import checklist_links, page_links
 from app.rate_limiter import limiter
 from app.schemas import ChecklistTaxon, Page
 
 router = APIRouter(prefix="/v1/checklist", tags=["checklist"])
-
-
-def _matches(
-    taxon: ChecklistTaxon,
-    *,
-    island: str | None,
-    endemic: bool | None,
-    status: str | None,
-    dataset: str | None,
-    kingdom: str | None,
-    q: str | None,
-) -> bool:
-    if island and island not in taxon.islands:
-        return False
-    if endemic is not None and bool(taxon.endemism) is not endemic:
-        return False
-    if status and (taxon.national_status or "").upper() != status.upper():
-        return False
-    if dataset and taxon.dataset_id != dataset:
-        return False
-    if kingdom and (taxon.kingdom or "").casefold() != kingdom.casefold():
-        return False
-    if q:
-        needle = q.casefold()
-        haystack = " ".join(
-            part for part in (
-                taxon.verbatim_name,
-                taxon.scientific_name,
-                taxon.family,
-                taxon.vernacular_pt,
-                taxon.source_section,
-            ) if part
-        ).casefold()
-        if needle not in haystack:
-            return False
-    return True
 
 
 @router.get("", response_model=Page[ChecklistTaxon], summary="Taxa on Cape Verde's local checklists")
@@ -65,33 +29,33 @@ async def list_taxa(
     limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
 ) -> Page[ChecklistTaxon]:
-    rows = [
-        taxon for taxon in local_taxa()
-        if _matches(
-            taxon,
-            island=island,
-            endemic=endemic,
-            status=status,
-            dataset=dataset,
-            kingdom=kingdom,
-            q=q,
-        )
-    ]
-    window = [
-        taxon.model_copy(update={"links": checklist_links(taxon)})
-        for taxon in rows[offset : offset + limit]
-    ]
-
-    sources = sorted({taxon.dataset_id for taxon in rows})
-    return Page[ChecklistTaxon](
-        total=len(rows),
+    connection = request.app.state.database
+    total, rows, sources = await database.checklist_page(
+        connection,
+        island=island,
+        endemic=endemic,
+        status=status,
+        dataset=dataset,
+        kingdom=kingdom,
+        query=q,
         limit=limit,
         offset=offset,
-        end_of_records=offset + limit >= len(rows),
+    )
+    taxa = [ChecklistTaxon.model_validate(row) for row in rows]
+    window = [
+        taxon.model_copy(update={"links": checklist_links(taxon)})
+        for taxon in taxa
+    ]
+
+    return Page[ChecklistTaxon](
+        total=total,
+        limit=limit,
+        offset=offset,
+        end_of_records=offset + limit >= total,
         results=window,
         sources=sources,
-        links=page_links(request, limit=limit, offset=offset, total=len(rows)),
-        retrieved_at=local_retrieved_at(sources),
+        links=page_links(request, limit=limit, offset=offset, total=total),
+        retrieved_at=await database.local_retrieved_at(connection, sources),
     )
 
 
@@ -101,18 +65,18 @@ async def statuses(request: Request) -> list[dict[str, Any]]:
     """The national list keeps older categories that have no modern IUCN
     equivalent, so the label is served next to the code rather than mapped."""
     counts: dict[str, dict[str, Any]] = {}
-    for taxon in local_taxa():
-        if not taxon.national_status:
-            continue
+    rows = await database.checklist_status_rows(request.app.state.database)
+    for taxon in rows:
+        status = taxon["national_status"]
         row = counts.setdefault(
-            taxon.national_status,
-            {"status": taxon.national_status, "labels": set(), "count": 0, "endemic": 0},
+            status,
+            {"status": status, "labels": set(), "count": 0, "endemic": 0},
         )
         row["count"] += 1
-        if taxon.endemism:
+        if taxon["endemism"]:
             row["endemic"] += 1
-        if taxon.national_status_label:
-            row["labels"].add(taxon.national_status_label)
+        if taxon["national_status_label"]:
+            row["labels"].add(taxon["national_status_label"])
 
     return sorted(
         ({**row, "labels": sorted(row["labels"])} for row in counts.values()),

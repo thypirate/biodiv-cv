@@ -5,7 +5,7 @@ import asyncio
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.links import page_links
-from app.data.reference import national_listings_by_gbif_key
+from app import database
 from app.schemas import NationalProtection, ConservationStatus, Page, Species, SpeciesDetail
 from app.sources import gbif, wikipedia
 from app.clients import optional
@@ -42,7 +42,10 @@ async def top(request: Request, limit: int = Query(10, ge=1, le=50)) -> list[Spe
 
     counts = await gbif.top_species(limit)
     details = await asyncio.gather(
-        *(_build_detail(row["key"], with_summary=False) for row in counts),
+        *(
+            _build_detail(request.app.state.database, row["key"], with_summary=False)
+            for row in counts
+        ),
         return_exceptions=True,
     )
     out: list[SpeciesDetail] = []
@@ -60,14 +63,14 @@ name: str = Query(..., min_length=3)) -> SpeciesDetail:
     match = await gbif.match_name(name)
     if not match:
         raise HTTPException(status_code=404, detail=f"No GBIF backbone match for '{name}'")
-    return await _build_detail(match["usageKey"])
+    return await _build_detail(request.app.state.database, match["usageKey"])
 
 
 @router.get("/{key}", response_model=SpeciesDetail, summary="Species profile")
 @limiter.limit("20/minute")
 async def detail(request: Request,
 key: int) -> SpeciesDetail:
-    return await _build_detail(key)
+    return await _build_detail(request.app.state.database, key)
 
 
 @router.get("/{key}/conservation", response_model=ConservationStatus, summary="IUCN Red List status")
@@ -79,7 +82,7 @@ async def conservation(request: Request, key: int) -> ConservationStatus:
     return status
 
 
-async def _build_detail(key: int, *, with_summary: bool = True) -> SpeciesDetail:
+async def _build_detail(connection, key: int, *, with_summary: bool = True) -> SpeciesDetail:
     """Fan out to every enrichment source at once, then merge."""
     raw = await gbif.species_detail(key)
     if not raw:
@@ -88,11 +91,12 @@ async def _build_detail(key: int, *, with_summary: bool = True) -> SpeciesDetail
     base = gbif.to_species(raw)
     lookup_name = base.canonical_name or base.scientific_name
 
-    names, status, count, summary = await asyncio.gather(
+    names, status, count, summary, national_rows = await asyncio.gather(
         optional(gbif.vernacular_names(key)),
         optional(gbif.iucn_category(key)),
         gbif.occurrence_count(key),
         optional(wikipedia.summary(lookup_name)) if with_summary else _none(),
+        database.national_taxa(connection, key),
     )
 
     return SpeciesDetail(
@@ -102,11 +106,11 @@ async def _build_detail(key: int, *, with_summary: bool = True) -> SpeciesDetail
         summary=summary,
         occurrence_count_cv=count,
         gbif_url=f"https://www.gbif.org/species/{key}",
-        national_protection=_national_protection(key),
+        national_protection=_national_protection(national_rows),
     )
 
 
-def _national_protection(key: int) -> list[NationalProtection]:
+def _national_protection(rows: list[dict]) -> list[NationalProtection]:
     """Every Cape Verde listing of this taxon — often more than one.
 
     A local lookup, not an upstream call: the checklist is bundled and its GBIF
@@ -114,15 +118,15 @@ def _national_protection(key: int) -> list[NationalProtection]:
     """
     return [
         NationalProtection(
-            status=taxon.national_status,
-            status_label=taxon.national_status_label,
-            status_criteria=taxon.status_criteria,
-            legal_protection=taxon.legal_protection,
-            endemism=taxon.endemism,
-            verbatim_name=taxon.verbatim_name,
-            dataset_id=taxon.dataset_id,
+            status=taxon["national_status"],
+            status_label=taxon["national_status_label"],
+            status_criteria=taxon["status_criteria"],
+            legal_protection=taxon["legal_protection"],
+            endemism=taxon["endemism"],
+            verbatim_name=taxon["verbatim_name"],
+            dataset_id=taxon["dataset_id"],
         )
-        for taxon in national_listings_by_gbif_key().get(key, ())
+        for taxon in rows
     ]
 
 

@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -76,8 +77,8 @@ class Settings(BaseSettings):
     redis_username: str | None = None
     redis_pwd: str | None = None
     redis_db: int = 0
-    redis_enabled: bool = True          # lets tests/CI run without Redis
-    reference_ttl: int | None = None    # None = no expiry for seeded reference data
+    testing: bool = False
+    sqlite_path: Path = Path(__file__).resolve().parents[1] / "db" / "cvbio.sqlite3"
 
 
 @lru_cache

@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, Request
 
 from app.cache import cache_stats
 from app.config import settings
-from app.data.reference import ISLANDS, local_datasets, local_measurements, local_taxa
+from app import database
 from app.schemas import Island, SourceInfo
 from app.sources import protectedplanet
 from app.rate_limiter import limiter
@@ -23,19 +23,21 @@ async def health() -> dict[str, Any]:
 @router.get("/v1/islands", response_model=list[Island], summary="The islands of Cape Verde")
 @limiter.limit("120/minute")
 async def islands(request: Request) -> list[Island]:
-    return ISLANDS
+    rows = await database.islands(request.app.state.database)
+    return [Island.model_validate(row) for row in rows]
 
 @router.get("/v1/islands/{island_id}", response_model=Island, summary="A single island of Cape Verde")
 @limiter.limit("120/minute")
 async def island(request: Request, island_id: str) -> Island:
-    for island in ISLANDS:
-        if island.id == island_id:
-            return island
+    row = await database.island(request.app.state.database, island_id)
+    if row:
+        return Island.model_validate(row)
     raise HTTPException(status_code=404, detail="Island not found")
 
 @router.get("/v1/sources", response_model=list[SourceInfo], summary="Upstream data sources and licences")
 @limiter.limit("120/minute")
 async def sources(request: Request) -> list[SourceInfo]:
+    local_sources = await _local_sources(request)
     return [
         SourceInfo(
             key="gbif",
@@ -77,11 +79,11 @@ async def sources(request: Request) -> list[SourceInfo]:
             enabled=protectedplanet.enabled(),
             used_for=["protected areas (overrides INGT when enabled)"],
         ),
-        *_local_sources(),
+        *local_sources,
     ]
 
 
-def _local_sources() -> list[SourceInfo]:
+async def _local_sources(request: Request) -> list[SourceInfo]:
     """Every local dataset, so provenance stays visible for the bundled seed.
 
     These are documents and datasets held outside GBIF/iNaturalist/IUCN — a
@@ -89,30 +91,26 @@ def _local_sources() -> list[SourceInfo]:
     `app/data/local` rather than fetched. `used_for` says which endpoint serves
     each one and how many rows it contributes.
     """
-    taxa_counts: dict[str, int] = {}
-    for taxon in local_taxa():
-        taxa_counts[taxon.dataset_id] = taxa_counts.get(taxon.dataset_id, 0) + 1
-    measurement_counts: dict[str, int] = {}
-    for measurement in local_measurements():
-        measurement_counts[measurement.dataset_id] = (
-            measurement_counts.get(measurement.dataset_id, 0) + 1
-        )
+    connection = request.app.state.database
+    datasets = await database.local_datasets(connection)
+    taxa_counts, measurement_counts = await database.local_source_counts(connection)
 
     sources = []
-    for dataset in local_datasets():
+    for dataset in datasets:
         used_for = []
-        if taxa_counts.get(dataset.dataset_id):
-            used_for.append(f"/v1/checklist ({taxa_counts[dataset.dataset_id]} taxa)")
-        if measurement_counts.get(dataset.dataset_id):
+        dataset_id = dataset["dataset_id"]
+        if taxa_counts.get(dataset_id):
+            used_for.append(f"/v1/checklist ({taxa_counts[dataset_id]} taxa)")
+        if measurement_counts.get(dataset_id):
             used_for.append(
-                f"/v1/measurements ({measurement_counts[dataset.dataset_id]} measurements)"
+                f"/v1/measurements ({measurement_counts[dataset_id]} measurements)"
             )
         sources.append(
             SourceInfo(
-                key=dataset.dataset_id,
-                name=dataset.title,
-                url=dataset.url or "",
-                license=dataset.license,
+                key=dataset_id,
+                name=dataset["title"],
+                url=dataset["url"] or "",
+                license=dataset["license"],
                 used_for=used_for or ["local reference data"],
             )
         )
