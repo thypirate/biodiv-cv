@@ -97,17 +97,35 @@ async def observations(
     limit: int = Query(20, ge=1, le=200),
     offset: int = Query(0, ge=0),
 ) -> Page[Occurrence]:
-    # iNaturalist paginates by page number; translate offset into a page.
-    page_number = offset // limit + 1
-    data = await inaturalist.observations(
-        taxon_name=scientific_name,
-        quality_grade=quality_grade,
-        year=year,
-        page=page_number,
-        per_page=limit,
-    )
-    results = [inaturalist.to_occurrence(row) for row in data.get("results", [])]
+    # iNaturalist paginates by page number; translate offset into a page and
+    # an in-page position. A slice that crosses a page boundary needs a second
+    # fetch. Live observations can move between requests, so a paginated
+    # export is a rolling view of the source.
+    page_index, skip = divmod(offset, limit)
+
+    async def fetch(page: int):
+        return await inaturalist.observations(
+            taxon_name=scientific_name,
+            quality_grade=quality_grade,
+            year=year,
+            page=page,
+            per_page=limit,
+        )
+
+    data = await fetch(page_index + 1)
     total = data.get("total_results")
+    first = data.get("results", [])
+    rows = first[skip:]
+    retrieved_at = data.get("_retrieved_at")
+    may_have_more = total is None or (page_index + 1) * limit < total
+    if skip and len(first) == limit and may_have_more:
+        extra = await fetch(page_index + 2)
+        rows.extend(extra.get("results", [])[:limit - len(rows)])
+        other_time = extra.get("_retrieved_at")
+        retrieved_at = (
+            min(retrieved_at, other_time) if retrieved_at and other_time else None
+        )
+    results = [inaturalist.to_occurrence(row) for row in rows]
     return Page[Occurrence](
         total=total,
         limit=limit,
@@ -116,5 +134,5 @@ async def observations(
         results=results,
         sources=["inaturalist"],
         links=page_links(request, limit=limit, offset=offset, total=total),
-        retrieved_at=data.get("_retrieved_at"),
+        retrieved_at=retrieved_at,
     )

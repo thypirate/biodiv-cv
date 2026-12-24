@@ -1,0 +1,77 @@
+# Rationale for the biodiv-cv improvements
+
+Notes for the changes taken from `PROJECT-IMPROVEMENTS.md` that apply to this
+repository. Sections 1, 2 and 4 of that guide cover other repositories.
+
+## 1. Observations return the exact slice
+
+**Problem.** iNaturalist returns numbered pages. With `limit=3`, page 1 holds
+records 0–2 and page 2 holds records 3–5. The route found the page with
+`offset // limit + 1` and returned the whole page. So `limit=3&offset=2`
+asked for page 1 and returned records 0, 1, 2 while reporting `offset=2`. An
+export that walks the pages would repeat records.
+
+**Change.** `app/routers/occurrences.py::observations` splits the offset with
+`divmod` into a page and a position. It drops the records before the
+position. If the slice needs more records than the page has left, it asks for
+the next page and takes only what is missing.
+
+**Why it is safe.**
+
+- Aligned requests still make one source call. A second call happens only
+  when the slice crosses a page boundary.
+- The response keeps the original `offset`, `limit` and page links.
+- With two pages, `retrieved_at` is the older timestamp. If either page has
+  none, it is null instead of a guess.
+- Live data can change between requests, so a paged export is only a view at
+  one moment. A comment in the route says this.
+
+**Test.** `test_exact_observation_slice` covers six offsets: on a boundary,
+inside a page, crossing a boundary, near the end, the last record, and past
+the end. It checks the ids, the pages requested, `end_of_records` and the
+`next` link.
+
+## 2. `/v1/species/top` reuses the facet count
+
+**Problem.** The endpoint already gets each species with its count from the
+GBIF ranking. Then `_build_detail` asked GBIF for the count again, and the
+loop replaced it with the ranking count. On a cold cache a top-50 request
+made 50 extra calls. A failed extra call could also drop a species from the
+list.
+
+**Change.** `_build_detail` takes an optional `known_count`. When it is set,
+the function skips `gbif.occurrence_count`. The `top` endpoint passes the
+ranking count and no longer overwrites it.
+
+**Why it is safe.**
+
+- The check is `known_count is None`, so a real count of 0 stays 0.
+- The slot in `asyncio.gather` is kept with the existing `_none()` helper, so
+  the other results keep their positions.
+- `/v1/species/{key}` and `/v1/species/resolve` do not pass `known_count`, so
+  they still fetch their own count.
+
+**Test.** `test_top_reuses_facet_count` runs the endpoint with a count of 0
+and with 1078. It checks the response count and that `occurrence_count` is
+never awaited.
+
+## 3. Homepage preview
+
+**Problem.** `static/index.html` had one paragraph and a broken example link:
+the text said `edwardsii`, but the link requested `edwardsiis`.
+
+**Change.** The page has a search box that calls `/v1/checklist?q=...`, a
+local route that works during an upstream outage. One plant is shown once
+with each of its source records: dataset title linked to its source page,
+published status, and page number. Titles and links come from `/v1/sources`,
+matched by `dataset_id`. Both records stay visible because a legal list and a
+research assessment answer different questions.
+
+The page also has an expandable note for the status codes, links for
+developers (Copy request, View JSON, API docs), and a "No local records
+found" state with a GBIF search link. A missing checklist entry says little
+about whether a species occurs on an island. The example link is corrected.
+The page is still one static file with no build step.
+
+**Test.** `test_homepage_serves_search_page` checks that `/` is served, that
+the page targets `/v1/checklist`, and that the example link uses `edwardsii`.
