@@ -25,7 +25,9 @@ async def list_taxa(
     ),
     dataset: str | None = Query(None, description="Dataset id, see /v1/sources"),
     kingdom: str | None = Query(None, description="Animalia, Plantae or Fungi"),
-    q: str | None = Query(None, description="Search names, family, common name and section"),
+    q: str | None = Query(
+        None, description="Search printed and accepted names, family, common name and section"
+    ),
     limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
 ) -> Page[ChecklistTaxon]:

@@ -158,8 +158,9 @@ async def checklist_page(
     if query:
         clauses.append(
             "instr(casefold(COALESCE(verbatim_name, '') || ' ' || "
-            "COALESCE(scientific_name, '') || ' ' || COALESCE(family, '') || ' ' || "
-            "COALESCE(vernacular_pt, '') || ' ' || COALESCE(source_section, '')), ?) > 0"
+            "COALESCE(scientific_name, '') || ' ' || COALESCE(accepted_name, '') || ' ' || "
+            "COALESCE(family, '') || ' ' || COALESCE(vernacular_pt, '') || ' ' || "
+            "COALESCE(source_section, '')), ?) > 0"
         )
         params.append(query.casefold())
 
