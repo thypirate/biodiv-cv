@@ -219,7 +219,9 @@
       }
 
       function updateUrl(query, push) {
-        const next = `${location.pathname}?q=${encodeURIComponent(query)}`;
+        const next = query
+          ? `${location.pathname}?q=${encodeURIComponent(query)}`
+          : location.pathname;
         if (next === location.pathname + location.search) return;
         if (push) history.pushState({ q: query }, "", next);
         else history.replaceState({ q: query }, "", next);
@@ -227,13 +229,14 @@
 
       async function search(push = true) {
         const query = input.value.trim();
+        updateUrl(query, push);
         if (!query) {
+          lastUrl = "";
           results.innerHTML = "";
           status.textContent = "";
           dev.hidden = true;
           return;
         }
-        updateUrl(query, push);
         const params = new URLSearchParams({ q: query, limit: "50" });
         lastUrl = `/v1/checklist?${params.toString()}`;
         viewJson.href = lastUrl;

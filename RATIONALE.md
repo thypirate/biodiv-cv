@@ -90,4 +90,5 @@ Back does not return to an empty search.
 
 **Test.** `test_homepage_syncs_the_query_with_the_url` checks that the page
 reads `q` from the address, uses `pushState` and `replaceState`, and listens
-to `popstate`. The browser check was not run.
+to `popstate`. `test_homepage_clears_an_empty_query_from_the_url` checks that
+an empty search removes `?q=` from the address.

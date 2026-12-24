@@ -470,6 +470,13 @@ def test_homepage_syncs_the_query_with_the_url(client):
     assert 'addEventListener("popstate"' in html
 
 
+def test_homepage_clears_an_empty_query_from_the_url(client):
+    """An empty search must remove ?q= from the address, not keep the old one."""
+    html = client.get("/").text
+    assert "updateUrl(query, push);\n        if (!query)" in html
+    assert ": location.pathname;" in html
+
+
 def test_observations_report_when_they_were_fetched(client, monkeypatch):
     """The iNaturalist response carries the fetch time; the router used to drop
     it, leaving /v1/observations the only upstream page with a null."""
