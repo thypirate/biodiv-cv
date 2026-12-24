@@ -477,6 +477,21 @@ def test_homepage_clears_an_empty_query_from_the_url(client):
     assert ": location.pathname;" in html
 
 
+def test_homepage_ignores_a_stale_search_response(client):
+    """A slow fetch from an older search must not overwrite newer results."""
+    html = client.get("/").text
+    assert "let searchToken = 0;" in html
+    assert "const token = ++searchToken;" in html
+    assert html.count("if (token !== searchToken) return;") == 2
+
+
+def test_observations_openapi_describes_rolling_paging(client):
+    schema = client.get("/openapi.json").json()
+    description = schema["paths"]["/v1/observations"]["get"]["description"]
+    assert "rolling view" in description
+    assert "repeat or skip" in description
+
+
 def test_observations_report_when_they_were_fetched(client, monkeypatch):
     """The iNaturalist response carries the fetch time; the router used to drop
     it, leaving /v1/observations the only upstream page with a null."""
