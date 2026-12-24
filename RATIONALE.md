@@ -92,3 +92,7 @@ Back does not return to an empty search.
 reads `q` from the address, uses `pushState` and `replaceState`, and listens
 to `popstate`. `test_homepage_clears_an_empty_query_from_the_url` checks that
 an empty search removes `?q=` from the address.
+
+Each search takes a new token. When a fetch returns, the page drops the
+result if a newer search has started, so a slow answer cannot overwrite newer
+results. `test_homepage_ignores_a_stale_search_response` checks the token.

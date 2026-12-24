@@ -156,6 +156,7 @@
       const copyButton = document.getElementById("copy-request");
       let sourcesByKey = {};
       let lastUrl = "";
+      let searchToken = 0;
 
       function escapeHtml(value) {
         return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -228,6 +229,7 @@
       }
 
       async function search(push = true) {
+        const token = ++searchToken;
         const query = input.value.trim();
         updateUrl(query, push);
         if (!query) {
@@ -246,8 +248,11 @@
         try {
           const response = await fetch(lastUrl);
           if (!response.ok) throw new Error();
-          render(await response.json());
+          const body = await response.json();
+          if (token !== searchToken) return;
+          render(body);
         } catch (_) {
+          if (token !== searchToken) return;
           status.textContent = "The search failed. Please try again.";
         }
       }
