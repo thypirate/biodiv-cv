@@ -114,6 +114,15 @@ def test_checklist_search_covers_names_and_common_names(client):
     assert "Caretta caretta" in {row["scientific_name"] for row in body["results"]}
 
 
+def test_checklist_search_matches_the_accepted_name(client):
+    """The decree prints Neoaliturus (Circulifer) obscurinervis; GBIF's accepted
+    name drops the subgenus. A search for the accepted name must find it."""
+    body = client.get("/v1/checklist", params={"q": "Neoaliturus obscurinervis"}).json()
+    assert [row["scientific_name"] for row in body["results"]] == [
+        "Neoaliturus (Circulifer) obscurinervis"
+    ]
+
+
 def test_checklist_keeps_the_national_categories_unmapped(client):
     rows = client.get("/v1/checklist/statuses").json()
     by_status = {row["status"]: row for row in rows}

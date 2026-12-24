@@ -75,3 +75,20 @@ The page is still one static file with no build step.
 
 **Test.** `test_homepage_serves_search_page` checks that `/` is served, that
 the page targets `/v1/checklist`, and that the example link uses `edwardsii`.
+
+## 4. Shareable homepage searches
+
+**Problem.** The homepage did not change its URL. A search result could not
+be shared, and the Back button left the page.
+
+**Change.** On load the page reads `q` from the address and puts it in the
+search box. Each search writes `?q=<query>` to the address with
+`history.pushState`, so a link opens the same search and Back returns to the
+previous one. A `popstate` listener reads `q` again and runs the search
+without adding a new history entry. The first load uses `replaceState`, so
+Back does not return to an empty search.
+
+**Test.** `test_homepage_syncs_the_query_with_the_url` checks that the page
+reads `q` from the address, uses `pushState` and `replaceState`, and listens
+to `popstate`. `test_homepage_clears_an_empty_query_from_the_url` checks that
+an empty search removes `?q=` from the address.

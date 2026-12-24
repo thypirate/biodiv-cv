@@ -218,9 +218,25 @@
         }).join("");
       }
 
-      async function search() {
+      function updateUrl(query, push) {
+        const next = query
+          ? `${location.pathname}?q=${encodeURIComponent(query)}`
+          : location.pathname;
+        if (next === location.pathname + location.search) return;
+        if (push) history.pushState({ q: query }, "", next);
+        else history.replaceState({ q: query }, "", next);
+      }
+
+      async function search(push = true) {
         const query = input.value.trim();
-        if (!query) return;
+        updateUrl(query, push);
+        if (!query) {
+          lastUrl = "";
+          results.innerHTML = "";
+          status.textContent = "";
+          dev.hidden = true;
+          return;
+        }
         const params = new URLSearchParams({ q: query, limit: "50" });
         lastUrl = `/v1/checklist?${params.toString()}`;
         viewJson.href = lastUrl;
@@ -238,7 +254,12 @@
 
       form.addEventListener("submit", event => {
         event.preventDefault();
-        search();
+        search(true);
+      });
+
+      window.addEventListener("popstate", () => {
+        input.value = new URLSearchParams(location.search).get("q") || "";
+        search(false);
       });
 
       copyButton.addEventListener("click", async () => {
@@ -253,7 +274,9 @@
         }
       });
 
-      loadSources().then(search);
+      const initial = new URLSearchParams(location.search).get("q");
+      if (initial) input.value = initial;
+      loadSources().then(() => search(false));
     </script>
   </body>
 </html>

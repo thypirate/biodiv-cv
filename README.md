@@ -7,7 +7,7 @@ Search a species and see which local source lists it, its published status and t
 | Source | Published status | Page |
 | --- | --- | --- |
 | Decreto-Lei 8/2022 | Risco Baixo (LR) | 18 |
-| Romeiras et al. (2015) | NT | 5 |
+| IUCN Red List assessment of the Cape Verde endemic flora (Romeiras et al. 2015) | NT | 5 |
 
 ## Cabo Verde Biodiversidade Data API
 
