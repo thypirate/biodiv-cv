@@ -3,7 +3,9 @@ touches the network."""
 
 import pytest
 from fastapi import HTTPException
+from pydantic import TypeAdapter
 
+from app.schemas import ChecklistTaxon, Occurrence, Page, SpeciesDetail
 from app.sources import gbif, inaturalist, protectedplanet
 from tests.test_normalizers import GBIF_OCCURRENCE, GBIF_SPECIES
 
@@ -505,6 +507,24 @@ def test_observations_openapi_describes_rolling_paging(client):
     description = schema["paths"]["/v1/observations"]["get"]["description"]
     assert "rolling view" in description
     assert "repeat or skip" in description
+
+
+@pytest.mark.parametrize(
+    ("path", "model"),
+    [
+        ("/v1/checklist", Page[ChecklistTaxon]),
+        ("/v1/species/{key}", SpeciesDetail),
+        ("/v1/observations", Page[Occurrence]),
+        ("/v1/species/top", list[SpeciesDetail]),
+    ],
+)
+def test_openapi_response_examples_match_the_response_models(client, path, model):
+    schema = client.get("/openapi.json").json()
+    content = schema["paths"][path]["get"]["responses"]["200"]["content"]
+    media = content["application/json"]
+    assert "schema" in media
+    assert "example" in media
+    TypeAdapter(model).validate_python(media["example"])
 
 
 def test_observations_report_when_they_were_fetched(client, monkeypatch):

@@ -101,3 +101,19 @@ checks this.
 Each search takes a new token. When a fetch returns, the page drops the
 result if a newer search has started, so a slow answer cannot overwrite newer
 results. `test_homepage_ignores_a_stale_search_response` checks the token.
+
+## 5. OpenAPI response examples
+
+**Problem.** `/openapi.json` and `/docs` described the response shapes but
+showed no example values. A reader had to call a route to see what the JSON
+looks like.
+
+**Change.** `app/openapi_examples.py` holds one example for each of four
+routes: `/v1/checklist`, `/v1/species/{key}`, `/v1/observations` and
+`/v1/species/top`. Each route in `app/routers/` passes its example in the
+`responses` argument. The schema stays in place, and the example sits beside
+it. The examples use real taxa from the bundled data.
+
+**Test.** `test_openapi_response_examples_match_the_response_models` checks
+that each route has both a schema and an example in `/openapi.json`. It also
+checks that each example passes the route's response model.
