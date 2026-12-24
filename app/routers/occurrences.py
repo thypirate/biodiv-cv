@@ -5,11 +5,11 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
+from app.clients import optional
 from app.links import page_links
+from app.rate_limiter import limiter
 from app.schemas import Occurrence, Page
 from app.sources import gbif, inaturalist
-from app.clients import optional
-from app.rate_limiter import limiter
 
 router = APIRouter(prefix="/v1", tags=["occurrences"])
 
@@ -87,7 +87,15 @@ async def stats(request: Request,
     }
 
 
-@router.get("/observations", response_model=Page[Occurrence], summary="Community observations (iNaturalist)")
+@router.get(
+    "/observations",
+    response_model=Page[Occurrence],
+    summary="Community observations (iNaturalist)",
+    description=(
+        "A rolling view of iNaturalist. Records can move between requests, "
+        "so paging can repeat or skip records when the source order changes."
+    ),
+)
 @limiter.limit("20/minute")
 async def observations(
     request: Request,

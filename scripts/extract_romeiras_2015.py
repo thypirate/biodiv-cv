@@ -278,7 +278,7 @@ def main() -> None:
         pdf_path = Path("romeiras-2015.pdf")
         if not pdf_path.exists():
             print(f"downloading {PDF_URL}")
-            urllib.request.urlretrieve(PDF_URL, pdf_path)  # noqa: S310 - fixed, documented URL
+            urllib.request.urlretrieve(PDF_URL, pdf_path)
 
     rows, warnings = extract(pdf_path)
     check(rows)

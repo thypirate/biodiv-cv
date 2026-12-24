@@ -4,12 +4,12 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
 
+from app import database
 from app.cache import cache_stats
 from app.config import settings
-from app import database
+from app.rate_limiter import limiter
 from app.schemas import Island, SourceInfo
 from app.sources import protectedplanet
-from app.rate_limiter import limiter
 
 router = APIRouter(tags=["meta"])
 

@@ -1,3 +1,14 @@
+## Explore Cabo Verde’s biodiversity
+
+Search a species and see which local source lists it, its published status and the page it came from — for example *Asparagus squarrosus*: [open the homepage](https://nosbiodiv.cv/).
+
+![Homepage search for Asparagus squarrosus](docs/homepage-search.png)
+
+| Source | Published status | Page |
+| --- | --- | --- |
+| Decreto-Lei 8/2022 | Risco Baixo (LR) | 18 |
+| Romeiras et al. (2015) | NT | 5 |
+
 ## Cabo Verde Biodiversidade Data API
 
 An open API aggregating biodiversity observations, species

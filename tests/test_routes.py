@@ -2,10 +2,10 @@
 touches the network."""
 
 import pytest
+from fastapi import HTTPException
 
 from app.sources import gbif, inaturalist, protectedplanet
 from tests.test_normalizers import GBIF_OCCURRENCE, GBIF_SPECIES
-from fastapi import HTTPException
 
 
 def test_health(client):

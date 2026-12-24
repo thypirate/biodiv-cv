@@ -38,7 +38,7 @@ from pathlib import Path
 # Allow `uv run scripts/enrich_wdpa.py` (run as a file) to import the app package.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.config import settings  # noqa: E402  (after sys.path shim)
+from app.config import settings
 
 PP_BASE = settings.protected_planet_base          # https://api.protectedplanet.net/v3
 INGT_PATH = Path(__file__).resolve().parent.parent / "app" / "data" / "protected_areas.json"

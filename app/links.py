@@ -38,7 +38,7 @@ def species_links(key: int | None, canonical_name: str | None = None) -> dict[st
     return links
 
 
-def occurrence_links(occurrence: "Occurrence") -> dict[str, Link]:
+def occurrence_links(occurrence: Occurrence) -> dict[str, Link]:
     """A record points back at its taxon and out at the source record."""
     links: dict[str, Link] = {}
     if occurrence.url:
@@ -60,7 +60,7 @@ def occurrence_links(occurrence: "Occurrence") -> dict[str, Link]:
 
 
 def page_links(
-    request: "Request", *, limit: int, offset: int, total: int | None
+    request: Request, *, limit: int, offset: int, total: int | None
 ) -> dict[str, Link]:
     """Pagination links derived from the request that produced the page."""
 
@@ -81,7 +81,7 @@ def page_links(
     return links
 
 
-def measurement_links(measurement: "Measurement") -> dict[str, Link]:
+def measurement_links(measurement: Measurement) -> dict[str, Link]:
     """A figure points at the place it describes and the taxon it counts."""
     links: dict[str, Link] = {
         "self": Link(
@@ -106,7 +106,7 @@ def measurement_links(measurement: "Measurement") -> dict[str, Link]:
     return links
 
 
-def checklist_links(taxon: "ChecklistTaxon") -> dict[str, Link]:
+def checklist_links(taxon: ChecklistTaxon) -> dict[str, Link]:
     """A listed taxon points at its species profile and what is recorded of it."""
     links: dict[str, Link] = {"dataset": Link(href="/v1/sources", title="Provenance of every source")}
     key = taxon.gbif_usage_key

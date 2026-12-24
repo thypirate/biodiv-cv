@@ -33,3 +33,6 @@ jobs:
 
       - name: Run tests
         run: uv run pytest
+
+      - name: Lint
+        run: uv run ruff check .

@@ -5,11 +5,11 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from app import database
+from app.clients import optional
 from app.data.reference import INGT_NOTE, INGT_SOURCE
+from app.rate_limiter import limiter
 from app.schemas import ProtectedArea
 from app.sources import protectedplanet
-from app.clients import optional
-from app.rate_limiter import limiter
 
 router = APIRouter(prefix="/v1/protected-areas", tags=["protected areas"])
 
