@@ -460,6 +460,16 @@ def test_homepage_serves_search_page(client):
     assert "edwardsiis" not in html
 
 
+def test_homepage_syncs_the_query_with_the_url(client):
+    """The page reads ?q= on load, writes it on each search, and listens to
+    popstate so the Back button restores the previous search."""
+    html = client.get("/").text
+    assert 'new URLSearchParams(location.search).get("q")' in html
+    assert "history.pushState" in html
+    assert "history.replaceState" in html
+    assert 'addEventListener("popstate"' in html
+
+
 def test_observations_report_when_they_were_fetched(client, monkeypatch):
     """The iNaturalist response carries the fetch time; the router used to drop
     it, leaving /v1/observations the only upstream page with a null."""
