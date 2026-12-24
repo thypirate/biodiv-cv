@@ -1,19 +1,103 @@
 # Contributing / Contribuir
 
-> **Draft.** This page is a placeholder — the sections below are headings to
-> fill in, not guidance to follow yet.
->
-> **Rascunho.** Esta página é um esboço: as secções abaixo são títulos a
-> preencher, ainda não são instruções a seguir.
+Data and code contributions are welcome. Open an issue first if you are unsure
+where your data fits.
 
 ## Sharing data / Partilhar dados
 
+Local data lives in `data-src/local/`, one directory per dataset. Each
+dataset has a `datasets.csv` with its provenance. Add taxa to `taxa.csv`,
+report figures to `measurements.csv`, or both. The CSVs are the source of
+truth and are reviewed in the pull request. Do not edit the JSON in
+`app/data/local/` by hand; the build script writes it.
+
 ## What format to use / Que formato usar
+
+Use UTF-8 CSV with a header row.
+
+- **`datasets.csv`**: `dataset_id`, `title`, `publisher`, `url`, `type`,
+  `license`, `access`, `citation`, `temporal_coverage`, `retrieved_at`,
+  `notes`. Keep names, spellings and categories as the source prints them. Do
+  not merge two source categories into one.
+- **`taxa.csv`**: one row per listed taxon. Set `dataset_id`,
+  `verbatim_name`, `scientific_name`, `rank`, `kingdom`, `family`,
+  `national_status`, `national_status_label`, `source_page` and the other
+  columns the dataset needs. Set `islands` only where the source states the
+  island. Leave it empty when the source gives only a count.
+- **`measurements.csv`**: one row per figure. Use an existing
+  `measurement_type` from `data-src/local/measurement_types.txt`; the build
+  fails on a new one, so add the type there in the same pull request. Use
+  `is_total=yes` for a group total the source prints beside its parts. Never
+  sum a report's own totals with its parts.
+- **`corrections.csv`**: hand fixes for a file that a script rewrites. Key
+  each row by `source_page` and `scientific_name`, with a `note`.
+
+Then build and check:
+
+```bash
+uv run scripts/build_local_seed.py --offline   # rebuild from committed inputs
+uv run scripts/build_local_seed.py --report report.md  # list names with no GBIF match
+uv run scripts/build_local_seed.py --check-links
+```
+
+A new species name needs one online run to add its row to
+`data-src/local/gbif_matches.csv`. Commit that file with your change. The
+build refuses to write if a name has no row there.
+
+Beaches and protected areas have their own inputs and scripts:
+`data-src/beaches/beaches.json` with `uv run scripts/refresh_beaches.py`, and
+`uv run scripts/refresh_protected_areas.py`. Edit the source, not the output.
 
 ## How sensitive locations are protected / Como são protegidos os locais sensíveis
 
+Do not publish precise locations for threatened species or for nesting sites.
+
+- For local data, give the island or a named site. Do not add GPS coordinates
+  for a nest, a rare plant or another sensitive location, even if you have
+  them. Leave the field empty.
+- Do not copy an obscured or generalised location as if it were exact.
+- Live records from GBIF and iNaturalist keep the coordinates those sources
+  publish. Those sources apply their own rules for sensitive taxa; the API
+  does not change them and does not reveal more.
+- Beaches keep the coordinate precision of their source. A beach with no
+  locatable source is served with `coordinates: null`.
+
+If a pull request adds an exact location that looks sensitive, expect a
+question before it is merged.
+
 ## Fixing or disputing a figure / Corrigir ou contestar um dado
+
+Every figure keeps its dataset, source section and page. If one is wrong:
+
+1. Open an issue with the row, the source page and what the source actually
+   says. A link to the page or a screenshot helps.
+2. If the source disagrees with us, send a pull request that fixes the CSV.
+   For a file a script rewrites, put the fix in that dataset's
+   `corrections.csv`, not in the generated CSV.
+3. If the source itself is wrong or two sources disagree, say so. Conflicting
+   values are kept side by side on purpose, each with its own `dataset_id`.
+   We do not pick a winner.
 
 ## Contributing code / Contribuir com código
 
+```bash
+uv sync                                # install dependencies
+uv run pytest                          # run all tests
+uv run pytest tests/test_routes.py     # one file
+uv run pytest -k checklist             # tests that match a name
+uv run ruff check .                    # lint
+uv run main.py                         # dev server with reload
+```
+
+- Add a test for a new route or a fixed bug. Tests must not call the network;
+  stub the upstream adapters, as the existing tests do.
+- Run `uv run pytest` and `uv run ruff check .` before you push. CI runs both.
+- Keep local data changes in `data-src/`, then rebuild the seed and commit the
+  output with it.
+- Routes are read-only `GET` endpoints. Do not add writes, sessions or user
+  state.
+
 ## Contact / Contacto
+
+Open an issue on GitHub:
+<https://github.com/thypirate/biodiv-cv/issues>.
