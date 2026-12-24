@@ -75,6 +75,8 @@ The page is still one static file with no build step.
 
 **Test.** `test_homepage_serves_search_page` checks that `/` is served, that
 the page targets `/v1/checklist`, and that the example link uses `edwardsii`.
+`test_homepage_offers_a_gbif_search_when_there_are_no_local_records` checks
+the empty state message and the GBIF search link.
 
 ## 4. Shareable homepage searches
 

@@ -477,6 +477,14 @@ def test_homepage_clears_an_empty_query_from_the_url(client):
     assert ": location.pathname;" in html
 
 
+def test_homepage_offers_a_gbif_search_when_there_are_no_local_records(client):
+    """An empty local result must say so and link to a GBIF search."""
+    html = client.get("/").text
+    assert "No local records found." in html
+    assert "https://www.gbif.org/species/search?q=${encodeURIComponent(input.value.trim())}" in html
+    assert "Search GBIF instead" in html
+
+
 def test_homepage_clears_view_json_link_on_an_empty_search(client):
     """The view JSON link must not keep the URL of the old search."""
     html = client.get("/").text
