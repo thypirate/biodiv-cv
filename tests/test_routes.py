@@ -410,6 +410,29 @@ def test_exact_observation_slice(client, monkeypatch, offset, expected, pages):
     assert ("next" in body["_links"]) == (offset + 3 < 7)
 
 
+@pytest.mark.parametrize("first, second, expected", [
+    ("2026-10-20T12:00:00Z", "2026-10-20T13:00:00Z", "2026-10-20T12:00:00Z"),
+    (None, "2026-10-20T13:00:00Z", None),
+    ("2026-10-20T12:00:00Z", None, None),
+])
+def test_two_page_observation_slice_uses_older_timestamp(client, monkeypatch, first, second, expected):
+    pages = {1: first, 2: second}
+
+    async def obs(*, page, per_page, **filters):
+        return {
+            "total_results": 7,
+            "results": [{"id": i} for i in range((page - 1) * per_page, page * per_page)],
+            "_retrieved_at": pages.get(page),
+        }
+
+    monkeypatch.setattr(inaturalist, "observations", obs)
+    response = client.get("/v1/observations?limit=3&offset=2")
+    assert response.status_code == 200
+    body = response.json()
+    assert [row["id"] for row in body["results"]] == ["2", "3", "4"]
+    assert body["retrieved_at"] == expected
+
+
 @pytest.mark.parametrize("known", [0, 1078])
 def test_top_reuses_facet_count(client, monkeypatch, known):
     from unittest.mock import AsyncMock
