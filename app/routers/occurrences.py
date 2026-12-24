@@ -107,8 +107,7 @@ async def observations(
 ) -> Page[Occurrence]:
     # iNaturalist paginates by page number; translate offset into a page and
     # an in-page position. A slice that crosses a page boundary needs a second
-    # fetch. Live observations can move between requests, so a paginated
-    # export is a rolling view of the source.
+    # fetch.
     page_index, skip = divmod(offset, limit)
 
     async def fetch(page: int):

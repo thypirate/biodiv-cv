@@ -1,7 +1,7 @@
 # Rationale for the biodiv-cv improvements
 
 Notes for the changes taken from `PROJECT-IMPROVEMENTS.md` that apply to this
-repository. Sections 1, 2 and 4 of that guide cover other repositories.
+repository. Sections 1, 2 and 4 of `PROJECT-IMPROVEMENTS.md` cover other repositories.
 
 ## 1. Observations return the exact slice
 
