@@ -114,6 +114,14 @@ def test_checklist_search_covers_names_and_common_names(client):
     assert "Caretta caretta" in {row["scientific_name"] for row in body["results"]}
 
 
+def test_checklist_search_matches_the_verbatim_name(client):
+    """Wollaston is an author in the name as printed, not in the scientific name."""
+    body = client.get(
+        "/v1/checklist", params={"q": "Wollaston", "limit": 500}
+    ).json()
+    assert "Piarus lowei" in {row["scientific_name"] for row in body["results"]}
+
+
 def test_checklist_search_matches_the_accepted_name(client):
     """The decree prints Neoaliturus (Circulifer) obscurinervis; GBIF's accepted
     name drops the subgenus. A search for the accepted name must find it."""
