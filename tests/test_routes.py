@@ -381,6 +381,85 @@ def test_rate_limit_ignores_forwarded_headers_from_untrusted_peers(monkeypatch):
     assert client_ip(spoofed) == "10.0.0.1"
 
 
+@pytest.mark.parametrize("offset, expected, pages", [
+    (0, ["0", "1", "2"], [1]),
+    (2, ["2", "3", "4"], [1, 2]),
+    (3, ["3", "4", "5"], [2]),
+    (5, ["5", "6"], [2, 3]),
+    (6, ["6"], [3]),
+    (8, [], [3]),
+])
+def test_exact_observation_slice(client, monkeypatch, offset, expected, pages):
+    calls = []
+
+    async def obs(*, page, per_page, **filters):
+        calls.append(page)
+        assert filters["year"] == 2024
+        start = (page - 1) * per_page
+        return {"total_results": 7, "results": [
+            {"id": i} for i in range(start, min(start + per_page, 7))
+        ]}
+
+    monkeypatch.setattr(inaturalist, "observations", obs)
+    response = client.get(f"/v1/observations?year=2024&limit=3&offset={offset}")
+    assert response.status_code == 200
+    body = response.json()
+    assert [row["id"] for row in body["results"]] == expected
+    assert calls == pages
+    assert body["end_of_records"] == (offset + len(expected) >= 7)
+    assert ("next" in body["_links"]) == (offset + 3 < 7)
+
+
+@pytest.mark.parametrize("first, second, expected", [
+    ("2026-10-20T12:00:00Z", "2026-10-20T13:00:00Z", "2026-10-20T12:00:00Z"),
+    (None, "2026-10-20T13:00:00Z", None),
+    ("2026-10-20T12:00:00Z", None, None),
+])
+def test_two_page_observation_slice_uses_older_timestamp(client, monkeypatch, first, second, expected):
+    pages = {1: first, 2: second}
+
+    async def obs(*, page, per_page, **filters):
+        return {
+            "total_results": 7,
+            "results": [{"id": i} for i in range((page - 1) * per_page, page * per_page)],
+            "_retrieved_at": pages.get(page),
+        }
+
+    monkeypatch.setattr(inaturalist, "observations", obs)
+    response = client.get("/v1/observations?limit=3&offset=2")
+    assert response.status_code == 200
+    body = response.json()
+    assert [row["id"] for row in body["results"]] == ["2", "3", "4"]
+    assert body["retrieved_at"] == expected
+
+
+@pytest.mark.parametrize("known", [0, 1078])
+def test_top_reuses_facet_count(client, monkeypatch, known):
+    from unittest.mock import AsyncMock
+
+    count = AsyncMock(return_value=999)
+    monkeypatch.setattr(gbif, "occurrence_count", count)
+    monkeypatch.setattr(gbif, "top_species", AsyncMock(
+        return_value=[{"key": 2481518, "count": known}]))
+    monkeypatch.setattr(gbif, "species_detail", AsyncMock(return_value=GBIF_SPECIES))
+    monkeypatch.setattr(gbif, "vernacular_names", AsyncMock(return_value=[]))
+    monkeypatch.setattr(gbif, "iucn_category", AsyncMock(return_value=None))
+    response = client.get("/v1/species/top?limit=1")
+    assert response.status_code == 200
+    assert response.json()[0]["occurrence_count_cv"] == known
+    count.assert_not_awaited()
+
+
+def test_homepage_serves_search_page(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    html = response.text
+    assert 'value="Asparagus squarrosus"' in html
+    assert "/v1/checklist?" in html
+    assert "/v1/species/resolve?name=Calonectris%20edwardsii" in html
+    assert "edwardsiis" not in html
+
+
 def test_observations_report_when_they_were_fetched(client, monkeypatch):
     """The iNaturalist response carries the fetch time; the router used to drop
     it, leaving /v1/observations the only upstream page with a null."""

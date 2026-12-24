@@ -43,17 +43,17 @@ async def top(request: Request, limit: int = Query(10, ge=1, le=50)) -> list[Spe
     counts = await gbif.top_species(limit)
     details = await asyncio.gather(
         *(
-            _build_detail(request.app.state.database, row["key"], with_summary=False)
+            _build_detail(
+                request.app.state.database,
+                row["key"],
+                with_summary=False,
+                known_count=row["count"],
+            )
             for row in counts
         ),
         return_exceptions=True,
     )
-    out: list[SpeciesDetail] = []
-    for row, detail in zip(counts, details):
-        if isinstance(detail, SpeciesDetail):
-            detail.occurrence_count_cv = row["count"]
-            out.append(detail)
-    return out
+    return [item for item in details if isinstance(item, SpeciesDetail)]
 
 
 @router.get("/resolve", response_model=SpeciesDetail, summary="Resolve a scientific name to a species")
@@ -82,7 +82,13 @@ async def conservation(request: Request, key: int) -> ConservationStatus:
     return status
 
 
-async def _build_detail(connection, key: int, *, with_summary: bool = True) -> SpeciesDetail:
+async def _build_detail(
+    connection,
+    key: int,
+    *,
+    with_summary: bool = True,
+    known_count: int | None = None,
+) -> SpeciesDetail:
     """Fan out to every enrichment source at once, then merge."""
     raw = await gbif.species_detail(key)
     if not raw:
@@ -94,7 +100,7 @@ async def _build_detail(connection, key: int, *, with_summary: bool = True) -> S
     names, status, count, summary, national_rows = await asyncio.gather(
         optional(gbif.vernacular_names(key)),
         optional(gbif.iucn_category(key)),
-        gbif.occurrence_count(key),
+        gbif.occurrence_count(key) if known_count is None else _none(),
         optional(wikipedia.summary(lookup_name)) if with_summary else _none(),
         database.national_taxa(connection, key),
     )
@@ -104,7 +110,7 @@ async def _build_detail(connection, key: int, *, with_summary: bool = True) -> S
         vernacular_names=names or base.vernacular_names,
         conservation=status,
         summary=summary,
-        occurrence_count_cv=count,
+        occurrence_count_cv=known_count if known_count is not None else count,
         gbif_url=f"https://www.gbif.org/species/{key}",
         national_protection=_national_protection(national_rows),
     )

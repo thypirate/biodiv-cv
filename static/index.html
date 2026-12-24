@@ -4,18 +4,256 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Cape Verde Biodiversity — Open Data</title>
+    <style>
+      :root {
+        --paper: #f6f1e4;
+        --ink: #14213d;
+        --muted: #5b6478;
+        --teal: #0f766e;
+        --teal-dark: #0b5a54;
+        --rule: #d8cfba;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+      h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+      .lead { color: var(--muted); margin: 0 0 28px; font-size: 1.05rem; }
+      form {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+      label { flex: 1 1 100%; font-size: 0.85rem; color: var(--muted); }
+      input[type="search"] {
+        flex: 1 1 260px;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 1rem;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        background: #fffdf7;
+        color: var(--ink);
+      }
+      button {
+        padding: 10px 20px;
+        font: inherit;
+        font-size: 1rem;
+        border: 0;
+        border-radius: 6px;
+        background: var(--teal);
+        color: #fff;
+        cursor: pointer;
+      }
+      button:hover { background: var(--teal-dark); }
+      .status { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; }
+      .species { margin-bottom: 32px; }
+      .species h2 {
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.35rem;
+        margin: 0 0 10px;
+      }
+      .records { list-style: none; margin: 0; padding: 0; }
+      .record {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 16px;
+        padding: 10px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .record .source { font-weight: 600; }
+      .record .source a { color: var(--ink); }
+      .record .status-label { grid-column: 1; color: var(--muted); }
+      .record .page {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      @media (max-width: 520px) {
+        .record { grid-template-columns: 1fr; }
+        .record .page { grid-column: 1; grid-row: auto; }
+      }
+      details { margin-top: 28px; font-size: 0.9rem; color: var(--muted); }
+      details summary { cursor: pointer; }
+      .dev { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); }
+      .dev h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px; }
+      .dev a, .dev button.link {
+        display: inline-block;
+        margin-right: 16px;
+        color: var(--teal-dark);
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        font-size: 0.95rem;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .example { font-size: 0.9rem; color: var(--muted); margin-top: 36px; }
+      .example a { color: var(--teal-dark); }
+    </style>
   </head>
   <body>
-    <header>
-      <p class="sub">
-        start using the api to explore biodiversity data from Cape Verde,
-        including species, observations, and protected areas. just type in the
-        url and get the data in json format. for example, to get a list of
-        species, go to
-        <a href="/v1/species/resolve?name=Calonectris%20edwardsiis"
+    <main>
+      <h1>Explore Cabo Verde’s biodiversity</h1>
+      <p class="lead">
+        Search local species records and trace each finding to the page it came from.
+      </p>
+
+      <form id="search-form">
+        <label for="q">Search species</label>
+        <input id="q" name="q" type="search" value="Asparagus squarrosus" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <section id="results" aria-label="Species records"></section>
+
+      <details>
+        <summary>What the status codes mean</summary>
+        <p>
+          Codes are kept as each source prints them. National categories from
+          Decreto-Lei 8/2022: CR (Critically Endangered), EN (Endangered),
+          VU (Vulnerable), LR (Risco Baixo, low risk). Categories from research
+          lists: NT (Near Threatened), LC (Least Concern), DD (Data Deficient),
+          R (Rare), I (Indeterminate), PA (Desaparecido, disappeared), EX
+          (Extinct). Different sources can give different categories for the
+          same plant, so each record keeps its own.
+        </p>
+      </details>
+
+      <div class="dev" id="dev" hidden>
+        <h2>For developers</h2>
+        <button type="button" class="link" id="copy-request">Copy request</button>
+        <a id="view-json" target="_blank" rel="noopener">View JSON</a>
+        <a href="/docs">API docs</a>
+      </div>
+
+      <p class="example">
+        Or resolve one species to a GBIF profile:
+        <a href="/v1/species/resolve?name=Calonectris%20edwardsii"
           >/v1/species/resolve?name=Calonectris%20edwardsii</a
         >.
       </p>
-    </header>
+    </main>
+
+    <script>
+      const form = document.getElementById("search-form");
+      const input = document.getElementById("q");
+      const results = document.getElementById("results");
+      const status = document.getElementById("status");
+      const dev = document.getElementById("dev");
+      const viewJson = document.getElementById("view-json");
+      const copyButton = document.getElementById("copy-request");
+      let sourcesByKey = {};
+      let lastUrl = "";
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, c => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        })[c]);
+      }
+
+      async function loadSources() {
+        try {
+          const response = await fetch("/v1/sources");
+          if (!response.ok) return;
+          const list = await response.json();
+          sourcesByKey = Object.fromEntries(list.map(s => [s.key, s]));
+        } catch (_) {
+          // Source titles fall back to the dataset id.
+        }
+      }
+
+      function sourceHtml(datasetId) {
+        const source = sourcesByKey[datasetId];
+        const name = escapeHtml(source?.name || datasetId);
+        if (source?.url) {
+          return `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${name}</a>`;
+        }
+        return name;
+      }
+
+      function render(body) {
+        const rows = body.results || [];
+        dev.hidden = false;
+        if (rows.length === 0) {
+          results.innerHTML = "";
+          const gbif = `https://www.gbif.org/species/search?q=${encodeURIComponent(input.value.trim())}`;
+          status.innerHTML =
+            `No local records found. <a href="${escapeHtml(gbif)}" target="_blank" rel="noopener">` +
+            `Search GBIF instead</a>. A missing checklist entry does not mean the species is absent.`;
+          return;
+        }
+        status.textContent = "";
+        const groups = new Map();
+        for (const row of rows) {
+          const name = row.scientific_name || row.verbatim_name;
+          if (!groups.has(name)) groups.set(name, []);
+          groups.get(name).push(row);
+        }
+        results.innerHTML = [...groups.entries()].map(([name, records]) => {
+          const items = records.map(row => {
+            const page = row.source_page != null ? `Page ${escapeHtml(row.source_page)}` : "";
+            const label = row.national_status_label || row.national_status || "";
+            return `<li class="record">
+              <span class="source">${sourceHtml(row.dataset_id)}</span>
+              <span class="page">${page}</span>
+              <span class="status-label">${escapeHtml(label)}</span>
+            </li>`;
+          }).join("");
+          return `<article class="species">
+            <h2>${escapeHtml(name)}</h2>
+            <ul class="records">${items}</ul>
+          </article>`;
+        }).join("");
+      }
+
+      async function search() {
+        const query = input.value.trim();
+        if (!query) return;
+        const params = new URLSearchParams({ q: query, limit: "50" });
+        lastUrl = `/v1/checklist?${params.toString()}`;
+        viewJson.href = lastUrl;
+        status.textContent = "Searching…";
+        results.innerHTML = "";
+        dev.hidden = true;
+        try {
+          const response = await fetch(lastUrl);
+          if (!response.ok) throw new Error();
+          render(await response.json());
+        } catch (_) {
+          status.textContent = "The search failed. Please try again.";
+        }
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        search();
+      });
+
+      copyButton.addEventListener("click", async () => {
+        if (!lastUrl) return;
+        const absolute = new URL(lastUrl, location.origin).toString();
+        try {
+          await navigator.clipboard.writeText(absolute);
+          copyButton.textContent = "Copied";
+          setTimeout(() => { copyButton.textContent = "Copy request"; }, 1500);
+        } catch (_) {
+          window.prompt("Copy this request URL:", absolute);
+        }
+      });
+
+      loadSources().then(search);
+    </script>
   </body>
 </html>
