@@ -477,6 +477,13 @@ def test_homepage_clears_an_empty_query_from_the_url(client):
     assert ": location.pathname;" in html
 
 
+def test_homepage_clears_view_json_link_on_an_empty_search(client):
+    """The view JSON link must not keep the URL of the old search."""
+    html = client.get("/").text
+    assert 'viewJson.removeAttribute("href");' in html
+    assert 'viewJson.href = lastUrl;' in html
+
+
 def test_homepage_ignores_a_stale_search_response(client):
     """A slow fetch from an older search must not overwrite newer results."""
     html = client.get("/").text

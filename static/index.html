@@ -234,6 +234,7 @@
         updateUrl(query, push);
         if (!query) {
           lastUrl = "";
+          viewJson.removeAttribute("href");
           results.innerHTML = "";
           status.textContent = "";
           dev.hidden = true;

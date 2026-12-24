@@ -92,6 +92,9 @@ Back does not return to an empty search.
 reads `q` from the address, uses `pushState` and `replaceState`, and listens
 to `popstate`. `test_homepage_clears_an_empty_query_from_the_url` checks that
 an empty search removes `?q=` from the address.
+An empty search also removes the `href` from the view JSON link, so the link
+never points to an old search. `test_homepage_clears_view_json_link_on_an_empty_search`
+checks this.
 
 Each search takes a new token. When a fetch returns, the page drops the
 result if a newer search has started, so a slow answer cannot overwrite newer
