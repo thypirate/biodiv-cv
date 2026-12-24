@@ -41,13 +41,14 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import ClassVar
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.data.reference import ISLANDS, protected_areas  # noqa: E402
-from app.schemas import ChecklistTaxon, LocalDataset, Measurement  # noqa: E402
+from app.data.reference import ISLANDS, protected_areas
+from app.schemas import ChecklistTaxon, LocalDataset, Measurement
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data-src" / "local"
@@ -65,7 +66,7 @@ def _get(url: str, params: dict[str, str]) -> dict:
     request = urllib.request.Request(f"{url}?{query}", headers={"User-Agent": USER_AGENT})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
+            with urllib.request.urlopen(request, timeout=30) as response:
                 return json.load(response)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
             if attempt == 2:
@@ -89,7 +90,7 @@ class Resolver:
     committed too.
     """
 
-    FIELDS = [
+    FIELDS: ClassVar[list[str]] = [
         "scientific_name",
         "kingdom",
         "gbif_usage_key",
@@ -141,7 +142,7 @@ class Resolver:
                 "gbif_confidence": result.get("confidence") or "",
                 "accepted_name": result.get("scientificName") or "",
                 "inat_taxon_id": "",
-                "resolved_at": datetime.now(timezone.utc).date().isoformat(),
+                "resolved_at": datetime.now(UTC).date().isoformat(),
             }
             if self.calls % 50 == 0:
                 self.save()  # a first run is ~1000 requests; do not lose them to a Ctrl-C
@@ -192,7 +193,7 @@ def check_links(datasets) -> list[str]:
                 dataset.url, method=method, headers={"User-Agent": USER_AGENT}
             )
             try:
-                with urllib.request.urlopen(request, timeout=45) as response:  # noqa: S310
+                with urllib.request.urlopen(request, timeout=45) as response:
                     status = response.status
                 break
             except urllib.error.HTTPError as error:

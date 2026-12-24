@@ -175,7 +175,7 @@ def _numbers(text: str, expected: int, check=None) -> list[float | None] | None:
         and re.fullmatch(r"\d{3}(?:,\d+)?", tokens[index + 1])
     ]
     for chosen in itertools.combinations(positions, joins):
-        if any(b - a < 2 for a, b in zip(chosen, chosen[1:])):  # overlapping joins
+        if any(b - a < 2 for a, b in itertools.pairwise(chosen)):  # overlapping joins
             continue
         merged = list(tokens)
         for index in reversed(chosen):
@@ -411,7 +411,7 @@ def main() -> None:
         pdf_path = Path("ine-2016.pdf")
         if not pdf_path.exists():
             print(f"downloading {PDF_URL}")
-            urllib.request.urlretrieve(PDF_URL, pdf_path)  # noqa: S310 - fixed, documented URL
+            urllib.request.urlretrieve(PDF_URL, pdf_path)
 
     rows = extract(pdf_path)
 

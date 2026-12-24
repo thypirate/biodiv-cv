@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import re
 import statistics
 import sys
@@ -257,7 +258,7 @@ def _tables(page) -> list[tuple[list[float], list[tuple[float, float]]]]:
                 ordered.append(value)
         rows = [
             (top, bottom)
-            for top, bottom in zip(ordered, ordered[1:])
+            for top, bottom in itertools.pairwise(ordered)
             if bottom - top >= MIN_SEGMENT
         ]
         if rows:
@@ -395,7 +396,7 @@ def _assign_headings(tables, headings) -> dict[int, str]:
 def _header(page, columns, row) -> dict[str, tuple[float, float]]:
     top, bottom = row
     spans: dict[str, tuple[float, float]] = {}
-    for x0, x1 in zip(columns, columns[1:]):
+    for x0, x1 in itertools.pairwise(columns):
         field = COLUMNS.get(fold(_cell(page, x0, x1, top, bottom)))
         if field and field not in spans:
             spans[field] = (x0, x1)
@@ -435,7 +436,7 @@ def extract(pdf_path: Path) -> tuple[list[dict], list[str]]:
                     # layout this script does not know; both need a human.
                     warnings.append(
                         f"page {page_no + 1}: table at y={header_row[0]:.0f} has no name column"
-                        f" (header: {[_cell(page, a, b, *header_row) for a, b in zip(columns, columns[1:])]})"
+                        f" (header: {[_cell(page, a, b, *header_row) for a, b in itertools.pairwise(columns)]})"
                     )
                     continue
 
@@ -585,7 +586,7 @@ def main() -> None:
         pdf_path = Path("decreto-lei-8-2022.pdf")
         if not pdf_path.exists():
             print(f"downloading {PDF_URL}")
-            urllib.request.urlretrieve(PDF_URL, pdf_path)  # noqa: S310 - fixed, documented URL
+            urllib.request.urlretrieve(PDF_URL, pdf_path)
 
     rows, warnings = extract(pdf_path)
     if not rows:

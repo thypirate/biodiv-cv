@@ -5,8 +5,8 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 
 from app import database
-from app.schemas import Beach
 from app.rate_limiter import limiter
+from app.schemas import Beach
 
 router = APIRouter(prefix="/v1/beaches", tags=["beaches"])
 

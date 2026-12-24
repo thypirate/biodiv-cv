@@ -32,7 +32,7 @@ def test_published_ids_are_never_dropped(beaches):
     """An id is a public link; regenerating the seed must not invalidate one."""
     committed = subprocess.run(
         ["git", "show", "HEAD:app/data/beaches.json"],
-        capture_output=True, text=True, cwd=ROOT,
+        capture_output=True, text=True, cwd=ROOT, check=False,
     )
     if committed.returncode != 0:
         pytest.skip("no committed beaches.json to compare against")

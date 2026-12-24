@@ -2,23 +2,21 @@ from __future__ import annotations
 
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
-
-from pathlib import Path
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
 
 from app import clients, database
 from app.config import settings
-from app.routers import beaches, checklist, measurements, meta, occurrences, protected_areas, species
-from app.redis_db import  init_redis, close_redis
 from app.rate_limiter import limiter
-from slowapi import _rate_limit_exceeded_handler
-from slowapi.middleware import SlowAPIMiddleware
-from slowapi.errors import RateLimitExceeded
-
+from app.redis_db import close_redis, init_redis
+from app.routers import beaches, checklist, measurements, meta, occurrences, protected_areas, species
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 

@@ -2,16 +2,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Any
+from collections.abc import Awaitable
+from datetime import UTC, datetime
+from typing import Any, TypeVar
 
 import httpx
 from fastapi import HTTPException
-
-from datetime import datetime, timezone
-
-from collections.abc import Awaitable
-
-from typing import TypeVar
 
 from app.config import settings
 
@@ -22,7 +18,7 @@ T = TypeVar("T")
 _client: httpx.AsyncClient | None = None
 
 def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 async def startup() -> None:
     global _client

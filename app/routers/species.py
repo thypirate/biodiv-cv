@@ -4,12 +4,12 @@ import asyncio
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
-from app.links import page_links
 from app import database
-from app.schemas import NationalProtection, ConservationStatus, Page, Species, SpeciesDetail
-from app.sources import gbif, wikipedia
 from app.clients import optional
+from app.links import page_links
 from app.rate_limiter import limiter
+from app.schemas import ConservationStatus, NationalProtection, Page, Species, SpeciesDetail
+from app.sources import gbif, wikipedia
 
 router = APIRouter(prefix="/v1/species", tags=["species"])
 

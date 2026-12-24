@@ -46,7 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from app.data.reference import ISLANDS  # noqa: E402
+from app.data.reference import ISLANDS
 
 SOURCE = ROOT / "data-src" / "beaches" / "beaches.json"
 BEACHES_OUT = ROOT / "app" / "data" / "beaches.json"
@@ -114,7 +114,7 @@ def assign_ids() -> int:
 
     if minted:
         compiled["beaches"] = [
-            {**{"id": beach.pop("id")}, **beach} for beach in compiled["beaches"]
+            {"id": beach.pop("id"), **beach} for beach in compiled["beaches"]
         ]
         SOURCE.write_text(
             json.dumps(compiled, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

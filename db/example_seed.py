@@ -62,7 +62,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from app.data.reference import (  # noqa: E402
+from app.data.reference import (
     ISLANDS,
     local_datasets,
     local_measurements,
