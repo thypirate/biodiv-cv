@@ -52,6 +52,7 @@
         cursor: pointer;
       }
       button:hover { background: var(--teal-dark); }
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
       .status { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; }
       .species { margin-bottom: 32px; }
       .species h2 {
@@ -109,13 +110,13 @@
         Search local species records and trace each finding to the page it came from.
       </p>
 
-      <form id="search-form">
+      <form id="search-form" role="search">
         <label for="q">Search species</label>
         <input id="q" name="q" type="search" value="Asparagus squarrosus" autocomplete="off" />
         <button type="submit">Search</button>
       </form>
 
-      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
       <section id="results" aria-label="Species records"></section>
 
       <details>
@@ -186,6 +187,7 @@
 
       function render(body) {
         const rows = body.results || [];
+        results.removeAttribute("aria-busy");
         dev.hidden = false;
         if (rows.length === 0) {
           results.innerHTML = "";
@@ -236,6 +238,7 @@
           lastUrl = "";
           viewJson.removeAttribute("href");
           results.innerHTML = "";
+          results.removeAttribute("aria-busy");
           status.textContent = "";
           dev.hidden = true;
           return;
@@ -245,6 +248,7 @@
         viewJson.href = lastUrl;
         status.textContent = "Searching…";
         results.innerHTML = "";
+        results.setAttribute("aria-busy", "true");
         dev.hidden = true;
         try {
           const response = await fetch(lastUrl);
@@ -254,6 +258,7 @@
           render(body);
         } catch (_) {
           if (token !== searchToken) return;
+          results.removeAttribute("aria-busy");
           status.textContent = "The search failed. Please try again.";
         }
       }

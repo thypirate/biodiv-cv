@@ -117,3 +117,21 @@ it. The examples use real taxa from the bundled data.
 **Test.** `test_openapi_response_examples_match_the_response_models` checks
 that each route has both a schema and an example in `/openapi.json`. It also
 checks that each example passes the route's response model.
+
+## 6. Homepage accessibility
+
+**Problem.** The page had some labels and a `role="status"` status line, but no
+other screen-reader cues and no visible focus style. A keyboard user could tab
+through it, but the focus ring depended on the browser.
+
+**Change.** The search form is a named `role="search"` landmark. The status
+line keeps `role="status"`, `aria-live="polite"` and gains `aria-atomic="true"`
+so the whole message is read. The results section is marked `aria-busy` while
+a search runs. A `:focus-visible` rule gives a clear outline. The page uses
+only native controls (form, input, button, links, details), so no key handlers
+were needed.
+
+**Test.** `test_homepage_controls_have_labels_and_landmarks`,
+`test_homepage_status_is_a_live_region` and
+`test_homepage_marks_the_results_busy_while_searching` check the markup and the
+busy attribute strings in the served HTML.

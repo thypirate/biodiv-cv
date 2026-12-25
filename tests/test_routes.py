@@ -502,6 +502,27 @@ def test_homepage_ignores_a_stale_search_response(client):
     assert html.count("if (token !== searchToken) return;") == 2
 
 
+def test_homepage_controls_have_labels_and_landmarks(client):
+    """Screen readers need a name for each control and each landmark."""
+    html = client.get("/").text
+    assert '<label for="q">Search species</label>' in html
+    assert '<form id="search-form" role="search">' in html
+    assert '<section id="results" aria-label="Species records"></section>' in html
+    assert ':focus-visible { outline:' in html
+
+
+def test_homepage_status_is_a_live_region(client):
+    """Search progress, errors and the no-match message must be announced."""
+    html = client.get("/").text
+    assert 'role="status" aria-live="polite" aria-atomic="true"' in html
+
+
+def test_homepage_marks_the_results_busy_while_searching(client):
+    html = client.get("/").text
+    assert 'results.setAttribute("aria-busy", "true")' in html
+    assert html.count('results.removeAttribute("aria-busy")') == 3
+
+
 def test_observations_openapi_describes_rolling_paging(client):
     schema = client.get("/openapi.json").json()
     description = schema["paths"]["/v1/observations"]["get"]["description"]
