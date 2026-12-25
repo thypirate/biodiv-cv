@@ -251,3 +251,35 @@ and check one upstream call and the same result for all five.
 that waiters share the error or the stale value without a second call.
 `test_a_failed_call_clears_the_flight` checks that a failed call leaves no
 future behind and that the next call works.
+
+## 9. Source provenance and detail routes
+
+**Problem.** `LocalDataset` already stored `publisher`, `citation`,
+`temporal_coverage` and `notes`, but `/v1/sources` returned none of them. The
+README promised a citation and a note on how each local dataset was read. A
+reader also had no way to fetch one source by itself.
+
+**Change.** `SourceInfo` now carries `publisher`, `citation`,
+`temporal_coverage` and `notes`. `SourceDetail` adds `type`, `access`,
+`retrieved_at` and `contact` for the full record. Upstream sources get a
+publisher where it is known, such as Wikimedia Foundation for Wikipedia and
+UNEP-WCMC and IUCN for Protected Planet; their citation and coverage stay
+null rather than being guessed. New routes return one source
+(`/v1/sources/{source_id}`), its citation (`/citation`) and its coverage
+(`/coverage`). Unknown keys return 404.
+
+**Why it is safe.**
+
+- Local dataset values come from the bundled `datasets.json`, which is built
+  from the reviewed CSVs. Nothing is inferred at request time.
+- The detail routes check the upstream list first, so an upstream lookup runs
+  no SQL query. A local lookup reads one row with `local_dataset` and filters
+  the count queries to that dataset with `local_source_counts`.
+
+**Test.** `test_local_dataset_detail_returns_full_provenance` checks a local
+dataset detail record. `test_sources_list_exposes_citation_and_coverage`
+checks the list fields for a local dataset and an upstream source.
+`test_upstream_source_detail_returns_known_provenance` checks an upstream key.
+`test_source_citation_and_coverage_routes` checks the citation and coverage
+routes. `test_unknown_source_returns_404` checks all three routes for an
+unknown key.
