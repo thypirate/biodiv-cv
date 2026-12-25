@@ -166,6 +166,59 @@ def test_local_datasets_are_registered_as_sources(client):
     assert sources["turtle-foundation-ar-2025"]["url"].endswith(".pdf")
 
 
+def test_local_dataset_detail_returns_full_provenance(client):
+    body = client.get("/v1/sources/decreto-lei-8-2022").json()
+
+    assert body["key"] == "decreto-lei-8-2022"
+    assert body["publisher"] == "Governo de Cabo Verde (Boletim Oficial, I Série nº 36)"
+    assert body["citation"].startswith("Decreto-Lei nº 8/2022")
+    assert body["temporal_coverage"] == "2022"
+    assert body["notes"]
+    assert body["type"] == "legal_list"
+    assert body["access"] == "public"
+    assert body["retrieved_at"] == "2026-10-16"
+    assert body["used_for"] == ["/v1/checklist (1041 taxa)"]
+
+
+def test_sources_list_exposes_citation_and_coverage(client):
+    sources = {row["key"]: row for row in client.get("/v1/sources").json()}
+    local = sources["romeiras-2015"]
+
+    assert local["publisher"] == "Botanical Journal of the Linnean Society"
+    assert local["citation"].startswith("Romeiras, M.M.")
+    assert local["temporal_coverage"] == "1996/2015"
+    assert local["notes"]
+    assert sources["gbif"]["publisher"]
+
+
+def test_upstream_source_detail_returns_known_provenance(client):
+    body = client.get("/v1/sources/gbif").json()
+
+    assert body["key"] == "gbif"
+    assert body["publisher"] == "Global Biodiversity Information Facility"
+    assert body["citation"] is None
+    assert body["temporal_coverage"] is None
+    assert client.get("/v1/sources/gbif/coverage").json() == {
+        "key": "gbif",
+        "temporal_coverage": None,
+    }
+
+
+def test_source_citation_and_coverage_routes(client):
+    citation = client.get("/v1/sources/ine-2016/citation").json()
+    coverage = client.get("/v1/sources/ine-2016/coverage").json()
+
+    assert citation["key"] == "ine-2016"
+    assert citation["citation"].startswith("Instituto Nacional de Estatística")
+    assert coverage == {"key": "ine-2016", "temporal_coverage": "2005/2016"}
+
+
+def test_unknown_source_returns_404(client):
+    assert client.get("/v1/sources/not-a-source").status_code == 404
+    assert client.get("/v1/sources/not-a-source/citation").status_code == 404
+    assert client.get("/v1/sources/not-a-source/coverage").status_code == 404
+
+
 def test_species_detail_carries_the_national_listing(client, monkeypatch):
     """Caretta caretta is listed in Annex II of Decreto-Lei 8/2022 as VU, while
     GBIF's global IUCN category is different — both must be served, unmerged."""

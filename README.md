@@ -98,7 +98,7 @@ Copy `.env.example` to `.env` to change settings. Every variable is prefixed
 | `GET /health`                          | Liveness, plus cache hit rate and what the cache has done since boot                                      |
 | `GET /v1/species/search?q=`            | Search the GBIF backbone by scientific or common name                                                     |
 | `GET /v1/species/resolve?name=`        | Fuzzy-match a scientific name to a full profile                                                           |
-| `GET /v1/species/top?limit=`           | Most-recorded species in Cape Verde; `fields=light` skips enrichment                                      |
+| `GET /v1/species/top?limit=`           | Most-recorded species as `{"results": [...], "unavailable": [keys]}`; `fields=light` skips enrichment      |
 | `GET /v1/species/{key}`                | Merged profile: taxonomy, common names, IUCN status, Wikipedia summary, record count, national protection |
 | `GET /v1/species/{key}/conservation`   | IUCN Red List category alone                                                                              |
 | `GET /v1/occurrences`                  | Records in Cape Verde — filter by taxon, name, year, basis of record, coordinates                         |
@@ -109,7 +109,10 @@ Copy `.env.example` to `.env` to change settings. Every variable is prefixed
 | `GET /v1/protected-areas/{id}`         | One protected area, with area, centroid, bbox and establishing decree                                     |
 | `GET /v1/islands`                      | The ten islands, with area and highest point                                                              |
 | `GET /v1/islands/{id}`                 | One island                                                                                                |
-| `GET /v1/sources`                      | Every source — upstream APIs and the ten local datasets — with licence and provenance                     |
+| `GET /v1/sources`                      | Every source — upstream APIs and ten local datasets — with licence, publisher, citation and notes        |
+| `GET /v1/sources/{key}`                | Full provenance record for one source; 404 for an unknown key                                             |
+| `GET /v1/sources/{key}/citation`       | Citation for one source                                                                                   |
+| `GET /v1/sources/{key}/coverage`       | Time range covered by one source                                                                          |
 | `GET /v1/beaches`                      | Lists known beaches in Cape Verde                                                                         |
 | `GET /v1/beaches/{id}`                 | One beach in Cape Verde                                                                                   |
 | `GET /v1/checklist`                    | Taxa on Cape Verde's own lists — filter by island, endemism, national category, kingdom, text             |

@@ -199,9 +199,32 @@ class SourceInfo(BaseModel):
     name: str
     url: str
     license: str
+    publisher: str | None = None
+    citation: str | None = None
+    temporal_coverage: str | None = None
+    notes: str | None = None
     requires_token: bool = False
     enabled: bool = True
     used_for: list[str] = Field(default_factory=list)
+
+
+class SourceDetail(SourceInfo):
+    """Full provenance record for one source."""
+
+    type: str | None = None
+    access: str | None = None
+    retrieved_at: str | None = None
+    contact: str | None = None
+
+
+class SourceCitation(BaseModel):
+    key: str
+    citation: str | None = None
+
+
+class SourceCoverage(BaseModel):
+    key: str
+    temporal_coverage: str | None = None
 
 class Beach(BaseModel):
     id: str
