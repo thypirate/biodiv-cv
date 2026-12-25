@@ -80,11 +80,8 @@ def test_endemic_species_stats_count_distinct_taxa(client):
     assert sum(row["count"] for row in body["by_kingdom"]) == body["total"]
     # Every taxon either states a value or lands in the null bucket.
     assert sum(row["count"] for row in body["by_establishment_means"]) == body["total"]
-    unstated_means = [
-        row for row in body["by_establishment_means"] if row["name"] is None
-    ]
-    assert len(unstated_means) == 1
-    assert unstated_means[0]["count"] > 0
+    unstated = [row for row in body["by_establishment_means"] if row["name"] is None]
+    assert len(unstated) == 1 and unstated[0]["count"] > 0
     assert body["by_island"] == []
     assert body["islands_unstated"] == body["total"]
     assert body["sources"] == [
@@ -121,62 +118,45 @@ def test_endemic_species_stats_count_every_stated_value(client):
     assert None in names
 
 
+def _listing(
+    name, *, gbif_key, dataset="source-a", means=None, status=None, islands=()
+):
+    return {
+        "dataset_id": dataset,
+        "scientific_name": name,
+        "gbif_usage_key": gbif_key,
+        "kingdom": "Plantae",
+        "endemism": "cabo_verde",
+        "establishment_means": means,
+        "national_status": status,
+        "islands": list(islands),
+    }
+
+
 def test_endemic_species_stats_count_every_listing_value_and_island(
     client, monkeypatch
 ):
     from app import database
 
     rows = [
-        {
-            "dataset_id": "source-a",
-            "scientific_name": "Taxon alpha",
-            "gbif_usage_key": 1,
-            "kingdom": "Plantae",
-            "endemism": "cabo_verde",
-            "establishment_means": "native",
-            "national_status": "NT",
-            "islands": ["santiago"],
-        },
-        {
-            "dataset_id": "source-b",
-            "scientific_name": "Taxon alpha",
-            "gbif_usage_key": 1,
-            "kingdom": "Plantae",
-            "endemism": "cabo_verde",
-            "establishment_means": "introduced",
-            "national_status": "EN",
-            "islands": ["sal", "santiago"],
-        },
-        {
-            "dataset_id": "source-a",
-            "scientific_name": "Taxon beta",
-            "gbif_usage_key": None,
-            "kingdom": "Plantae",
-            "endemism": "cabo_verde",
-            "establishment_means": None,
-            "national_status": None,
-            "islands": [],
-        },
-        {
-            "dataset_id": "source-a",
-            "scientific_name": "Taxon gamma",
-            "gbif_usage_key": 3,
-            "kingdom": "Plantae",
-            "endemism": "cabo_verde",
-            "establishment_means": "native",
-            "national_status": "EN",
-            "islands": ["sal"],
-        },
-        {
-            "dataset_id": "source-b",
-            "scientific_name": "Taxon gamma",
-            "gbif_usage_key": 3,
-            "kingdom": "Plantae",
-            "endemism": "cabo_verde",
-            "establishment_means": "native",
-            "national_status": "EN",
-            "islands": ["sal"],
-        },
+        # Two listings disagree on means, status and islands.
+        _listing("Taxon alpha", gbif_key=1, means="native", status="NT", islands=["santiago"]),
+        _listing(
+            "Taxon alpha",
+            gbif_key=1,
+            dataset="source-b",
+            means="introduced",
+            status="EN",
+            islands=["sal", "santiago"],
+        ),
+        # States no value for means, status or island.
+        _listing("Taxon beta", gbif_key=None),
+        # Two listings agree, so each value counts once.
+        _listing("Taxon gamma", gbif_key=3, means="native", status="EN", islands=["sal"]),
+        _listing("Taxon gamma", gbif_key=3, dataset="source-b", means="native", status="EN", islands=["sal"]),
+        # One listing states a value and one states nothing: not a null bucket.
+        _listing("Taxon delta", gbif_key=4),
+        _listing("Taxon delta", gbif_key=4, dataset="source-b", means="native"),
     ]
 
     async def fake_all_taxa(connection, *, endemic=None):
@@ -193,16 +173,16 @@ def test_endemic_species_stats_count_every_listing_value_and_island(
 
     body = client.get("/v1/endemic-species/stats").json()
 
-    assert body["total"] == 3
-    assert body["listings"] == 5
-    assert body["by_kingdom"] == [{"name": "Plantae", "count": 3}]
+    assert body["total"] == 4
+    assert body["listings"] == 7
+    assert body["by_kingdom"] == [{"name": "Plantae", "count": 4}]
     assert sorted(body["by_establishment_means"], key=lambda row: row["name"] or "") == [
         {"name": None, "count": 1},
         {"name": "introduced", "count": 1},
-        {"name": "native", "count": 2},
+        {"name": "native", "count": 3},
     ]
     assert sorted(body["by_national_status"], key=lambda row: row["name"] or "") == [
-        {"name": None, "count": 1},
+        {"name": None, "count": 2},
         {"name": "EN", "count": 2},
         {"name": "NT", "count": 1},
     ]
@@ -210,4 +190,4 @@ def test_endemic_species_stats_count_every_listing_value_and_island(
         {"island_id": "santiago", "island": "Santiago", "count": 1},
         {"island_id": "sal", "island": "Sal", "count": 2},
     ]
-    assert body["islands_unstated"] == 1
+    assert body["islands_unstated"] == 2

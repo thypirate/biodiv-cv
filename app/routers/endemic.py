@@ -105,10 +105,14 @@ def _stated_values(group: list[dict[str, Any]], field: str) -> list[str | None]:
     return list(values.values()) or [None]
 
 
-def _count_by(values: list[str | None]) -> list[EndemicNameCount]:
+def _breakdown(
+    groups: list[list[dict[str, Any]]], field: str
+) -> list[EndemicNameCount]:
+    """Count taxa once under every value their listings state."""
     counts: dict[str | None, int] = {}
-    for value in values:
-        counts[value] = counts.get(value, 0) + 1
+    for group in groups:
+        for value in _stated_values(group, field):
+            counts[value] = counts.get(value, 0) + 1
     return [
         EndemicNameCount(name=name, count=count)
         for name, count in sorted(
@@ -160,9 +164,6 @@ async def endemic_species_stats(
         taxa_by_key.setdefault(_taxon_key(row), []).append(row)
     groups = list(taxa_by_key.values())
 
-    def stated(field: str) -> list[str | None]:
-        return [value for group in groups for value in _stated_values(group, field)]
-
     islands = await database.islands(connection)
     island_names = {item["id"]: item["name"] for item in islands}
     island_order = {item["id"]: index for index, item in enumerate(islands)}
@@ -183,10 +184,10 @@ async def endemic_species_stats(
     return EndemicSpeciesStats(
         total=len(groups),
         listings=len(rows),
-        by_endemism=_count_by(stated("endemism")),
-        by_kingdom=_count_by(stated("kingdom")),
-        by_establishment_means=_count_by(stated("establishment_means")),
-        by_national_status=_count_by(stated("national_status")),
+        by_endemism=_breakdown(groups, "endemism"),
+        by_kingdom=_breakdown(groups, "kingdom"),
+        by_establishment_means=_breakdown(groups, "establishment_means"),
+        by_national_status=_breakdown(groups, "national_status"),
         by_island=[
             EndemicIslandCount(
                 island_id=island_id, island=island_names.get(island_id, island_id), count=count
