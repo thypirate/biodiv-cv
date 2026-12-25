@@ -24,6 +24,7 @@ class FakeRedis:
     def __init__(self, store=None):
         self.store = dict(store or {})
         self.locks = {}
+        self.lock_ttls = []
         self.sets = 0
 
     async def get_cache(self, key):
@@ -35,6 +36,7 @@ class FakeRedis:
         return True
 
     async def acquire_lock(self, key, token, ttl):
+        self.lock_ttls.append(ttl)
         if key in self.locks:
             return False
         self.locks[key] = token
@@ -204,6 +206,7 @@ def test_parallel_misses_share_one_upstream_call(fake_redis):
     assert len(calls) == 1
     assert fake_redis.sets == 1
     assert fake_redis.locks == {}, "the lock was not released"
+    assert all(isinstance(ttl, int) and ttl > 0 for ttl in fake_redis.lock_ttls)
 
 
 def test_a_failed_call_clears_the_flight(fake_redis):

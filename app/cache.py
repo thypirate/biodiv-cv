@@ -18,7 +18,8 @@ _redis_stats = {"hits": 0, "fresh": 0, "writes": 0, "fallbacks": 0, "errors": 0}
 _flights: dict[str, asyncio.Future] = {}
 # A lock in Redis keeps replicas from fetching the same key at once. Its life
 # covers the longest upstream call: http_timeout times the retry attempts.
-_LOCK_TTL_SECONDS = 90.0
+# Redis SET EX takes whole seconds, so this must be an int.
+_LOCK_TTL_SECONDS = 90
 _LOCK_POLL_SECONDS = 0.2
 
 
@@ -155,10 +156,12 @@ def cached_redis(ttl: int = 300):
                 flight.set_result(result)
                 return result
             finally:
-                _flights.pop(key, None)
                 if not flight.done():
                     flight.cancel()  # e.g. cancelled while storing; waiters retry
-                await release_lock(lock_key, token)
+                try:
+                    await release_lock(lock_key, token)
+                finally:
+                    _flights.pop(key, None)
 
         return wrapper
 
