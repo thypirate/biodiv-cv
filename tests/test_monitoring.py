@@ -99,9 +99,24 @@ def test_unhandled_exception_is_counted_as_5xx_and_reraised(client, monkeypatch)
     )
 
 
-def test_user_agent_states_the_release_version():
-    from app.config import settings
+def test_health_probe_exception_is_not_counted(client, monkeypatch):
+    """A failing /health probe is still a probe, so it must not add a 5xx."""
+    before = _health(client)["monitoring"]
 
+    def boom():
+        raise RuntimeError("health failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(monitoring, "monitoring_stats", boom)
+        with pytest.raises(RuntimeError, match="health failed"):
+            client.get("/health")
+
+    after = _health(client)["monitoring"]
+    assert after["requests_total"] == before["requests_total"]
+    assert after["by_status"]["5xx"] == before["by_status"]["5xx"]
+
+
+def test_user_agent_states_the_release_version():
     assert settings.user_agent.startswith(
         f"cv-biodiv-open-data-api/{settings.version} "
     )

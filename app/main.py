@@ -97,14 +97,15 @@ async def monitor_and_version(request: Request, call_next):
     An unhandled exception is counted as a 5xx before it is re-raised, so the
     error rate includes failures that never become a normal response.
     """
+    counted = request.url.path != "/health"
     try:
         response = await call_next(request)
     except Exception:
-        if request.url.path != "/health":
+        if counted:
             monitoring.record_request(500)
         raise
     response.headers["X-API-Version"] = settings.api_version
-    if request.url.path != "/health":
+    if counted:
         monitoring.record_request(response.status_code)
     return response
 
