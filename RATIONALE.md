@@ -376,3 +376,49 @@ counts. `test_protected_areas_geojson_uses_bbox_when_no_polygon` checks the
 bbox fallback, and `test_protected_areas_geojson_uses_source_polygon` checks a
 source polygon. `test_occurrences_resolve_name_to_taxon_key` also checks the
 `island` filter.
+
+## 12. Island species, island stats and place species
+
+**Problem.** Islands existed as reference data, but a client could not list
+the species recorded on one island or read counts for it. Beaches could not be
+filtered by island. A protected area could not say which species local
+measurements name for it.
+
+**Change.**
+
+- `GET /v1/islands/{id}/species` merges bundled local records that name the
+  island (measurements with `island_id` and checklist taxa that list the island)
+  with the top GBIF species for the island's name. GBIF species names come from
+  the cached species detail, with at most eight calls in flight. Each item keeps
+  its GBIF count, local measurement count and dataset ids separate. If GBIF
+  fails, the local items still return and `unavailable_sources` says `gbif`.
+- `GET /v1/islands/{id}/stats` combines GBIF occurrence count for the island
+  name with local measurement totals, local species count, bundled protected
+  areas and beaches that name the island. GBIF is optional, like the national
+  stats route.
+- `GET /v1/beaches?island=` filters the beach list by island id or name.
+- `GET /v1/protected-areas/{id}/species` lists species named in bundled local
+  measurements whose `location_id` is that area.
+
+**Why it is safe.**
+
+- Island membership uses each source's own island field (beach island link,
+  protected area island, measurement `island_id`, checklist `islands`) and
+  GBIF's `island` search parameter. No island polygon layer is bundled, so no
+  membership is invented from a bounding box.
+- Protected area species use the same explicit `location_id` link. Polygon
+  containment is not used because protected area boundaries are not bundled.
+- Local groups never merge with GBIF counts: each keeps its own field, and
+  local datasets stay listed.
+- The routes add three small database queries; existing routes and the SQLite
+  schema are unchanged.
+
+**Test.** `test_beaches_filter_by_island` checks the id and name filters.
+`test_island_species_returns_local_and_gbif_records` checks the merged list,
+counts, links and a local-only and a GBIF-only species.
+`test_island_species_survives_gbif_failure` checks the partial result.
+`test_island_stats_reports_local_and_gbif_counts` and
+`test_island_stats_survives_gbif_failure` check the island indicators.
+`test_protected_area_species_lists_linked_local_measurements` checks the area
+species route. `test_island_checklist_species_matches_whole_island_ids` checks
+whole-id island matching in the SQL query.
