@@ -51,6 +51,10 @@ def test_dashboard_reports_when_stats_or_map_fail(client):
     assert "Country statistics could not be loaded." in html
     assert "The map records could not be loaded." in html
     assert "The map library could not load. The country statistics still work." in html
+    assert "Records without coordinates are not mapped." in html
+    assert html.index('typeof maplibregl === "undefined"') < html.index(
+        'fetch("/v1/occurrences/geojson?limit=300")'
+    )
     assert 'statsRetry.hidden = false;' in html
     assert 'mapRetry.hidden = false;' in html
     assert 'statsRetry.addEventListener("click", loadStats);' in html

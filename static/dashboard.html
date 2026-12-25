@@ -270,8 +270,8 @@
         const total = geojson.total;
         mapNote.textContent =
           typeof total === "number"
-            ? `Showing ${features.length.toLocaleString("en")} of ${total.toLocaleString("en")} records with coordinates.`
-            : `Showing ${features.length.toLocaleString("en")} records with coordinates.`;
+            ? `Showing ${features.length.toLocaleString("en")} of ${total.toLocaleString("en")} records. Records without coordinates are not mapped.`
+            : `Showing ${features.length.toLocaleString("en")} records. Records without coordinates are not mapped.`;
 
         if (map.loaded()) {
           map.getSource("occurrences").setData(geojson);
@@ -310,15 +310,15 @@
 
       async function loadMap() {
         mapRetry.hidden = true;
+        if (typeof maplibregl === "undefined") {
+          mapStatus.textContent = "The map library could not load. The country statistics still work.";
+          return;
+        }
         mapStatus.textContent = "Loading map records…";
         try {
           const response = await fetch("/v1/occurrences/geojson?limit=300");
           if (!response.ok) throw new Error();
           const geojson = await response.json();
-          if (typeof maplibregl === "undefined") {
-            mapStatus.textContent = "The map library could not load. The country statistics still work.";
-            return;
-          }
           if (!map) {
             map = new maplibregl.Map({
               container: "map",
