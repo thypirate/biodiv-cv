@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from app import database
 from app.clients import optional
 from app.links import page_links
-from app.openapi_examples import SPECIES_DETAIL_EXAMPLE, TOP_SPECIES_EXAMPLE
+from app.openapi_examples import SPECIES_DETAIL_EXAMPLE, ok_example
 from app.rate_limiter import limiter
 from app.schemas import ConservationStatus, NationalProtection, Page, Species, SpeciesDetail
 from app.sources import gbif, wikipedia
@@ -41,7 +41,7 @@ async def search(
     "/top",
     response_model=list[SpeciesDetail],
     summary="Most-recorded species in Cape Verde",
-    responses={200: {"content": {"application/json": {"example": TOP_SPECIES_EXAMPLE}}}},
+    responses=ok_example([SPECIES_DETAIL_EXAMPLE]),
 )
 @limiter.limit("20/minute")
 async def top(request: Request, limit: int = Query(10, ge=1, le=50)) -> list[SpeciesDetail]:
@@ -76,7 +76,7 @@ name: str = Query(..., min_length=3)) -> SpeciesDetail:
     "/{key}",
     response_model=SpeciesDetail,
     summary="Species profile",
-    responses={200: {"content": {"application/json": {"example": SPECIES_DETAIL_EXAMPLE}}}},
+    responses=ok_example(SPECIES_DETAIL_EXAMPLE),
 )
 @limiter.limit("20/minute")
 async def detail(request: Request,

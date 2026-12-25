@@ -3,6 +3,12 @@
 They use real taxa from the bundled data so the shapes are easy to read.
 """
 
+
+def ok_example(example: object) -> dict:
+    """Route `responses` value that adds an example beside the 200 schema."""
+    return {200: {"content": {"application/json": {"example": example}}}}
+
+
 CHECKLIST_PAGE_EXAMPLE = {
     "_links": {
         "self": {
@@ -14,7 +20,7 @@ CHECKLIST_PAGE_EXAMPLE = {
             "title": "First page",
         },
     },
-    "total": 2,
+    "total": 1,
     "limit": 50,
     "offset": 0,
     "end_of_records": True,
@@ -57,46 +63,8 @@ CHECKLIST_PAGE_EXAMPLE = {
             "source_section": "Anexo I, Espermatófitas",
             "source_page": 18,
         },
-        {
-            "_links": {
-                "dataset": {"href": "/v1/sources", "title": "Provenance of every source"},
-                "species": {"href": "/v1/species/2768857", "title": "Species profile"},
-                "conservation": {
-                    "href": "/v1/species/2768857/conservation",
-                    "title": "Global IUCN Red List status",
-                },
-                "occurrences": {
-                    "href": "/v1/occurrences?taxon_key=2768857",
-                    "title": "Records of this taxon in Cape Verde",
-                },
-            },
-            "dataset_id": "romeiras-2015",
-            "verbatim_name": "Asparagus squarrosus J.A.Schmidt",
-            "scientific_name": "Asparagus squarrosus",
-            "authorship": "J.A.Schmidt",
-            "rank": "species",
-            "kingdom": "Plantae",
-            "family": "Asparagaceae",
-            "vernacular_pt": None,
-            "vernacular_kea": None,
-            "islands": [],
-            "establishment_means": "native",
-            "endemism": "cabo_verde",
-            "national_status": "NT",
-            "national_status_label": "NT",
-            "national_status_source": "romeiras-2015",
-            "status_criteria": None,
-            "previous_status": "LR",
-            "legal_protection": None,
-            "gbif_usage_key": 2768857,
-            "gbif_match_type": "EXACT",
-            "accepted_name": "Asparagus squarrosus J.A.Schmidt",
-            "inat_taxon_id": None,
-            "source_section": "Table 1",
-            "source_page": 5,
-        },
     ],
-    "sources": ["decreto-lei-8-2022", "romeiras-2015"],
+    "sources": ["decreto-lei-8-2022"],
     "retrieved_at": "2026-10-19",
 }
 
@@ -150,16 +118,6 @@ SPECIES_DETAIL_EXAMPLE = {
             "endemism": "cabo_verde",
             "verbatim_name": "Asparagus squarrosus J. A. Schmidt",
             "dataset_id": "decreto-lei-8-2022",
-            "source": "local checklist (see /v1/sources)",
-        },
-        {
-            "status": "NT",
-            "status_criteria": None,
-            "status_label": "NT",
-            "legal_protection": None,
-            "endemism": "cabo_verde",
-            "verbatim_name": "Asparagus squarrosus J.A.Schmidt",
-            "dataset_id": "romeiras-2015",
             "source": "local checklist (see /v1/sources)",
         },
     ],
@@ -224,5 +182,3 @@ OBSERVATIONS_PAGE_EXAMPLE = {
     "sources": ["inaturalist"],
     "retrieved_at": "2026-08-23T12:00:00Z",
 }
-
-TOP_SPECIES_EXAMPLE = [SPECIES_DETAIL_EXAMPLE]
