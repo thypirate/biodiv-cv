@@ -110,13 +110,16 @@ Copy `.env.example` to `.env` to change settings. Every variable is prefixed
 | `GET /v1/protected-areas/designations` | The five legal categories, with counts and total area                                                     |
 | `GET /v1/protected-areas/geojson`      | Protected areas as GeoJSON; uses source polygons when available, else bounding boxes                      |
 | `GET /v1/protected-areas/{id}`         | One protected area, with area, centroid, bbox and establishing decree                                     |
+| `GET /v1/protected-areas/{id}/species` | Species named in bundled local measurements linked to the area by `location_id`                           |
 | `GET /v1/islands`                      | The ten islands, with area and highest point                                                              |
 | `GET /v1/islands/{id}`                 | One island                                                                                                |
+| `GET /v1/islands/{id}/species`         | Species recorded on one island: bundled local records plus GBIF records assigned to it                    |
+| `GET /v1/islands/{id}/stats`           | Island indicators: GBIF records, local species and measurements, protected areas and beaches              |
 | `GET /v1/sources`                      | Every source — upstream APIs and ten local datasets — with licence, publisher, citation and notes        |
 | `GET /v1/sources/{key}`                | Full provenance record for one source; 404 for an unknown key                                             |
 | `GET /v1/sources/{key}/citation`       | Citation for one source                                                                                   |
 | `GET /v1/sources/{key}/coverage`       | Time range covered by one source                                                                          |
-| `GET /v1/beaches`                      | Lists known beaches in Cape Verde                                                                         |
+| `GET /v1/beaches`                      | Lists known beaches in Cape Verde — filter by island id or name                                           |
 | `GET /v1/beaches/{id}`                 | One beach in Cape Verde                                                                                   |
 | `GET /v1/checklist`                    | Taxa on Cape Verde's own lists — filter by island, endemism, national category, kingdom, text             |
 | `GET /v1/checklist/statuses`           | National threat categories, with counts and the labels each source prints                                 |

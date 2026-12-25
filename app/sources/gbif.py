@@ -201,10 +201,10 @@ async def search_occurrences(
 
 
 @cached_redis()
-async def occurrence_count(taxon_key: int | None = None) -> int:
+async def occurrence_count(taxon_key: int | None = None, *, island: str | None = None) -> int:
     data = await get_json(
         f"{BASE}/occurrence/search",
-        params={"country": CV, "taxonKey": taxon_key, "limit": 0},
+        params={"country": CV, "taxonKey": taxon_key, "island": island, "limit": 0},
         source="GBIF",
     )
     return int(data.get("count", 0))
@@ -226,10 +226,16 @@ async def facets(fields: list[str], *, facet_limit: int = 12) -> dict[str, list[
 
 
 @cached_redis()
-async def top_species(limit: int = 20) -> list[dict[str, Any]]:
+async def top_species(limit: int = 20, *, island: str | None = None) -> list[dict[str, Any]]:
     data = await get_json(
         f"{BASE}/occurrence/search",
-        params={"country": CV, "limit": 0, "facetLimit": limit, "facet": "speciesKey"},
+        params={
+            "country": CV,
+            "island": island,
+            "limit": 0,
+            "facetLimit": limit,
+            "facet": "speciesKey",
+        },
         source="GBIF",
     )
     for facet in data.get("facets", []):

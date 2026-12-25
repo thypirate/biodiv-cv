@@ -8,7 +8,7 @@ from app.schemas import Link
 if TYPE_CHECKING:  # pragma: no cover
     from fastapi import Request
 
-    from app.schemas import ChecklistTaxon, Measurement, Occurrence
+    from app.schemas import ChecklistTaxon, Measurement, Occurrence, PlaceSpecies
 
 
 def species_links(key: int | None, canonical_name: str | None = None) -> dict[str, Link]:
@@ -103,6 +103,46 @@ def measurement_links(measurement: Measurement) -> dict[str, Link]:
         links["species_measurements"] = Link(
             href=f"/v1/measurements?{query}", title="Other figures for this taxon"
         )
+    return links
+
+
+def place_species_links(
+    species: PlaceSpecies,
+    *,
+    island_id: str | None = None,
+    island_name: str | None = None,
+) -> dict[str, Link]:
+    """A species recorded at a place points at its profile and records there."""
+    links: dict[str, Link] = {}
+    key = species.gbif_key
+    if key:
+        links["species"] = Link(href=f"/v1/species/{key}", title="Species profile")
+        query = {"taxon_key": str(key)}
+        if island_name:
+            query["island"] = island_name
+        links["occurrences"] = Link(
+            href=f"/v1/occurrences?{urlencode(query)}",
+            title=(
+                "Records of this taxon on this island"
+                if island_name
+                else "Records of this taxon in Cape Verde"
+            ),
+        )
+        links["gbif"] = Link(
+            href=f"https://www.gbif.org/species/{key}", title="GBIF species page"
+        )
+    else:
+        encoded = urlencode({"name": species.scientific_name})
+        links["species"] = Link(
+            href=f"/v1/species/resolve?{encoded}", title="Resolve this name to a species"
+        )
+    measurement_query = {"species": species.canonical_name or species.scientific_name}
+    if island_id:
+        measurement_query["island"] = island_id
+    links["measurements"] = Link(
+        href=f"/v1/measurements?{urlencode(measurement_query)}",
+        title="Figures reported for this taxon",
+    )
     return links
 
 

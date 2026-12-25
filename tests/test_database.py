@@ -106,6 +106,43 @@ def test_measurement_types_aggregates_in_sql(tmp_path):
     ]
 
 
+def test_island_checklist_species_matches_whole_island_ids(tmp_path):
+    path = tmp_path / "seed.sqlite3"
+    connection = sqlite3.connect(path)
+    connection.execute(
+        "CREATE TABLE local_taxa (scientific_name TEXT, gbif_usage_key INTEGER, "
+        "dataset_id TEXT, islands TEXT)"
+    )
+    connection.executemany(
+        "INSERT INTO local_taxa VALUES (?, ?, ?, ?)",
+        [
+            ("passer iagoensis", 1, "list-a", "sal;boa-vista"),
+            ("Passer iagoensis", 1, "list-b", "boa-vista"),
+            ("Apus alexandri", 2, "list-a", "sao-vicente"),
+            ("Passer iagoensis", 1, "list-c", "boa-vista-north"),
+        ],
+    )
+    connection.execute("PRAGMA user_version = 1")
+    connection.commit()
+    connection.close()
+
+    async def check():
+        db = await open_database(path)
+        try:
+            return await database.island_checklist_species(db, "boa-vista")
+        finally:
+            await db.close()
+
+    assert asyncio.run(check()) == [
+        {
+            "scientific_name": "Passer iagoensis",
+            "gbif_usage_key": 1,
+            "measurement_count": 0,
+            "datasets": ["list-a", "list-b"],
+        }
+    ]
+
+
 def test_redis_is_required_outside_test_mode(monkeypatch):
     class UnavailableRedis:
         async def ping(self):

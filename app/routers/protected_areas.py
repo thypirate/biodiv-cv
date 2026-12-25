@@ -7,8 +7,15 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from app import database
 from app.clients import optional
 from app.data.reference import INGT_NOTE, INGT_SOURCE
+from app.links import place_species_links
 from app.rate_limiter import limiter
-from app.schemas import GeoJSONFeature, GeoJSONFeatureCollection, ProtectedArea
+from app.schemas import (
+    GeoJSONFeature,
+    GeoJSONFeatureCollection,
+    PlaceSpecies,
+    ProtectedArea,
+    ProtectedAreaSpecies,
+)
 from app.sources import protectedplanet
 
 router = APIRouter(prefix="/v1/protected-areas", tags=["protected areas"])
@@ -161,6 +168,42 @@ async def areas_geojson(
         features=features,
         total=len(features),
         sources=["protected-planet"] if from_wdpa else ["ingt"],
+    )
+
+
+@router.get(
+    "/{area_id}/species",
+    response_model=ProtectedAreaSpecies,
+    summary="Species recorded in one protected area",
+    description=(
+        "Species named in bundled local measurements linked to this area by "
+        "location_id. Polygon containment is not used because protected-area "
+        "boundaries are not bundled."
+    ),
+)
+@limiter.limit("20/minute")
+async def area_species(request: Request, area_id: str) -> ProtectedAreaSpecies:
+    areas, _ = await _load(request)
+    area = next((item for item in areas if item.id == area_id), None)
+    if area is None:
+        raise HTTPException(status_code=404, detail=f"Protected area '{area_id}' not found")
+    rows = await database.place_species(request.app.state.database, location_id=area_id)
+    results = []
+    for row in rows:
+        item = PlaceSpecies(
+            gbif_key=row["gbif_usage_key"],
+            scientific_name=row["scientific_name"],
+            measurement_count=row["measurement_count"],
+            datasets=row["datasets"],
+        )
+        results.append(
+            item.model_copy(
+                update={"links": place_species_links(item, island_name=area.island)}
+            )
+        )
+    sources = sorted({dataset for row in rows for dataset in row["datasets"]})
+    return ProtectedAreaSpecies(
+        protected_area=area.id, total=len(results), results=results, sources=sources
     )
 
 

@@ -214,6 +214,39 @@ class Island(BaseModel):
     inhabited: bool
 
 
+class PlaceSpecies(Linked):
+    """A species recorded at a place, with each source kept separate."""
+
+    gbif_key: int | None = None
+    scientific_name: str
+    canonical_name: str | None = None
+    occurrence_count: int | None = Field(
+        None, description="GBIF occurrence records assigned to this island"
+    )
+    measurement_count: int = Field(
+        0, description="Bundled measurements for this species at this place"
+    )
+    datasets: list[str] = Field(
+        default_factory=list,
+        description="Bundled datasets that record this species at this place",
+    )
+
+
+class IslandSpecies(BaseModel):
+    island: Island
+    total: int
+    results: list[PlaceSpecies]
+    sources: list[str] = Field(default_factory=list)
+    unavailable_sources: list[str] = Field(default_factory=list)
+
+
+class ProtectedAreaSpecies(BaseModel):
+    protected_area: str = Field(description="Protected area id")
+    total: int
+    results: list[PlaceSpecies]
+    sources: list[str] = Field(default_factory=list)
+
+
 class SourceInfo(BaseModel):
     key: str
     name: str

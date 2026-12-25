@@ -295,6 +295,72 @@ async def local_source_counts(
     return taxa, measurements
 
 
+async def place_species(
+    connection: aiosqlite.Connection,
+    *,
+    island_id: str | None = None,
+    location_id: str | None = None,
+) -> list[dict]:
+    """Species named in bundled measurements for an island or a protected area.
+
+    Membership comes from the measurement's own ``island_id`` or ``location_id``,
+    never from a bounding box.
+    """
+    clauses = ["scientific_name IS NOT NULL"]
+    params: list[object] = []
+    if island_id:
+        clauses.append("island_id = ?")
+        params.append(island_id)
+    if location_id:
+        clauses.append("location_id = ?")
+        params.append(location_id)
+    sql = (
+        "SELECT MIN(scientific_name) AS scientific_name, "
+        "MIN(gbif_usage_key) AS gbif_usage_key, COUNT(*) AS measurement_count, "
+        "GROUP_CONCAT(DISTINCT dataset_id) AS datasets "
+        "FROM local_measurements WHERE "
+        + " AND ".join(clauses)
+        + " GROUP BY casefold(scientific_name) "
+        "ORDER BY measurement_count DESC, scientific_name"
+    )
+    async with connection.execute(sql, tuple(params)) as cursor:
+        rows = await cursor.fetchall()
+    return [
+        {
+            "scientific_name": row["scientific_name"],
+            "gbif_usage_key": row["gbif_usage_key"],
+            "measurement_count": row["measurement_count"],
+            "datasets": sorted(d for d in (row["datasets"] or "").split(",") if d),
+        }
+        for row in rows
+    ]
+
+
+async def island_checklist_species(
+    connection: aiosqlite.Connection, island_id: str
+) -> list[dict]:
+    """Taxa a bundled checklist states for one island, grouped by name."""
+    async with connection.execute(
+        "SELECT MIN(scientific_name) AS scientific_name, "
+        "MIN(gbif_usage_key) AS gbif_usage_key, "
+        "GROUP_CONCAT(DISTINCT dataset_id) AS datasets "
+        "FROM local_taxa "
+        "WHERE instr(';' || COALESCE(islands, '') || ';', ?) > 0 "
+        "GROUP BY casefold(scientific_name)",
+        (f";{island_id};",),
+    ) as cursor:
+        rows = await cursor.fetchall()
+    return [
+        {
+            "scientific_name": row["scientific_name"],
+            "gbif_usage_key": row["gbif_usage_key"],
+            "measurement_count": 0,
+            "datasets": sorted(d for d in (row["datasets"] or "").split(",") if d),
+        }
+        for row in rows
+    ]
+
+
 async def national_taxa(connection: aiosqlite.Connection, gbif_key: int) -> list[dict]:
     return await _payloads(
         connection,

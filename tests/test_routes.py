@@ -56,6 +56,148 @@ def test_beaches_are_served_from_the_sqlite_seed(client):
     assert client.get(f"/v1/beaches/{first['id']}").json() == first
 
 
+def test_beaches_filter_by_island(client):
+    all_beaches = client.get("/v1/beaches").json()
+    expected = [
+        beach
+        for beach in all_beaches["results"]
+        if beach["island"]["href"] == "/v1/islands/boa-vista"
+    ]
+    assert expected
+    by_id = client.get("/v1/beaches", params={"island": "boa-vista"}).json()
+    by_name = client.get("/v1/beaches", params={"island": "Boa Vista"}).json()
+    assert by_id["total"] == by_name["total"] == len(expected)
+    assert {beach["id"] for beach in by_id["results"]} == {beach["id"] for beach in expected}
+    assert client.get("/v1/beaches", params={"island": "nowhere"}).json()["total"] == 0
+
+
+def test_island_species_returns_local_and_gbif_records(client, monkeypatch):
+    seen = {}
+
+    async def top_species(limit, *, island=None):
+        seen["limit"] = limit
+        seen["island"] = island
+        return [{"key": 8894817, "count": 5}, {"key": 2481518, "count": 2}]
+
+    loggerhead = {
+        "key": 8894817,
+        "scientificName": "Caretta caretta (Linnaeus, 1758)",
+        "canonicalName": "Caretta caretta",
+    }
+
+    async def detail(key):
+        return loggerhead if key == 8894817 else GBIF_SPECIES
+
+    monkeypatch.setattr(gbif, "top_species", top_species)
+    monkeypatch.setattr(gbif, "species_detail", detail)
+
+    body = client.get("/v1/islands/boa-vista/species?limit=5").json()
+
+    assert seen == {"limit": 5, "island": "Boa Vista"}
+    assert body["island"]["id"] == "boa-vista"
+    assert body["unavailable_sources"] == []
+    assert "gbif" in body["sources"]
+    by_name = {
+        row["canonical_name"] or row["scientific_name"]: row for row in body["results"]
+    }
+    turtle = by_name["Caretta caretta"]
+    assert turtle["gbif_key"] == 8894817
+    assert turtle["occurrence_count"] == 5
+    assert turtle["measurement_count"] == 68
+    assert {"turtle-foundation-ar-2022", "turtle-foundation-ar-2025"} <= set(turtle["datasets"])
+    assert turtle["_links"]["occurrences"]["href"] == (
+        "/v1/occurrences?taxon_key=8894817&island=Boa+Vista"
+    )
+    assert turtle["_links"]["measurements"]["href"] == (
+        "/v1/measurements?species=Caretta+caretta&island=boa-vista"
+    )
+    # A local species that GBIF did not return stays in the list, with no GBIF count.
+    green = by_name["Chelonia mydas"]
+    assert green["measurement_count"] == 1
+    assert green["occurrence_count"] is None
+    # A GBIF-only species keeps its key and count.
+    shearwater = by_name["Calonectris edwardsii"]
+    assert shearwater["occurrence_count"] == 2
+    assert shearwater["measurement_count"] == 0
+
+
+def test_island_species_survives_gbif_failure(client, monkeypatch):
+    async def down(*_args, **_kwargs):
+        raise HTTPException(status_code=502, detail="GBIF failed")
+
+    monkeypatch.setattr(gbif, "top_species", down)
+    body = client.get("/v1/islands/boa-vista/species").json()
+
+    assert body["unavailable_sources"] == ["gbif"]
+    assert {row["scientific_name"] for row in body["results"]} == {
+        "Caretta caretta",
+        "Chelonia mydas",
+    }
+    assert "gbif" not in body["sources"]
+
+
+def test_island_stats_reports_local_and_gbif_counts(client, monkeypatch):
+    seen = {}
+
+    async def count(taxon_key=None, *, island=None):
+        seen["island"] = island
+        return 42
+
+    monkeypatch.setattr(gbif, "occurrence_count", count)
+    body = client.get("/v1/islands/sal/stats").json()
+    measurements = client.get(
+        "/v1/measurements", params={"island": "sal", "limit": 1}
+    ).json()
+
+    assert seen["island"] == "Sal"
+    assert body["island"]["id"] == "sal"
+    assert body["gbif_occurrences"] == 42
+    assert body["protected_areas"] == 11
+    assert body["beaches"] > 0
+    assert body["local_measurements"] == measurements["total"] == 11
+    assert body["unavailable_sources"] == []
+    assert body["sources"][0] == "gbif"
+    assert "ingt" in body["sources"]
+
+
+def test_island_stats_survives_gbif_failure(client, monkeypatch):
+    async def down(*_args, **_kwargs):
+        raise HTTPException(status_code=504, detail="GBIF timed out")
+
+    monkeypatch.setattr(gbif, "occurrence_count", down)
+    body = client.get("/v1/islands/boa-vista/stats").json()
+
+    assert body["gbif_occurrences"] is None
+    assert body["unavailable_sources"] == ["gbif"]
+    assert body["local_species"] == 2
+    assert body["local_measurements"] == 84
+
+
+def test_unknown_island_species_and_stats_404(client):
+    assert client.get("/v1/islands/nope/species").status_code == 404
+    assert client.get("/v1/islands/nope/stats").status_code == 404
+
+
+def test_protected_area_species_lists_linked_local_measurements(client, monkeypatch):
+    async def no_token(**_):
+        return None
+
+    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+    body = client.get(
+        "/v1/protected-areas/pa-reserva-natural-boa-esperanca/species"
+    ).json()
+
+    assert body["protected_area"] == "pa-reserva-natural-boa-esperanca"
+    assert body["total"] == 1
+    item = body["results"][0]
+    assert item["scientific_name"] == "Caretta caretta"
+    assert item["gbif_key"] == 8894817
+    assert item["measurement_count"] == 3
+    assert item["datasets"] == ["turtle-foundation-ar-2023"]
+    assert body["sources"] == ["turtle-foundation-ar-2023"]
+    assert client.get("/v1/protected-areas/nope/species").status_code == 404
+
+
 def test_sources_lists_licences(client):
     sources = {s["key"]: s for s in client.get("/v1/sources").json()}
     assert sources["gbif"]["enabled"] is True
