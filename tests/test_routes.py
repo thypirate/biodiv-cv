@@ -329,6 +329,37 @@ def test_stats_survives_inaturalist_being_down(client, monkeypatch):
     assert body["by_kingdom"] == [{"kingdom": "Animalia", "count": 159368}]
 
 
+@pytest.mark.parametrize(
+    ("key", "kingdom"),
+    [
+        (0, "incertae sedis"),
+        (1, "Animalia"),
+        (2, "Archaea"),
+        (3, "Bacteria"),
+        (4, "Chromista"),
+        (5, "Fungi"),
+        (6, "Plantae"),
+        (7, "Protozoa"),
+        (8, "Viruses"),
+    ],
+)
+def test_occurrence_stats_maps_gbif_kingdom_keys(client, monkeypatch, key, kingdom):
+    """Each GBIF Backbone kingdom key must map to its real kingdom name."""
+    from unittest.mock import AsyncMock
+
+    monkeypatch.setattr(gbif, "occurrence_count", AsyncMock(return_value=1))
+    monkeypatch.setattr(
+        gbif,
+        "facets",
+        AsyncMock(return_value={"KINGDOM_KEY": [{"key": str(key), "count": 5}]}),
+    )
+    monkeypatch.setattr(inaturalist, "observation_count", AsyncMock(return_value=None))
+
+    body = client.get("/v1/occurrences/stats").json()
+
+    assert body["by_kingdom"] == [{"kingdom": kingdom, "count": 5}]
+
+
 def test_upstream_routes_have_strict_rate_limit(client, monkeypatch):
     async def no_status(_key):
         return None

@@ -18,15 +18,15 @@ BASE = settings.gbif_base
 CV = settings.country_code
 
 KINGDOMS = {
+    0: "incertae sedis",
     1: "Animalia",
     2: "Archaea",
-    3: "Fungi",
-    4: "Plantae",
-    5: "Protozoa",
-    6: "Bacteria",
-    7: "Chromista",
+    3: "Bacteria",
+    4: "Chromista",
+    5: "Fungi",
+    6: "Plantae",
+    7: "Protozoa",
     8: "Viruses",
-    0: "incertae sedis",
 }
 
 
