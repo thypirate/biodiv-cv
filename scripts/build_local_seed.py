@@ -60,9 +60,9 @@ OUT = ROOT / "app" / "data" / "local"
 # Columns allowed in each CSV. The two *_label columns are legacy labels the
 # loader drops; everything else must be a field of the schema model.
 APPROVED_FIELDS = {
-    "datasets": set(LocalDataset.model_fields),
-    "taxa": set(ChecklistTaxon.model_fields) | {"establishment_means_label", "endemism_label"},
-    "measurements": set(Measurement.model_fields),
+    "dataset": set(LocalDataset.model_fields),
+    "taxon": set(ChecklistTaxon.model_fields) | {"establishment_means_label", "endemism_label"},
+    "measurement": set(Measurement.model_fields),
 }
 
 # National categories that mark a species as sensitive for location sharing.
@@ -224,11 +224,11 @@ def _blank_to_none(row: dict[str, str]) -> dict:
     return {key: (value if value != "" else None) for key, value in row.items()}
 
 
-def _read(path: Path, allowed: set[str], kind: str, problems: list[str]) -> list[dict]:
+def _read(path: Path, kind: str, problems: list[str]) -> list[dict]:
     with path.open(encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         for column in reader.fieldnames or []:
-            if column not in allowed:
+            if column not in APPROVED_FIELDS[kind]:
                 problems.append(
                     f"{path.name}: column {column!r} is not an approved {kind} field"
                 )
@@ -255,7 +255,7 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
 
     datasets: list[LocalDataset] = []
     for path in sorted(SRC.glob("*/datasets.csv")):
-        for row in _read(path, APPROVED_FIELDS["datasets"], "dataset", problems):
+        for row in _read(path, "dataset", problems):
             datasets.append(LocalDataset(**row))
     known_datasets = {dataset.dataset_id for dataset in datasets}
     if len(known_datasets) != len(datasets):
@@ -276,7 +276,7 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
     taxa: list[ChecklistTaxon] = []
     seen_taxa: set[tuple[str, str]] = set()
     for path in sorted(SRC.glob("*/taxa.csv")):
-        for row in _read(path, APPROVED_FIELDS["taxa"], "taxon", problems):
+        for row in _read(path, "taxon", problems):
             row["islands"] = (row.get("islands") or "").split(";") if row.get("islands") else []
             row.pop("establishment_means_label", None)
             row.pop("endemism_label", None)
@@ -306,7 +306,7 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
     measurements: list[Measurement] = []
     seen_measurements: set[str] = set()
     for path in sorted(SRC.glob("*/measurements.csv")):
-        for row in _read(path, APPROVED_FIELDS["measurements"], "measurement", problems):
+        for row in _read(path, "measurement", problems):
             row["is_total"] = row.get("is_total") or False
             measurement = Measurement(**row)
             if measurement.dataset_id not in known_datasets:
