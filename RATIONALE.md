@@ -283,3 +283,49 @@ checks the list fields for a local dataset and an upstream source.
 `test_source_citation_and_coverage_routes` checks the citation and coverage
 routes. `test_unknown_source_returns_404` checks all three routes for an
 unknown key.
+
+## 10. Publication rules in the local seed build
+
+**Problem.** `LocalDataset.access` allows `public`, `on_request` and
+`agreement`, but the seed build did not enforce it. Every current dataset is
+public, so nothing stopped a future restricted dataset from being committed
+and written into the public seed. Extra CSV columns were also ignored by the
+schema models, so a coordinate or personal field could slip in without notice.
+
+**Change.** `scripts/build_local_seed.py` now checks the public directory
+rules before it resolves names or writes any file:
+
+- A dataset with `access` other than `public` fails the build. The error says
+  restricted raw data must stay out of git history and that only an approved
+  aggregated view marked public may be added as its own dataset.
+- A public dataset needs a `citation`. Publisher, licence and title are
+  already required by the schema.
+- Each CSV header must use only fields from `LocalDataset`,
+  `ChecklistTaxon` or `Measurement` in `app/schemas.py`, plus the two legacy
+  `*_label` taxon columns. A column such as `latitude` fails the build.
+- A measurement with a sensitive national status (`CR`, `EN`, `VU` or `R`)
+  cannot use a beach-level `location_id`; the error asks for an island or a
+  protected area.
+- Every measurement must have a period and a value or range.
+
+The header check and row read share one open of each CSV. `CONTRIBUTING.md`
+states the full publication rules: public data only, geographic precision,
+sensitive species, minimum aggregation, publication delay, attribution,
+withdrawal and approved fields. Restricted raw data stays outside the
+repository and its git history.
+
+**Why it is safe.**
+
+- The checks run before any seed file is written, so a bad dataset cannot
+  replace a good seed.
+- The bundled data still passes: the only local rows with a `location_id` for
+  a sensitive species point at a protected area, not a beach.
+- The existing schema stays the source of truth for allowed fields. Unknown
+  columns are errors, not silent drops.
+
+**Test.** `test_build_rejects_a_non_public_dataset`,
+`test_build_rejects_unapproved_columns`,
+`test_build_requires_a_citation_for_public_datasets` and
+`test_build_rejects_beach_location_for_sensitive_species` each build a small
+temporary source tree and check the error. The offline rebuild still
+reproduces the committed seed byte for byte.
