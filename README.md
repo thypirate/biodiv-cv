@@ -27,13 +27,69 @@ said what. Contributions of local data are welcome; see
 
 ## Quick start
 
-```bash
-uv sync
-uv run main.py           # http://127.0.0.1:8000
-```
+You need [uv](https://docs.astral.sh/uv/) to install the dependencies and a
+Redis server. The SQLite database is built from the bundled data, so no
+database server is needed.
+
+1. Install dependencies and build the local SQLite database:
+
+   ```bash
+   uv sync
+   uv run python -m db.example_seed     # writes db/cvbio.sqlite3
+   ```
+
+2. Start Redis in a second terminal:
+
+   ```bash
+   docker run --rm -p 6379:6379 redis:7
+   ```
+
+   Outside test mode the API needs Redis at startup, or it exits with an
+error. To look at the page without Redis, start the API with
+`CVBIO_TESTING=true`: that turns off the cache and keeps rate limits in
+memory.
+
+3. Start the API:
+
+   ```bash
+   uv run main.py     # http://127.0.0.1:8000
+   ```
 
 - Interactive docs: <http://127.0.0.1:8000/docs>
 - OpenAPI schema: <http://127.0.0.1:8000/openapi.json>
+- Health and cache stats: <http://127.0.0.1:8000/health>
+
+The local routes (checklist, measurements, islands, beaches, protected areas)
+work offline from the SQLite database. The species and occurrence routes call
+GBIF, iNaturalist and Wikipedia, so they need internet access.
+
+### Run with Docker Compose
+
+`compose.yaml` starts the API and Redis together. The image builds the SQLite
+database itself, so no local database or Redis is needed:
+
+```bash
+docker compose up --build          # http://127.0.0.1:8000
+```
+
+### Configuration
+
+Copy `.env.example` to `.env` to change settings. Every variable is prefixed
+`CVBIO_` except `PORT`.
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `CVBIO_REDIS_HOST` | `localhost` | Redis host |
+| `CVBIO_REDIS_PORT` | `6379` | Redis port |
+| `CVBIO_REDIS_DB` | `0` | Redis database number |
+| `CVBIO_REDIS_USERNAME` | unset | Redis user, when the server needs one |
+| `CVBIO_REDIS_PWD` | unset | Redis password, when the server needs one |
+| `CVBIO_SQLITE_PATH` | `db/cvbio.sqlite3` | Path to the SQLite database |
+| `CVBIO_TESTING` | `false` | Turns off Redis and the cache for local work and tests |
+| `CVBIO_TRUSTED_PROXIES` | empty | Peers allowed to set `X-Forwarded-For`. Set to `*` on Railway |
+| `CVBIO_CORS_ORIGINS` | `*` | Allowed browser origins, comma-separated or a JSON list |
+| `CVBIO_PROTECTED_PLANET_TOKEN` | unset | Free WDPA key for live protected-area data |
+| `PORT` | `8000` | Listen port, set by the host in production |
 
 ## Endpoints
 
