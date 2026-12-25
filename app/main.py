@@ -13,7 +13,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
-from app import clients, database
+from app import clients, database, monitoring
 from app.config import settings
 from app.rate_limiter import limiter
 from app.redis_db import close_redis, init_redis
@@ -36,6 +36,10 @@ DESCRIPTION = """
 Open API aggregating biodiversity data for **Cape Verde**.
 Data belongs to the upstream providers; see `/v1/sources` for licences and
 please cite them in anything you build.
+
+The contract version is `v1` (sent as the `X-API-Version` response header).
+Breaking changes go to a new path prefix; see `docs/API_VERSIONING.md` for the
+deprecation policy.
 """
 
 
@@ -84,6 +88,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+
+@app.middleware("http")
+async def monitor_and_version(request: Request, call_next):
+    """Add the contract version header and count each non-health response."""
+    response = await call_next(request)
+    response.headers["X-API-Version"] = settings.api_version
+    if request.url.path != "/health":
+        monitoring.record_request(response.status_code)
+    return response
 
 app.include_router(meta.router)
 app.include_router(species.router)

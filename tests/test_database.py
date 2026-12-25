@@ -37,7 +37,7 @@ def test_checklist_search_matches_a_kriolu_name(tmp_path):
         "vernacular_kea) VALUES (?, ?, ?, ?, ?)",
         (json.dumps(payload), "test", "Passer iagoensis", "Passer iagoensis", "Pardal"),
     )
-    connection.execute("PRAGMA user_version = 1")
+    connection.execute("PRAGMA user_version = 2")
     connection.commit()
     connection.close()
 
@@ -79,7 +79,7 @@ def test_measurement_types_aggregates_in_sql(tmp_path):
         ("species_count", "species", "ine-2016"),
     ]
     connection.executemany("INSERT INTO local_measurements VALUES (?, ?, ?)", rows)
-    connection.execute("PRAGMA user_version = 1")
+    connection.execute("PRAGMA user_version = 2")
     connection.commit()
     connection.close()
 
@@ -122,7 +122,7 @@ def test_island_checklist_species_matches_whole_island_ids(tmp_path):
             ("Passer iagoensis", 1, "list-c", "boa-vista-north"),
         ],
     )
-    connection.execute("PRAGMA user_version = 1")
+    connection.execute("PRAGMA user_version = 2")
     connection.commit()
     connection.close()
 

@@ -38,6 +38,17 @@ def test_health(client):
     answered = cache["hits"] + cache["fresh"]
     expected = round(cache["hits"] / answered, 3) if answered else None
     assert cache["hit_rate"] == expected
+    assert body["api_version"] == "v1"
+    assert body["monitoring"]["requests_total"] >= 0
+
+
+def test_api_contract_version_is_published(client):
+    response = client.get("/v1/islands")
+    assert response.headers["X-API-Version"] == "v1"
+    schema = client.get("/openapi.json").json()
+    assert schema["info"]["version"] == "1.0.0"
+    assert "docs/API_VERSIONING.md" in schema["info"]["description"]
+    assert client.get("/health").headers["X-API-Version"] == "v1"
 
 
 def test_islands(client):

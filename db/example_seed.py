@@ -145,6 +145,8 @@ CREATE TABLE local_datasets (
     retrieved_at TEXT,
     contact     TEXT,
     notes       TEXT,                                 -- how it was read, what was left out
+    version     TEXT,                                 -- dataset version, e.g. '1.0.0'
+    changelog   TEXT,                                 -- contents of the dataset's CHANGELOG.md
     payload     TEXT NOT NULL
 );
 
@@ -209,7 +211,7 @@ CREATE INDEX idx_taxa_status ON local_taxa(national_status);
 CREATE INDEX idx_measurements_dataset ON local_measurements(dataset_id);
 CREATE INDEX idx_measurements_type ON local_measurements(measurement_type);
 CREATE INDEX idx_measurements_island ON local_measurements(island_id);
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 """
 
 # The upstreams, described once. `local_datasets` carries the local ones.
@@ -309,11 +311,12 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
     )
 
     connection.executemany(
-        "INSERT INTO local_datasets VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO local_datasets VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [
             (
                 d.dataset_id, d.title, d.publisher, d.url, d.type, d.license, d.access,
                 d.citation, d.temporal_coverage, d.retrieved_at, d.contact, d.notes,
+                d.version, d.changelog,
                 json.dumps(d.model_dump(mode="json"), ensure_ascii=False),
             )
             for d in local_datasets()

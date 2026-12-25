@@ -20,6 +20,8 @@ Validation is strict on the things that quietly corrupt a dataset:
   * every row must reference a `dataset_id` that has a datasets.csv entry
   * `measurement_id` and the (dataset, verbatim name) pair must be unique
   * a dataset in this public directory must have `access=public` and a citation
+  * every dataset needs a version (`x.y.z`) and a `CHANGELOG.md` beside its
+    `datasets.csv` whose first `## <version>` entry is that same version
   * every CSV column must be an approved schema field — no stray coordinate,
     location or personal columns are silently ignored
 
@@ -39,6 +41,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -67,6 +70,9 @@ APPROVED_FIELDS = {
 
 # National categories that mark a species as sensitive for location sharing.
 SENSITIVE_STATUSES = {"CR", "EN", "VU", "R"}
+
+VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
+CHANGELOG_HEADING = re.compile(r"^##\s+(\d+\.\d+\.\d+)\b", re.MULTILINE)
 
 GBIF_MATCH = "https://api.gbif.org/v1/species/match"
 INAT_TAXA = "https://api.inaturalist.org/v1/taxa"
@@ -236,6 +242,27 @@ def _read(path: Path, kind: str, problems: list[str]) -> list[dict]:
         return [_blank_to_none(row) for row in reader]
 
 
+def _read_changelog(
+    source_dir: Path, dataset_id: str, version: str, problems: list[str]
+) -> str | None:
+    """Read one dataset's CHANGELOG.md and check its newest entry matches version."""
+    path = source_dir / "CHANGELOG.md"
+    if not path.is_file():
+        problems.append(f"{dataset_id}: missing CHANGELOG.md beside datasets.csv")
+        return None
+    text = path.read_text(encoding="utf-8").strip()
+    versions = CHANGELOG_HEADING.findall(text)
+    if not versions:
+        problems.append(f"{dataset_id}: CHANGELOG.md has no '## <version>' entry")
+        return text
+    if versions[0] != version:
+        problems.append(
+            f"{dataset_id}: datasets.csv version {version} is not the newest "
+            f"CHANGELOG.md entry ({versions[0]})"
+        )
+    return text
+
+
 def _measurement_types() -> set[str]:
     lines = (SRC / "measurement_types.txt").read_text(encoding="utf-8").splitlines()
     return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
@@ -257,7 +284,17 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
     datasets: list[LocalDataset] = []
     for path in sorted(SRC.glob("*/datasets.csv")):
         for row in _read(path, "dataset", problems):
-            datasets.append(LocalDataset(**row))
+            dataset = LocalDataset(**row)
+            if not dataset.version or not VERSION_RE.match(dataset.version):
+                problems.append(
+                    f"{dataset.dataset_id}: version must look like 1.0.0, "
+                    f"got {dataset.version!r}"
+                )
+            else:
+                dataset.changelog = _read_changelog(
+                    path.parent, dataset.dataset_id, dataset.version, problems
+                )
+            datasets.append(dataset)
     known_datasets = {dataset.dataset_id for dataset in datasets}
     if len(known_datasets) != len(datasets):
         problems.append("duplicate dataset_id across datasets.csv files")

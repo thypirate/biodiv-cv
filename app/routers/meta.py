@@ -5,7 +5,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
-from app import database
+from app import database, monitoring
 from app.cache import cache_stats
 from app.clients import optional
 from app.config import settings
@@ -32,7 +32,13 @@ _ISLAND_SPECIES_CONCURRENCY = 8
 @router.get("/health", summary="Liveness probe")
 @limiter.exempt
 async def health() -> dict[str, Any]:
-    return {"status": "ok", "version": settings.version, "cache": cache_stats()}
+    return {
+        "status": "ok",
+        "version": settings.version,
+        "api_version": settings.api_version,
+        "cache": cache_stats(),
+        "monitoring": monitoring.monitoring_stats(),
+    }
 
 
 @router.get("/v1/islands", response_model=list[Island], summary="The islands of Cape Verde")
@@ -402,6 +408,8 @@ def _local_source(
         access=dataset.get("access"),
         retrieved_at=dataset.get("retrieved_at"),
         contact=dataset.get("contact"),
+        version=dataset.get("version"),
+        changelog=dataset.get("changelog"),
         used_for=used_for or ["local reference data"],
     )
 

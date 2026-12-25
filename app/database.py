@@ -9,7 +9,7 @@ import aiosqlite
 from app.config import settings
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def database_path() -> Path:

@@ -47,6 +47,14 @@ truth and are reviewed in the pull request. Do not edit the JSON in
   `LocalDataset`, `ChecklistTaxon` and `Measurement`. The build fails on an
   extra column, so a location, contact or other unapproved field cannot slip
   into the seed.
+- **Dataset version and changelog.** Every dataset has a `version` column in
+  `datasets.csv` (`x.y.z`, start at `1.0.0`) and a `CHANGELOG.md` in the same
+  directory. The first `## <version>` heading in `CHANGELOG.md` must equal
+  the `version` column; the build rejects a missing changelog or a version
+  that does not match. When you add, fix or withdraw rows, bump the version
+  and add a changelog entry in the same pull request. Use the form
+  `## 1.0.1 — 2026-12-25` and one short bullet per change. The API serves
+  both fields at `GET /v1/sources/{dataset_id}`.
 
 ## What format to use / Que formato usar
 
@@ -54,8 +62,11 @@ Use UTF-8 CSV with a header row.
 
 - **`datasets.csv`**: `dataset_id`, `title`, `publisher`, `url`, `type`,
   `license`, `access`, `citation`, `temporal_coverage`, `retrieved_at`,
-  `contact`, `notes`. Keep names, spellings and categories as the source
-  prints them. Do not merge two source categories into one.
+  `contact`, `notes`, `version`. Keep names, spellings and categories as the
+  source prints them. Do not merge two source categories into one.
+- **`CHANGELOG.md`**: one per dataset directory, next to `datasets.csv`.
+  Start with `# Changelog`, then newest entry first. Each entry starts with
+  `## <version> — <date>`, followed by short bullets that say what changed.
 - **`taxa.csv`**: one row per listed taxon. Set `dataset_id`,
   `verbatim_name`, `scientific_name`, `rank`, `kingdom`, `family`,
   `national_status`, `national_status_label`, `source_page` and the other
@@ -133,11 +144,34 @@ uv run main.py                         # dev server with reload
 
 - Add a test for a new route or a fixed bug. Tests must not call the network;
   stub the upstream adapters, as the existing tests do.
-- Run `uv run pytest` and `uv run ruff check .` before you push. CI runs both.
-- Keep local data changes in `data-src/`, then rebuild the seed and commit the
-  output with it.
+- Run `uv run pytest`, `uv run ruff check .` and `uv run mypy` before you
+  push. CI runs all three, rebuilds the local seed offline and checks the
+  SQLite seed builds cleanly.
+- Keep local data changes in `data-src/`, then rebuild the seed with
+  `uv run scripts/build_local_seed.py --offline` and commit the output with
+  it, together with the dataset's `version` bump and `CHANGELOG.md` entry.
 - Routes are read-only `GET` endpoints. Do not add writes, sessions or user
   state.
+- Follow the contract in [docs/API_VERSIONING.md](docs/API_VERSIONING.md).
+  Additions stay in `/v1`; a breaking change needs `/v2` and a new release.
+  New routes and edits must not change the meaning of existing fields,
+  defaults or error shapes. A deprecated route answers with `Deprecation`,
+  `Sunset` and `Link` headers for at least 6 months.
+- `/health` reports cache and monitoring counters (`monitoring.py`). If you
+  add an upstream call, pass its source name to `clients.get_json` so failures
+  are counted per source.
+
+## Repository layout
+
+- `app/` — routers, schemas, clients, cache, monitoring and bundled data.
+- `static/` — homepage (`/`) and dashboard (`/dashboard`).
+- `data-src/` — source inputs, including `data-src/local/<dataset>/`.
+- `app/data/` — generated seed files; rebuild, do not edit.
+- `scripts/` — seed builder and source extractors.
+- `db/` — SQLite seed builder; the database is a derived artifact.
+- `docs/` — screenshots and `API_VERSIONING.md`.
+- `tests/` — pytest suite; upstreams are stubbed.
+- `RATIONALE.md` — why the API is shaped as it is.
 
 ## Contact / Contacto
 

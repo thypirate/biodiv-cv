@@ -9,6 +9,7 @@ from typing import Any, TypeVar
 import httpx
 from fastapi import HTTPException
 
+from app import monitoring
 from app.config import settings
 
 log = logging.getLogger("cvbio.http")
@@ -102,6 +103,7 @@ async def get_json(
                     f"{source} returned {response.status_code}", request=response.request, response=response
                 )
             else:
+                monitoring.record_upstream_failure(source)
                 raise HTTPException(
                     status_code=502,
                     detail=f"{source} returned HTTP {response.status_code}",
@@ -111,6 +113,7 @@ async def get_json(
             await asyncio.sleep(0.4 * (2**attempt))
 
     log.warning("%s unreachable: %s", source, last_exc)
+    monitoring.record_upstream_failure(source)
     raise HTTPException(status_code=504, detail=f"{source} did not respond in time")
 
 

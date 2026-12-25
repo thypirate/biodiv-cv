@@ -311,6 +311,12 @@ class SourceDetail(SourceInfo):
     access: str | None = None
     retrieved_at: str | None = None
     contact: str | None = None
+    version: str | None = Field(
+        None, description="Bundled dataset version, e.g. 1.0.0"
+    )
+    changelog: str | None = Field(
+        None, description="Changelog text from the dataset's CHANGELOG.md"
+    )
 
 
 class SourceCitation(BaseModel):
@@ -348,6 +354,12 @@ class LocalDataset(BaseModel):
     contact: str | None = None
     notes: str | None = Field(
         None, description="How the figures were read, and what was deliberately left out"
+    )
+    version: str | None = Field(
+        None, description="Bundled dataset version from datasets.csv, e.g. 1.0.0"
+    )
+    changelog: str | None = Field(
+        None, description="Changelog text from the dataset's CHANGELOG.md"
     )
 
 

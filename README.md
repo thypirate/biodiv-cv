@@ -58,9 +58,11 @@ memory.
    uv run main.py     # http://127.0.0.1:8000
    ```
 
+- Homepage search: <http://127.0.0.1:8000/>
+- Dashboard (map and country stats): <http://127.0.0.1:8000/dashboard>
 - Interactive docs: <http://127.0.0.1:8000/docs>
 - OpenAPI schema: <http://127.0.0.1:8000/openapi.json>
-- Health and cache stats: <http://127.0.0.1:8000/health>
+- Health, cache and monitoring stats: <http://127.0.0.1:8000/health>
 
 The local routes (checklist, measurements, islands, beaches, protected areas)
 work offline from the SQLite database. The species and occurrence routes call
@@ -98,7 +100,7 @@ Copy `.env.example` to `.env` to change settings. Every variable is prefixed
 
 | Endpoint                               | What it does                                                                                              |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `GET /health`                          | Liveness, plus cache hit rate and what the cache has done since boot                                      |
+| `GET /health`                          | Liveness, release and contract version, cache stats, request error rate and upstream failure counts       |
 | `GET /v1/species/search?q=`            | Search the GBIF backbone by scientific or common name                                                     |
 | `GET /v1/species/resolve?name=`        | Fuzzy-match a scientific name to a full profile                                                           |
 | `GET /v1/species/top?limit=`           | Most-recorded species as `{"results": [...], "unavailable": [keys]}`; `fields=light` skips enrichment      |
@@ -196,10 +198,16 @@ double-counts.
 curl 'http://127.0.0.1:8000/v1/measurements?island=boa-vista&species=Caretta%20caretta&type=nest_count'
 ```
 
+Every local dataset is versioned. Its `datasets.csv` states a `version`
+(`1.0.0`) and its directory holds a `CHANGELOG.md` whose newest `## <version>`
+entry matches it. `GET /v1/sources/{key}` serves `version` and `changelog` for
+each local dataset, so a client can tell which release of a dataset it read.
+
 Rebuild the bundled data from the reviewable CSVs in `data-src/local/` with
 `uv run scripts/build_local_seed.py` (add `--check-links` to re-verify every
 source URL still resolves). The build accepts public datasets only and rejects
-non-public `access`, unapproved columns and rows without a citation. See
+non-public `access`, unapproved columns, missing or unmatched dataset versions
+and changelogs, and rows without a citation. See
 [CONTRIBUTING.md](CONTRIBUTING.md#publication-rules--regras-de-publicação) for
 the publication rules.
 
@@ -287,10 +295,42 @@ JOIN local_taxa b ON a.gbif_usage_key = b.gbif_usage_key
 WHERE a.national_status <> b.national_status;
 ```
 
+## API versioning and deprecation
+
+The data contract is `v1`: routes live under `/v1` and every response carries
+`X-API-Version: v1`. The release version (`1.0.0`) is the OpenAPI
+`info.version` and appears in `/health`. Compatible additions stay in `v1`;
+breaking changes go to `/v2`. A deprecated part of `v1` is announced with
+`Deprecation`, `Sunset` and `Link` headers and kept for at least 6 months
+before removal. The full policy is in
+[docs/API_VERSIONING.md](docs/API_VERSIONING.md).
+
+## Monitoring
+
+`GET /health` reports counters since the process started. `cache` shows hits,
+fresh fetches, coalesced calls, writes, stale fallbacks and upstream errors.
+`monitoring` shows counted requests (`requests_total`, `by_status`,
+`rate_limited`), `error_rate` (the share of counted requests answered with
+5xx) and `upstream_failures` per source for calls that ended in a 502 or 504.
+Health probes are not counted.
+
+## Repository layout
+
+- `app/` — API code: routers, schemas, clients, cache, monitoring and data.
+- `static/` — homepage and dashboard pages, served by the API.
+- `data-src/` — reviewable data inputs; local datasets under `data-src/local/`.
+- `app/data/` — bundled data built from `data-src/`; do not edit by hand.
+- `scripts/` — seed builders and extractors for the bundled data.
+- `db/` — SQLite example seed builder; the database is a derived artifact.
+- `docs/` — screenshots and the API versioning policy.
+- `tests/` — pytest suite; upstreams are stubbed, so tests need no network.
+
 ## Tests
 
 ```bash
 uv run pytest
+uv run ruff check .
+uv run mypy
 ```
 
 ## Licence

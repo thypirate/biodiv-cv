@@ -10,7 +10,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="CVBIO_", extra="ignore")
 
     app_name: str = "Cape Verde Biodiversity Open Data API"
-    version: str = "0.1.0"
+    version: str = "1.0.0"
+    api_version: str = "v1"
     country_code: str = "CV"
     repo_url: str = "https://github.com/thypirate/biodiv-cv"
 

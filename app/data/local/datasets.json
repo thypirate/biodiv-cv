@@ -10,7 +10,9 @@
   "citation": "Decreto-Legislativo nº 1/2018, de 21 de maio. Boletim Oficial da República de Cabo Verde, I Série nº 31.",
   "temporal_coverage": "2018",
   "retrieved_at": "2026-10-19",
-  "notes": "Article 4 classifies all five sea turtle species as \"espécie vulnerável da fauna protegida ameaçada de extinção\", to be listed under Decreto-Regulamentar 7/2002; the Portuguese common names are the ones the article prints. Transcribed by hand from the article, not extracted — five rows. The decree also bans capture, trade, lights above 1 lux within 500 m of nesting beaches and vehicles on beaches (Arts. 5-6), none of which is modelled here. Article 42 requires a Portaria fixing the official list of nesting beaches, which would be the authoritative source for beach ids; it has not been located."
+  "notes": "Article 4 classifies all five sea turtle species as \"espécie vulnerável da fauna protegida ameaçada de extinção\", to be listed under Decreto-Regulamentar 7/2002; the Portuguese common names are the ones the article prints. Transcribed by hand from the article, not extracted — five rows. The decree also bans capture, trade, lights above 1 lux within 500 m of nesting beaches and vehicles on beaches (Arts. 5-6), none of which is modelled here. Article 42 requires a Portaria fixing the official list of nesting beaches, which would be the authoritative source for beach ids; it has not been located.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 5 sea turtle taxa from Article 4, with the Portuguese common names the article prints."
  },
  {
   "dataset_id": "decreto-lei-8-2022",
@@ -23,7 +25,9 @@
   "citation": "Decreto-Lei nº 8/2022, de 6 de abril. Boletim Oficial da República de Cabo Verde, I Série nº 36.",
   "temporal_coverage": "2022",
   "retrieved_at": "2026-10-16",
-  "notes": "Annex I (flora) and Annex II (fauna) extracted by scripts/extract_decreto_8_2022.py, with hand fixes in corrections.csv. Annex II coverage is confirmed to run well past the molluscs: 271 flora rows in Annex I (lichens, bryophytes, pteridophytes, seed plants) and, in Annex II, 66 molluscs (3 freshwater, 14 terrestrial, 49 marine), 88 arachnids, 511 insects, 2 corals, 28 terrestrial and 5 marine reptiles, 39 birds, 14 marine mammals and 17 fish. Sea turtles appear here and are also protected by Decreto-Legislativo 1/2018, which classifies them as vulnerable. National threat categories include older codes (R, I, LR, PA, EX) with no modern IUCN equivalent and are stored as printed; the same category is printed several ways (Indeterminado, Indeterminado (I), even Indeterminado (1)) and each spelling is kept. The PDF's fonts drop the f of fi/fl ligatures; the script restores it from glyph widths. Pseudocyphellaria aurata is printed twice, either side of a page break, and both listings are kept. Six rows have names that overflow the column rule; five are repaired in corrections.csv against GBIF and the sixth is transcribed as printed."
+  "notes": "Annex I (flora) and Annex II (fauna) extracted by scripts/extract_decreto_8_2022.py, with hand fixes in corrections.csv. Annex II coverage is confirmed to run well past the molluscs: 271 flora rows in Annex I (lichens, bryophytes, pteridophytes, seed plants) and, in Annex II, 66 molluscs (3 freshwater, 14 terrestrial, 49 marine), 88 arachnids, 511 insects, 2 corals, 28 terrestrial and 5 marine reptiles, 39 birds, 14 marine mammals and 17 fish. Sea turtles appear here and are also protected by Decreto-Legislativo 1/2018, which classifies them as vulnerable. National threat categories include older codes (R, I, LR, PA, EX) with no modern IUCN equivalent and are stored as printed; the same category is printed several ways (Indeterminado, Indeterminado (I), even Indeterminado (1)) and each spelling is kept. The PDF's fonts drop the f of fi/fl ligatures; the script restores it from glyph widths. Pseudocyphellaria aurata is printed twice, either side of a page break, and both listings are kept. Six rows have names that overflow the column rule; five are repaired in corrections.csv against GBIF and the sixth is transcribed as printed.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 1041 taxa from Annex I (flora) and Annex II (fauna), with national categories and legal protection kept as printed."
  },
  {
   "dataset_id": "ine-2016",
@@ -36,7 +40,9 @@
   "citation": "Instituto Nacional de Estatística (2016). Estatísticas do Ambiente 2016. Praia, Cabo Verde.",
   "temporal_coverage": "2005/2016",
   "retrieved_at": "2026-10-16",
-  "notes": "Tables 1.2-1 to 1.2-5 extracted by scripts/extract_ine_2016.py. Rows marked is_total=yes are the source's own group totals; do not sum them with their parts. Species counts for 2016 are attributed by INE to INIDA, those for 2005 to Arechavaleta et al. (2005)."
+  "notes": "Tables 1.2-1 to 1.2-5 extracted by scripts/extract_ine_2016.py. Rows marked is_total=yes are the source's own group totals; do not sum them with their parts. Species counts for 2016 are attributed by INE to INIDA, those for 2005 to Arechavaleta et al. (2005).",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 199 measurements from tables 1.2-1 to 1.2-5, with the source's own totals flagged as is_total."
  },
  {
   "dataset_id": "livro-branco-2020",
@@ -49,7 +55,9 @@
   "citation": "Direção Nacional do Ambiente (2020). Livro Branco sobre o Estado do Ambiente em Cabo Verde — Sumário Executivo.",
   "temporal_coverage": "1996/2019",
   "retrieved_at": "2026-10-16",
-  "notes": "Narrative figures transcribed by hand; the summary states them in prose, with their own attributions (INIDA 2018, Gomes et al. 2019, Leyens & Lobin 1996) kept in the remarks. The protected-area surface infographic is not transcribed: its labels and numbers cannot be paired reliably from the PDF text. The full report is not public — request it from DNA."
+  "notes": "Narrative figures transcribed by hand; the summary states them in prose, with their own attributions (INIDA 2018, Gomes et al. 2019, Leyens & Lobin 1996) kept in the remarks. The protected-area surface infographic is not transcribed: its labels and numbers cannot be paired reliably from the PDF text. The full report is not public — request it from DNA.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 9 figures transcribed from the executive summary."
  },
  {
   "dataset_id": "romeiras-2015",
@@ -62,7 +70,9 @@
   "citation": "Romeiras, M.M., Catarino, S., Gomes, I., Fernandes, C., Costa, J.C., Caujapé-Castells, J. & Duarte, M.C. (2015). IUCN Red List assessment of the Cape Verde endemic flora: towards a global strategy for plant conservation in Macaronesia. Botanical Journal of the Linnean Society 180: 413-425.",
   "temporal_coverage": "1996/2015",
   "retrieved_at": "2026-10-19",
-  "notes": "Table 1, extracted by scripts/extract_romeiras_2015.py: 94 endemic vascular taxa, being the 92 assessed under IUCN criteria plus two already extinct. national_status is the 2015 category and previous_status the 1996 national one (Leyens & Lobin), which the paper prints alongside it. The extraction is checked against the shares the paper states about itself (29.3% CR, 41.3% EN, 7.6% VU of 92) and refuses to write if they disagree. Peer-reviewed and criteria-based, so it is the strongest threat-status source for Cabo Verde plants, but it is ten years old and assesses only endemics. The table's quantitative columns (islands, locations, AOO, EOO) are left in the paper. Only the number of islands per taxon is given there, never which ones, so islands stays empty."
+  "notes": "Table 1, extracted by scripts/extract_romeiras_2015.py: 94 endemic vascular taxa, being the 92 assessed under IUCN criteria plus two already extinct. national_status is the 2015 category and previous_status the 1996 national one (Leyens & Lobin), which the paper prints alongside it. The extraction is checked against the shares the paper states about itself (29.3% CR, 41.3% EN, 7.6% VU of 92) and refuses to write if they disagree. Peer-reviewed and criteria-based, so it is the strongest threat-status source for Cabo Verde plants, but it is ten years old and assesses only endemics. The table's quantitative columns (islands, locations, AOO, EOO) are left in the paper. Only the number of islands per taxon is given there, never which ones, so islands stays empty.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 94 endemic vascular taxa from Table 1, with the 2015 and 1996 categories kept apart."
  },
  {
   "dataset_id": "taola-lusa-2024",
@@ -75,7 +85,9 @@
   "citation": "Expresso das Ilhas / Lusa (17 April 2024). Cabo Verde bate recorde com quase 130 mil ninhos de tartarugas em 2023.",
   "temporal_coverage": "2022/2023",
   "retrieved_at": "2026-10-19",
-  "notes": "A press report, not a dataset: the only national multi-island nesting figures found, since TAOLA+ publishes no data itself. Figures attributed to coordinator Leno dos Passos. Two cautions kept in the rows: the article's \"95%\" claim disagrees with its own numbers (they sum to 90%), and these island-wide totals count differently from the Turtle Foundation series — Turtle Foundation reported 36 146 nests on its own monitored Boa Vista beaches in 2021, against 75 998 island-wide for Boa Vista here in 2023. Ask TAOLA+ for the annual campaign summaries behind these numbers."
+  "notes": "A press report, not a dataset: the only national multi-island nesting figures found, since TAOLA+ publishes no data itself. Figures attributed to coordinator Leno dos Passos. Two cautions kept in the rows: the article's \"95%\" claim disagrees with its own numbers (they sum to 90%), and these island-wide totals count differently from the Turtle Foundation series — Turtle Foundation reported 36 146 nests on its own monitored Boa Vista beaches in 2021, against 75 998 island-wide for Boa Vista here in 2023. Ask TAOLA+ for the annual campaign summaries behind these numbers.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 5 measurements from the Lusa report on the 2022 and 2023 TAOLA+ campaigns."
  },
  {
   "dataset_id": "turtle-foundation-ar-2022",
@@ -89,7 +101,9 @@
   "temporal_coverage": "2007/2022",
   "retrieved_at": "2026-10-19",
   "contact": "info@turtle-foundation.org",
-  "notes": "Carries the two long series the later reports do not repeat: loggerhead nests per season 2009-2022 and reported poaching cases 2007-2022, both read from charts whose bars are labelled with their values (pp. 19-20). Values are this edition's: the 2021 nest figure was revised upwards by 779 against the 2021 report, and later reports give 7 256 for 2019 where this one gives 7 232 — each edition is kept as its own dataset so the revisions stay visible. The nest series covers only the beaches this organisation and its community partners monitor, never the island as a whole; the poaching series is island-wide. Where the report contradicts itself (body text 28 566 nests for 2020, chart 28 558), the chart value is used and the discrepancy noted on the row."
+  "notes": "Carries the two long series the later reports do not repeat: loggerhead nests per season 2009-2022 and reported poaching cases 2007-2022, both read from charts whose bars are labelled with their values (pp. 19-20). Values are this edition's: the 2021 nest figure was revised upwards by 779 against the 2021 report, and later reports give 7 256 for 2019 where this one gives 7 232 — each edition is kept as its own dataset so the revisions stay visible. The nest series covers only the beaches this organisation and its community partners monitor, never the island as a whole; the poaching series is island-wide. Where the report contradicts itself (body text 28 566 nests for 2020, chart 28 558), the chart value is used and the discrepancy noted on the row.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 32 measurements from the 2022 annual report, including its long nesting series."
  },
  {
   "dataset_id": "turtle-foundation-ar-2023",
@@ -103,7 +117,9 @@
   "temporal_coverage": "2023",
   "retrieved_at": "2026-10-16",
   "contact": "info@turtle-foundation.org",
-  "notes": "Boa Vista sea-turtle monitoring figures for the 2023 season, transcribed from the report. Nesting seasons are stored as date intervals, not years. Per-nest records are not public — request them from Fundação Tartaruga."
+  "notes": "Boa Vista sea-turtle monitoring figures for the 2023 season, transcribed from the report. Nesting seasons are stored as date intervals, not years. Per-nest records are not public — request them from Fundação Tartaruga.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 14 measurements from the 2023 annual report."
  },
  {
   "dataset_id": "turtle-foundation-ar-2024",
@@ -117,7 +133,9 @@
   "temporal_coverage": "2024",
   "retrieved_at": "2026-10-16",
   "contact": "info@turtle-foundation.org",
-  "notes": "Boa Vista sea-turtle monitoring figures for the 2024 season, transcribed from the report. Nesting seasons are stored as date intervals, not years. Per-nest records are not public — request them from Fundação Tartaruga."
+  "notes": "Boa Vista sea-turtle monitoring figures for the 2024 season, transcribed from the report. Nesting seasons are stored as date intervals, not years. Per-nest records are not public — request them from Fundação Tartaruga.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 12 measurements from the 2024 annual report."
  },
  {
   "dataset_id": "turtle-foundation-ar-2025",
@@ -131,6 +149,8 @@
   "temporal_coverage": "2025",
   "retrieved_at": "2026-10-16",
   "contact": "info@turtle-foundation.org",
-  "notes": "Boa Vista sea-turtle monitoring figures for the 2025 season, transcribed from the report. Nesting seasons are stored as date intervals, not years. Per-nest records are not public — request them from Fundação Tartaruga."
+  "notes": "Boa Vista sea-turtle monitoring figures for the 2025 season, transcribed from the report. Nesting seasons are stored as date intervals, not years. Per-nest records are not public — request them from Fundação Tartaruga.",
+  "version": "1.0.0",
+  "changelog": "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 15 measurements from the 2025 annual report."
  }
 ]

@@ -44,6 +44,19 @@ def test_every_dataset_states_its_provenance(datasets):
         assert dataset.citation, f"{dataset.dataset_id} has no citation"
 
 
+def test_every_dataset_is_versioned_with_a_changelog(datasets):
+    for dataset in datasets:
+        assert dataset.version, f"{dataset.dataset_id} has no version"
+        parts = dataset.version.split(".")
+        assert len(parts) == 3 and all(part.isdigit() for part in parts), dataset.version
+        assert dataset.changelog, f"{dataset.dataset_id} has no changelog"
+        assert f"## {dataset.version}" in dataset.changelog
+        assert (SRC / dataset.dataset_id / "CHANGELOG.md").is_file()
+        assert (SRC / dataset.dataset_id / "CHANGELOG.md").read_text(
+            encoding="utf-8"
+        ).strip() == dataset.changelog
+
+
 def test_rows_belong_to_a_declared_dataset(datasets, taxa, measurements):
     known = {dataset.dataset_id for dataset in datasets}
     for row in (*taxa, *measurements):
@@ -258,19 +271,80 @@ def _write_seed_source(
     dataset_row: str,
     measurement_csv: str | None = None,
     taxa_csv: str | None = None,
+    version: str = "1.0.0",
+    changelog: str | None = "# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- First release.\n",
 ) -> None:
     (root / "measurement_types.txt").write_text("nest_count\n", encoding="utf-8")
     dataset_dir = root / "example"
     dataset_dir.mkdir()
     (dataset_dir / "datasets.csv").write_text(
-        "dataset_id,title,publisher,url,type,license,access,citation\n"
-        f"{dataset_row}\n",
+        "dataset_id,title,publisher,url,type,license,access,citation,version\n"
+        f"{dataset_row},{version}\n",
         encoding="utf-8",
     )
+    if changelog is not None:
+        (dataset_dir / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
     if measurement_csv is not None:
         (dataset_dir / "measurements.csv").write_text(measurement_csv, encoding="utf-8")
     if taxa_csv is not None:
         (dataset_dir / "taxa.csv").write_text(taxa_csv, encoding="utf-8")
+
+
+def test_build_requires_a_version_and_changelog(tmp_path, monkeypatch, capsys):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,Citation",
+        version="",
+        changelog=None,
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "example" in error
+    assert "version must look like" in error
+
+
+def test_build_requires_changelog_file(tmp_path, monkeypatch, capsys):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,Citation",
+        changelog=None,
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "missing CHANGELOG.md" in error
+
+
+def test_build_rejects_a_version_missing_from_the_changelog(
+    tmp_path, monkeypatch, capsys
+):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,Citation",
+        version="1.1.0",
+        changelog="# Changelog\n\n## 1.0.0 — 2026-12-25\n\n- First release.\n",
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "1.1.0" in error
+    assert "newest CHANGELOG.md entry" in error
 
 
 def test_build_rejects_a_non_public_dataset(tmp_path, monkeypatch, capsys):
