@@ -172,7 +172,7 @@ def test_parallel_requests_for_an_expired_key_make_one_upstream_call(fake_redis)
 
     assert results == [{"generation": 2}] * 5
     assert len(calls) == 2, "each waiting request called the upstream"
-    assert cache_module._locks == {}, "finished keys keep a lock forever"
+    assert cache_module._flights == {}, "finished keys keep a flight forever"
 
 
 def test_parallel_misses_share_one_upstream_call(fake_redis):
@@ -192,7 +192,7 @@ def test_parallel_misses_share_one_upstream_call(fake_redis):
     assert fake_redis.sets == 1
 
 
-def test_a_failed_call_releases_the_lock(fake_redis):
+def test_a_failed_call_clears_the_flight(fake_redis):
     attempts = []
 
     @cached_redis(ttl=60)
@@ -205,8 +205,46 @@ def test_a_failed_call_releases_the_lock(fake_redis):
     with pytest.raises(RuntimeError):
         run(lambda: flaky())
 
-    assert cache_module._locks == {}
+    assert cache_module._flights == {}
     assert run(lambda: flaky()) == {"ok": True}
+
+
+def test_waiting_requests_share_a_failed_upstream_call(fake_redis):
+    """An outage must not make each waiting request try the upstream again."""
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def broken():
+        calls.append(1)
+        await asyncio.sleep(0.01)
+        raise RuntimeError("upstream is down")
+
+    async def scenario():
+        return await asyncio.gather(*(broken() for _ in range(5)), return_exceptions=True)
+
+    results = asyncio.run(scenario())
+
+    assert len(calls) == 1, "waiting requests retried the failed upstream call"
+    assert all(isinstance(result, RuntimeError) for result in results)
+    assert cache_module._flights == {}
+
+
+def test_waiting_requests_share_the_stale_value_when_the_upstream_fails(fake_redis):
+    attempts = []
+
+    @cached_redis(ttl=60)
+    async def flaky():
+        attempts.append(1)
+        if len(attempts) > 1:
+            await asyncio.sleep(0.01)
+            raise RuntimeError("upstream is down")
+        return {"name": "gbif"}
+
+    run(lambda: flaky())
+    age_stored_entry(fake_redis)
+
+    assert asyncio.run(burst(flaky)) == [{"name": "gbif"}] * 5
+    assert len(attempts) == 2, "waiting requests retried the failed upstream call"
 
 
 def test_an_entry_written_by_an_older_version_is_refetched(fake_redis):

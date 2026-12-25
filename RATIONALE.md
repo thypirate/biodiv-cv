@@ -155,17 +155,22 @@ button markup and the show/hide and click strings in the served HTML.
 request for it called the upstream. A burst of traffic on one key could send
 a burst of upstream calls.
 
-**Change.** `app/cache.py` keeps one `asyncio.Lock` per key with a call in
-flight. A caller that misses or finds a stale entry takes the lock, reads
-Redis again, and only calls the upstream if the key is still not fresh. The
-others wait and then read the value the first caller stored. The last caller
-to leave removes the lock. The store is now awaited before the lock is
-released, so a waiting request sees the new value instead of a second miss.
-The lock lives in one process; each replica has its own, which matches the
+**Change.** `app/cache.py` keeps one future per key being fetched. A request
+that misses or finds a stale entry and finds no future becomes the caller:
+it calls the upstream, stores the result, then resolves the future. Other
+requests for the same key wait on that future and get the same value. If the
+upstream fails they get the same error, or the same stale value when one
+was stored, so each waiter does not try the upstream again. The future is
+removed when the call ends. The store is awaited before the future is
+resolved, so a waiting request never sees the old entry. The future lives in
+one process; each replica has its own, which matches the
 one-process-per-replica design.
 
 **Test.** `test_parallel_requests_for_an_expired_key_make_one_upstream_call`
 and `test_parallel_misses_share_one_upstream_call` send five parallel calls
 and check one upstream call and the same result for all five.
-`test_a_failed_call_releases_the_lock` checks that a failed call leaves no
-lock behind and that the next call works.
+`test_waiting_requests_share_a_failed_upstream_call` and
+`test_waiting_requests_share_the_stale_value_when_the_upstream_fails` check
+that waiters share the error or the stale value without a second call.
+`test_a_failed_call_clears_the_flight` checks that a failed call leaves no
+future behind and that the next call works.
