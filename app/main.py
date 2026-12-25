@@ -107,3 +107,12 @@ async def root():
     if index.is_file():
         return FileResponse(index)
     return RedirectResponse("/docs")
+
+
+@app.get("/dashboard", include_in_schema=False)
+@limiter.exempt
+async def dashboard():
+    page = STATIC_DIR / "dashboard.html"
+    if page.is_file():
+        return FileResponse(page)
+    return RedirectResponse("/docs")

@@ -9,6 +9,9 @@ Search a species and see which local source lists it, its published status and t
 | Decreto-Lei 8/2022 | Risco Baixo (LR) | 18 |
 | IUCN Red List assessment of the Cape Verde endemic flora (Romeiras et al. 2015) | NT | 5 |
 
+A dashboard at `/dashboard` maps occurrence records from `/v1/occurrences/geojson`
+and shows country statistics from `/v1/occurrences/stats`.
+
 ## Cabo Verde Biodiversidade Data API
 
 An open API aggregating biodiversity observations, species

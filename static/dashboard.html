@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cape Verde Biodiversity Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" />
+    <style>
+      :root {
+        --paper: #f6f1e4;
+        --ink: #14213d;
+        --muted: #5b6478;
+        --teal: #0f766e;
+        --teal-dark: #0b5a54;
+        --rule: #d8cfba;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      header, main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      header { padding-top: 36px; padding-bottom: 8px; }
+      h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .lead { color: var(--muted); margin: 0 0 8px; font-size: 1.05rem; }
+      nav a { color: var(--teal-dark); margin-right: 16px; }
+      main {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 64px;
+      }
+      .panel {
+        background: #fffdf7;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 18px;
+      }
+      .panel h2 { font-size: 1.25rem; margin: 0 0 8px; }
+      .panel h3 {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin: 18px 0 6px;
+      }
+      .cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+      .card {
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: var(--paper);
+      }
+      .card-label { display: block; font-size: 0.8rem; color: var(--muted); }
+      .card strong { font-size: 1.6rem; }
+      .facts { list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+      .facts li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid var(--rule);
+        padding: 4px 0;
+      }
+      .facts .count { color: var(--muted); }
+      .note { font-size: 0.85rem; color: var(--muted); margin: 6px 0; }
+      .status { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; margin: 6px 0; }
+      button {
+        padding: 6px 14px;
+        font: inherit;
+        font-size: 0.9rem;
+        border: 0;
+        border-radius: 6px;
+        background: var(--teal);
+        color: #fff;
+        cursor: pointer;
+      }
+      button:hover { background: var(--teal-dark); }
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+      #map {
+        height: 560px;
+        margin-top: 10px;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        background: #e6efe9;
+      }
+      .maplibregl-popup-content {
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+        line-height: 1.4;
+      }
+      .maplibregl-popup-content a {
+        display: block;
+        color: var(--teal-dark);
+        margin-top: 4px;
+      }
+      .dev a { color: var(--teal-dark); font-size: 0.9rem; }
+      @media (max-width: 820px) {
+        main { grid-template-columns: 1fr; }
+        #map { height: 420px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Cape Verde biodiversity dashboard</h1>
+      <p class="lead">
+        A map of recorded species and a panel of national statistics, read live
+        from the API. Every figure keeps its source.
+      </p>
+      <nav aria-label="Site">
+        <a href="/">Search local species records</a>
+        <a href="/docs">API docs</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="stats-heading">
+        <h2 id="stats-heading">Country statistics</h2>
+        <p class="status" id="stats-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" id="stats-retry" hidden>Try again</button>
+
+        <div class="cards">
+          <div class="card">
+            <span class="card-label">GBIF occurrence records</span>
+            <strong id="stat-gbif">–</strong>
+          </div>
+          <div class="card">
+            <span class="card-label">iNaturalist observations</span>
+            <strong id="stat-inat">–</strong>
+          </div>
+        </div>
+
+        <h3>By kingdom</h3>
+        <ul class="facts" id="stats-kingdom"></ul>
+
+        <h3>By record type</h3>
+        <ul class="facts" id="stats-basis"></ul>
+
+        <h3>Top years</h3>
+        <ul class="facts" id="stats-years"></ul>
+
+        <p class="note" id="stats-sources"></p>
+        <p class="dev"><a href="/v1/occurrences/stats" target="_blank" rel="noopener">View JSON</a></p>
+      </section>
+
+      <section class="panel map-panel" aria-labelledby="map-heading">
+        <h2 id="map-heading">Map of occurrence records</h2>
+        <p class="note" id="map-note">
+          Points are occurrence records with coordinates. Select a point for
+          its name, year and source record.
+        </p>
+        <p class="status" id="map-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" id="map-retry" hidden>Try again</button>
+        <div id="map" role="region" aria-label="Map of occurrence records in Cape Verde"></div>
+        <p class="note">
+          Base map ©
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+          contributors. Data from GBIF, see
+          <a href="/v1/sources">the source list</a>.
+        </p>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+    <script>
+      const statsStatus = document.getElementById("stats-status");
+      const statsRetry = document.getElementById("stats-retry");
+      const mapStatus = document.getElementById("map-status");
+      const mapRetry = document.getElementById("map-retry");
+      const mapNote = document.getElementById("map-note");
+
+      const MAP_STYLE = {
+        version: 8,
+        sources: {
+          osm: {
+            type: "raster",
+            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tileSize: 256,
+            attribution: "© OpenStreetMap contributors",
+          },
+        },
+        layers: [{ id: "osm", type: "raster", source: "osm" }],
+      };
+
+      let map = null;
+
+      function formatNumber(value) {
+        return typeof value === "number" ? value.toLocaleString("en") : "–";
+      }
+
+      function renderFacts(list, rows, labelFor) {
+        list.replaceChildren();
+        for (const row of rows || []) {
+          const item = document.createElement("li");
+          const label = document.createElement("span");
+          label.textContent = labelFor(row);
+          const count = document.createElement("span");
+          count.className = "count";
+          count.textContent = formatNumber(row.count);
+          item.append(label, count);
+          list.appendChild(item);
+        }
+      }
+
+      function renderStats(body) {
+        document.getElementById("stat-gbif").textContent = formatNumber(body.gbif_occurrences);
+        document.getElementById("stat-inat").textContent =
+          body.inaturalist_observations == null
+            ? "Unavailable"
+            : formatNumber(body.inaturalist_observations);
+        renderFacts(document.getElementById("stats-kingdom"), body.by_kingdom, row => row.kingdom || "Unknown");
+        renderFacts(document.getElementById("stats-basis"), body.by_basis_of_record, row => row.basis || "Unknown");
+        renderFacts(document.getElementById("stats-years"), body.top_years, row => String(row.year));
+        const unavailable = body.unavailable_sources || [];
+        document.getElementById("stats-sources").textContent = unavailable.length
+          ? `Sources: ${(body.sources || []).join(", ")}. Unavailable: ${unavailable.join(", ")}.`
+          : `Sources: ${(body.sources || []).join(", ")}.`;
+      }
+
+      async function loadStats() {
+        statsRetry.hidden = true;
+        statsStatus.textContent = "Loading country statistics…";
+        try {
+          const response = await fetch("/v1/occurrences/stats");
+          if (!response.ok) throw new Error();
+          renderStats(await response.json());
+          statsStatus.textContent = "";
+        } catch (_) {
+          statsStatus.textContent = "Country statistics could not be loaded.";
+          statsRetry.hidden = false;
+        }
+      }
+
+      function popupContent(properties) {
+        const root = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = properties.scientific_name || "Record";
+        root.appendChild(title);
+        const facts = [];
+        if (properties.year) facts.push(`Year: ${properties.year}`);
+        if (properties.locality) facts.push(`Locality: ${properties.locality}`);
+        if (properties.basis_of_record) facts.push(`Record type: ${properties.basis_of_record}`);
+        for (const line of facts) {
+          const row = document.createElement("div");
+          row.textContent = line;
+          root.appendChild(row);
+        }
+        if (properties.url && /^https:\/\//.test(properties.url)) {
+          const link = document.createElement("a");
+          link.href = properties.url;
+          link.textContent = "Source record";
+          link.target = "_blank";
+          link.rel = "noopener";
+          root.appendChild(link);
+        }
+        if (properties.gbif_species_key) {
+          const link = document.createElement("a");
+          link.href = `/v1/species/${encodeURIComponent(properties.gbif_species_key)}`;
+          link.textContent = "Species profile";
+          root.appendChild(link);
+        }
+        return root;
+      }
+
+      function showRecords(geojson) {
+        const features = geojson.features || [];
+        const total = geojson.total;
+        mapNote.textContent =
+          typeof total === "number"
+            ? `Showing ${features.length.toLocaleString("en")} of ${total.toLocaleString("en")} records with coordinates.`
+            : `Showing ${features.length.toLocaleString("en")} records with coordinates.`;
+
+        if (map.loaded()) {
+          map.getSource("occurrences").setData(geojson);
+        } else {
+          map.once("load", () => {
+            map.addSource("occurrences", { type: "geojson", data: geojson });
+            map.addLayer({
+              id: "occurrences",
+              type: "circle",
+              source: "occurrences",
+              paint: {
+                "circle-radius": 5,
+                "circle-color": "#0f766e",
+                "circle-opacity": 0.75,
+                "circle-stroke-width": 1,
+                "circle-stroke-color": "#fffdf7",
+              },
+            });
+            map.on("click", "occurrences", event => {
+              const feature = event.features && event.features[0];
+              if (!feature) return;
+              new maplibregl.Popup()
+                .setLngLat(feature.geometry.coordinates)
+                .setDOMContent(popupContent(feature.properties || {}))
+                .addTo(map);
+            });
+            map.on("mouseenter", "occurrences", () => {
+              map.getCanvas().style.cursor = "pointer";
+            });
+            map.on("mouseleave", "occurrences", () => {
+              map.getCanvas().style.cursor = "";
+            });
+          });
+        }
+      }
+
+      async function loadMap() {
+        mapRetry.hidden = true;
+        mapStatus.textContent = "Loading map records…";
+        try {
+          const response = await fetch("/v1/occurrences/geojson?limit=300");
+          if (!response.ok) throw new Error();
+          const geojson = await response.json();
+          if (typeof maplibregl === "undefined") {
+            mapStatus.textContent = "The map library could not load. The country statistics still work.";
+            return;
+          }
+          if (!map) {
+            map = new maplibregl.Map({
+              container: "map",
+              style: MAP_STYLE,
+              center: [-23.9, 15.9],
+              zoom: 6,
+              minZoom: 4,
+              maxZoom: 12,
+            });
+            map.addControl(new maplibregl.NavigationControl(), "top-right");
+          }
+          showRecords(geojson);
+          mapStatus.textContent = "";
+        } catch (_) {
+          mapStatus.textContent = "The map records could not be loaded.";
+          mapRetry.hidden = false;
+        }
+      }
+
+      statsRetry.addEventListener("click", loadStats);
+      mapRetry.addEventListener("click", loadMap);
+
+      loadStats();
+      loadMap();
+    </script>
+  </body>
+</html>

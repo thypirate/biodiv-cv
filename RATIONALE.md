@@ -546,3 +546,40 @@ failure, and the source licences and overlap note. In `tests/test_routes.py`,
 `test_checklist_higher_rank_match_is_not_linked_as_a_species` cover the name
 match changes. `test_gbif_name_match_exposes_confidence_and_rank` covers the
 GBIF helper.
+
+## 15. Public occurrence dashboard
+
+**Problem.** The API had a search homepage but no view of the whole country.
+The review proposed a public demonstration app; the first piece is a map of
+occurrence records and a country statistics panel.
+
+**Change.** The dashboard is one more static page in this repository,
+`static/dashboard.html`, served at `/dashboard` and linked from the homepage.
+It calls two existing routes that need no new backend code:
+
+- `/v1/occurrences/geojson?limit=300` feeds a MapLibre GL map (loaded from
+  unpkg, pinned to version 5.24.2) over OpenStreetMap raster tiles. Points
+  are drawn as a circle layer; a click opens a popup with the species name,
+  year, locality, record type, the source record link and the species
+  profile link.
+- `/v1/occurrences/stats` fills the country stats panel: GBIF records,
+  iNaturalist observations, and the by-kingdom, by-record-type and top-year
+  breakdowns. When iNaturalist is unavailable, the card says so and the
+  source line lists it.
+
+**Why it is safe.**
+
+- The page is read-only HTML and JavaScript with no build step, like the
+  homepage. If `dashboard.html` is missing, `/dashboard` redirects to `/docs`.
+- Upstream values are written with `textContent` and DOM nodes, never
+  `innerHTML`. The source link is only set when the URL starts with `https://`.
+- A failed stats or map request shows a message and a `Try again` button.
+  If the MapLibre script does not load, a message says the map is
+  unavailable and the stats panel still works.
+- The map covers at most 300 records because that is the API limit; the
+  note says how many records are shown of the total.
+
+**Test.** `tests/test_dashboard.py` checks the route, the homepage link,
+the MapLibre asset URLs, the two API calls, the named regions and live status
+lines, `textContent` use, the failure messages and retry buttons, and the
+stats fields read by the panel.
