@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import math
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from app.clients import optional
 from app.links import page_links
@@ -21,15 +21,14 @@ from app.sources import gbif, inaturalist
 router = APIRouter(prefix="/v1", tags=["occurrences"])
 
 
-async def _occurrence_filters(
-    *,
-    taxon_key: int | None,
-    scientific_name: str | None,
-    q: str | None,
-    year: str | None,
-    island: str | None,
-    has_coordinate: bool | None,
-    basis_of_record: str | None,
+async def occurrence_filters(
+    taxon_key: int | None = Query(None, description="GBIF taxon key to filter by"),
+    scientific_name: str | None = Query(None, description="Resolved to a GBIF taxon key"),
+    q: str | None = Query(None, description="Full-text search across the record"),
+    year: str | None = Query(None, description="Year or range, e.g. 2020 or 2010,2020"),
+    island: str | None = Query(None, description="Island name, e.g. Sal or Boa Vista"),
+    has_coordinate: bool | None = Query(None),
+    basis_of_record: str | None = Query(None, description="e.g. HUMAN_OBSERVATION, PRESERVED_SPECIMEN"),
 ) -> dict[str, Any]:
     if scientific_name and taxon_key is None:
         match = await gbif.match_name(scientific_name)
@@ -46,29 +45,17 @@ async def _occurrence_filters(
     }
 
 
+OccurrenceFilters = Annotated[dict[str, Any], Depends(occurrence_filters)]
+
+
 @router.get("/occurrences", response_model=Page[Occurrence], summary="Biodiversity records in Cape Verde")
 @limiter.limit("20/minute")
 async def occurrences(
     request: Request,
-    taxon_key: int | None = Query(None, description="GBIF taxon key to filter by"),
-    scientific_name: str | None = Query(None, description="Resolved to a GBIF taxon key"),
-    q: str | None = Query(None, description="Full-text search across the record"),
-    year: str | None = Query(None, description="Year or range, e.g. 2020 or 2010,2020"),
-    island: str | None = Query(None, description="Island name, e.g. Sal or Boa Vista"),
-    has_coordinate: bool | None = Query(None),
-    basis_of_record: str | None = Query(None, description="e.g. HUMAN_OBSERVATION, PRESERVED_SPECIMEN"),
+    filters: OccurrenceFilters,
     limit: int = Query(20, ge=1, le=300),
     offset: int = Query(0, ge=0),
 ) -> Page[Occurrence]:
-    filters = await _occurrence_filters(
-        taxon_key=taxon_key,
-        scientific_name=scientific_name,
-        q=q,
-        year=year,
-        island=island,
-        has_coordinate=has_coordinate,
-        basis_of_record=basis_of_record,
-    )
     data = await gbif.search_occurrences(limit=limit, offset=offset, **filters)
     return Page[Occurrence](
         total=data.get("count"),
@@ -90,25 +77,10 @@ async def occurrences(
 @limiter.limit("20/minute")
 async def occurrences_geojson(
     request: Request,
-    taxon_key: int | None = Query(None, description="GBIF taxon key to filter by"),
-    scientific_name: str | None = Query(None, description="Resolved to a GBIF taxon key"),
-    q: str | None = Query(None, description="Full-text search across the record"),
-    year: str | None = Query(None, description="Year or range, e.g. 2020 or 2010,2020"),
-    island: str | None = Query(None, description="Island name, e.g. Sal or Boa Vista"),
-    has_coordinate: bool | None = Query(None),
-    basis_of_record: str | None = Query(None, description="e.g. HUMAN_OBSERVATION, PRESERVED_SPECIMEN"),
+    filters: OccurrenceFilters,
     limit: int = Query(100, ge=1, le=300),
     offset: int = Query(0, ge=0),
 ) -> GeoJSONFeatureCollection:
-    filters = await _occurrence_filters(
-        taxon_key=taxon_key,
-        scientific_name=scientific_name,
-        q=q,
-        year=year,
-        island=island,
-        has_coordinate=has_coordinate,
-        basis_of_record=basis_of_record,
-    )
     data = await gbif.search_occurrences(limit=limit, offset=offset, **filters)
     features = []
     for row in data.get("results", []):
@@ -157,25 +129,10 @@ async def occurrences_geojson(
 @limiter.limit("20/minute")
 async def occurrence_clusters(
     request: Request,
-    taxon_key: int | None = Query(None, description="GBIF taxon key to filter by"),
-    scientific_name: str | None = Query(None, description="Resolved to a GBIF taxon key"),
-    q: str | None = Query(None, description="Full-text search across the record"),
-    year: str | None = Query(None, description="Year or range, e.g. 2020 or 2010,2020"),
-    island: str | None = Query(None, description="Island name, e.g. Sal or Boa Vista"),
-    has_coordinate: bool = Query(True),
-    basis_of_record: str | None = Query(None, description="e.g. HUMAN_OBSERVATION, PRESERVED_SPECIMEN"),
+    filters: OccurrenceFilters,
     cell_size: float = Query(0.1, gt=0, le=5, description="Grid cell size in degrees"),
     limit: int = Query(300, ge=1, le=300),
 ) -> GeoJSONFeatureCollection:
-    filters = await _occurrence_filters(
-        taxon_key=taxon_key,
-        scientific_name=scientific_name,
-        q=q,
-        year=year,
-        island=island,
-        has_coordinate=has_coordinate,
-        basis_of_record=basis_of_record,
-    )
     data = await gbif.search_occurrences(limit=limit, offset=0, **filters)
     buckets: dict[tuple[int, int], list[tuple[float, float]]] = {}
     for row in data.get("results", []):
