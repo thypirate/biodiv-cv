@@ -7,7 +7,11 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from app import database
 from app.clients import optional
 from app.links import page_links
-from app.openapi_examples import SPECIES_DETAIL_EXAMPLE, ok_example
+from app.openapi_examples import (
+    SPECIES_DETAIL_EXAMPLE,
+    SPECIES_SEARCH_PAGE_EXAMPLE,
+    ok_example,
+)
 from app.rate_limiter import limiter
 from app.schemas import ConservationStatus, NationalProtection, Page, Species, SpeciesDetail
 from app.sources import gbif, wikipedia
@@ -15,7 +19,12 @@ from app.sources import gbif, wikipedia
 router = APIRouter(prefix="/v1/species", tags=["species"])
 
 
-@router.get("/search", response_model=Page[Species], summary="Search species by name")
+@router.get(
+    "/search",
+    response_model=Page[Species],
+    summary="Search species by name",
+    responses=ok_example(SPECIES_SEARCH_PAGE_EXAMPLE),
+)
 @limiter.limit("20/minute")
 async def search(
     request: Request,

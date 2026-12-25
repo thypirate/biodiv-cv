@@ -182,3 +182,84 @@ OBSERVATIONS_PAGE_EXAMPLE = {
     "sources": ["inaturalist"],
     "retrieved_at": "2026-08-23T12:00:00Z",
 }
+
+SPECIES_SEARCH_PAGE_EXAMPLE = {
+    "_links": {
+        "self": {
+            "href": "/v1/species/search?q=Asparagus&limit=1&offset=0",
+            "title": "This page",
+        },
+        "first": {
+            "href": "/v1/species/search?q=Asparagus&limit=1&offset=0",
+            "title": "First page",
+        },
+        "next": {
+            "href": "/v1/species/search?q=Asparagus&limit=1&offset=1",
+            "title": "Next page",
+        },
+    },
+    "total": 388,
+    "limit": 1,
+    "offset": 0,
+    "end_of_records": False,
+    "results": [
+        {
+            "_links": {
+                "self": {"href": "/v1/species/9527393", "title": "Full species profile"},
+                "conservation": {
+                    "href": "/v1/species/9527393/conservation",
+                    "title": "IUCN Red List status",
+                },
+                "occurrences": {
+                    "href": "/v1/occurrences?taxon_key=9527393",
+                    "title": "Records of this taxon in Cape Verde",
+                },
+                "gbif": {
+                    "href": "https://www.gbif.org/species/9527393",
+                    "title": "GBIF species page",
+                },
+                "observations": {
+                    "href": "/v1/observations?scientific_name=Asparagus",
+                    "title": "Community observations",
+                },
+                "measurements": {
+                    "href": "/v1/measurements?species=Asparagus",
+                    "title": "Figures reported for this taxon in Cape Verde",
+                },
+            },
+            "gbif_key": 9527393,
+            "scientific_name": "Asparagus Tourn. ex L.",
+            "canonical_name": "Asparagus",
+            "authorship": "Tourn. ex L.",
+            "rank": "GENUS",
+            "taxonomic_status": "ACCEPTED",
+            "synonym": False,
+            "vernacular_names": ["Espargos", "Asparagus"],
+            "taxonomy": {
+                "kingdom": "Plantae",
+                "phylum": "Tracheophyta",
+                "class": "Liliopsida",
+                "order": "Asparagales",
+                "family": "Asparagaceae",
+                "genus": "Asparagus",
+            },
+        }
+    ],
+    "sources": ["gbif"],
+    "retrieved_at": "2026-12-25T01:05:42Z",
+}
+
+CHECKLIST_STATUSES_EXAMPLE = [
+    {
+        "status": "I",
+        "labels": ["Indeterminado", "Indeterminado (I)", "indeterminado (I)"],
+        "count": 160,
+        "endemic": 63,
+    },
+    {
+        "status": "EN",
+        "labels": ["EN", "Em Perigo (EN)", "Em perigo (EN)"],
+        "count": 148,
+        "endemic": 99,
+    },
+]

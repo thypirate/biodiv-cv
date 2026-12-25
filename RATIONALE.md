@@ -108,9 +108,9 @@ results. `test_homepage_ignores_a_stale_search_response` checks the token.
 showed no example values. A reader had to call a route to see what the JSON
 looks like.
 
-**Change.** `app/openapi_examples.py` holds one example for each of four
-routes: `/v1/checklist`, `/v1/species/{key}`, `/v1/observations` and
-`/v1/species/top`. Each route in `app/routers/` passes its example in the
+**Change.** `app/openapi_examples.py` holds one example for each of these
+routes: `/v1/checklist`, `/v1/checklist/statuses`, `/v1/species/{key}`,
+`/v1/species/search`, `/v1/species/top` and `/v1/observations`. Each route in `app/routers/` passes its example in the
 `responses` argument. The schema stays in place, and the example sits beside
 it. The examples use real taxa from the bundled data.
 
