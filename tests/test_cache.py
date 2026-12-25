@@ -229,6 +229,63 @@ def test_waiting_requests_share_a_failed_upstream_call(fake_redis):
     assert cache_module._flights == {}
 
 
+def test_a_cancelled_waiter_does_not_cancel_the_shared_call(fake_redis):
+    """Cancelling one waiting request must not break the other waiters."""
+    calls = []
+    started = asyncio.Event()
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        started.set()
+        await asyncio.sleep(0.05)
+        return {"ok": True}
+
+    async def scenario():
+        leader = asyncio.create_task(fetch())
+        await started.wait()
+        cancelled = asyncio.create_task(fetch())
+        other = asyncio.create_task(fetch())
+        await asyncio.sleep(0)
+        cancelled.cancel()
+        results = await asyncio.gather(leader, other)
+        with pytest.raises(asyncio.CancelledError):
+            await cancelled
+        return results
+
+    assert asyncio.run(scenario()) == [{"ok": True}, {"ok": True}]
+    assert len(calls) == 1, "a cancelled waiter started its own upstream call"
+    assert cache_module._flights == {}
+
+
+def test_a_cancelled_caller_lets_a_waiter_take_over(fake_redis):
+    """If the upstream caller is cancelled, a waiter retries instead of hanging."""
+    calls = []
+    started = asyncio.Event()
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        if len(calls) == 1:
+            started.set()
+            await asyncio.sleep(10)
+        return {"ok": True}
+
+    async def scenario():
+        leader = asyncio.create_task(fetch())
+        await started.wait()
+        waiter = asyncio.create_task(fetch())
+        await asyncio.sleep(0)
+        leader.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await leader
+        return await waiter
+
+    assert asyncio.run(scenario()) == {"ok": True}
+    assert len(calls) == 2
+    assert cache_module._flights == {}
+
+
 def test_waiting_requests_share_the_stale_value_when_the_upstream_fails(fake_redis):
     attempts = []
 
