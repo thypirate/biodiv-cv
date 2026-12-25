@@ -1,11 +1,13 @@
 """Route-level tests. Upstream adapters are stubbed so the suite never
 touches the network."""
 
+from typing import Any
+
 import pytest
 from fastapi import HTTPException
 from pydantic import TypeAdapter
 
-from app.schemas import ChecklistTaxon, Occurrence, Page, SpeciesDetail
+from app.schemas import ChecklistTaxon, Occurrence, Page, Species, SpeciesDetail
 from app.sources import gbif, inaturalist, protectedplanet
 from tests.test_normalizers import GBIF_OCCURRENCE, GBIF_SPECIES
 
@@ -546,6 +548,8 @@ def test_observations_openapi_describes_rolling_paging(client):
         ("/v1/species/{key}", SpeciesDetail),
         ("/v1/observations", Page[Occurrence]),
         ("/v1/species/top", list[SpeciesDetail]),
+        ("/v1/species/search", Page[Species]),
+        ("/v1/checklist/statuses", list[dict[str, Any]]),
     ],
 )
 def test_openapi_response_examples_match_the_response_models(client, path, model):

@@ -86,24 +86,3 @@ async def set_cache(key: str, value: str, ttl: int | None = 300) -> bool:
         log.warning("Redis SET %s failed: %s", key, exc)
         return False
 
-
-async def expire_cache(key: str, ttl: int) -> bool:
-    if redis is None:
-        return False
-    try:
-        await redis.expire(key, ttl)
-        return True
-    except RedisError as exc:
-        log.warning("Redis EXPIRE %s failed: %s", key, exc)
-        return False
-
-
-async def delete_cache(key: str) -> bool:
-    if redis is None:
-        return False
-    try:
-        await redis.delete(key)
-        return True
-    except RedisError as exc:
-        log.warning("Redis DEL %s failed: %s", key, exc)
-        return False

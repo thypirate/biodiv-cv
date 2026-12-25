@@ -6,7 +6,7 @@ from fastapi import APIRouter, Query, Request
 
 from app import database
 from app.links import checklist_links, page_links
-from app.openapi_examples import CHECKLIST_PAGE_EXAMPLE, ok_example
+from app.openapi_examples import CHECKLIST_PAGE_EXAMPLE, CHECKLIST_STATUSES_EXAMPLE, ok_example
 from app.rate_limiter import limiter
 from app.schemas import ChecklistTaxon, Page
 
@@ -67,7 +67,11 @@ async def list_taxa(
     )
 
 
-@router.get("/statuses", summary="National threat categories, with counts")
+@router.get(
+    "/statuses",
+    summary="National threat categories, with counts",
+    responses=ok_example(CHECKLIST_STATUSES_EXAMPLE),
+)
 @limiter.limit("120/minute")
 async def statuses(request: Request) -> list[dict[str, Any]]:
     """The national list keeps older categories that have no modern IUCN
