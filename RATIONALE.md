@@ -31,7 +31,9 @@ inside a page, crossing a boundary, near the end, the last record, and past
 the end. It checks the ids, the pages requested, `end_of_records` and the
 `next` link.
 
-## 2. `/v1/species/top` reuses the facet count
+## 2. `/v1/species/top` cost and failure reporting
+
+### Reuse the facet count
 
 **Problem.** The endpoint already gets each species with its count from the
 GBIF ranking. Then `_build_detail` asked GBIF for the count again, and the
@@ -54,6 +56,76 @@ ranking count and no longer overwrites it.
 **Test.** `test_top_reuses_facet_count` runs the endpoint with a count of 0
 and with 1078. It checks the response count and that `occurrence_count` is
 never awaited.
+
+### Bound concurrent detail builds
+
+**Problem.** Each detail build fans out to several sources: GBIF species and
+vernacular names, IUCN status, and the local database. `top` started a build
+for every ranked species at once with `asyncio.gather` and no limit. A top-50
+request could send more than 100 upstream calls in one burst and trip upstream
+rate limits.
+
+**Change.** `top` creates an `asyncio.Semaphore` with a limit of
+`_TOP_CONCURRENCY` (8) and holds it around each detail build. At most eight
+species build at the same time per request; the rest wait for a free slot.
+
+**Why it is safe.**
+
+- The semaphore is created per request, so one slow request does not block
+  other requests. The bound is per request, not per process.
+- Results still come back in ranking order. The code pairs each ranking row
+  with its outcome by position, so a skipped or failed entry does not shift
+  the others.
+- The other species routes call `_build_detail` directly and are not affected.
+
+**Test.** `test_top_bounds_concurrent_detail_builds` requests 20 species and
+checks that peak concurrent detail calls stay above 1 and at or below
+`_TOP_CONCURRENCY`.
+
+### Light ranking items
+
+**Problem.** A ranking only needs the name and the record count. It returned
+the full `SpeciesDetail`, which also fetches vernacular names, IUCN status
+and national protection for every species.
+
+**Change.** The route takes `fields=full|light` (default `full`). With
+`fields=light`, each item is a `SpeciesRanking` with `gbif_key`,
+`scientific_name`, `canonical_name`, `authorship`, `rank`,
+`occurrence_count_cv` and `_links`. The route calls only
+`gbif.species_detail` and skips the enrichment and local lookups. The count
+still comes from the ranking facet.
+
+**Why it is safe.**
+
+- The default response keeps the full detail shape for existing clients.
+- The light path uses the same cached `gbif.species_detail` call, so it still
+  shares cache entries with the other routes.
+- A missing GBIF detail fails the same way as the full path, so the key goes
+  to `unavailable`.
+
+**Test.** `test_top_light_fields_skip_enrichment` checks the exact light field
+set, the ranking count, and that `vernacular_names` and `iucn_category` are
+not awaited.
+
+### Report failed species keys
+
+**Problem.** When one species failed to load, the route filtered it out and
+returned the rest with no sign that a ranked species was missing.
+
+**Change.** The response is a `SpeciesTop` object with `results` and
+`unavailable`. A build that fails (for example a 404 for a missing GBIF
+detail or a 502 from a failed upstream call) adds its key to `unavailable`
+in ranking order. The other species still return.
+
+**Why it is safe.**
+
+- `asyncio.gather(..., return_exceptions=True)` keeps every outcome, and the
+  loop checks each one instead of discarding exceptions silently.
+- A failure affects only its own entry. The rest of the ranking is returned.
+
+**Test.** `test_top_reports_species_keys_that_fail_to_load` returns one
+missing detail and one upstream error, and checks that `unavailable` lists
+both keys in order while the good species stays in `results`.
 
 ## 3. Homepage preview
 
