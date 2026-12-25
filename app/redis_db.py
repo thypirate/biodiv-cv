@@ -86,3 +86,36 @@ async def set_cache(key: str, value: str, ttl: int | None = 300) -> bool:
         log.warning("Redis SET %s failed: %s", key, exc)
         return False
 
+
+async def acquire_lock(key: str, token: str, ttl: int) -> bool:
+    """Take a short-lived lock across replicas.
+
+    True when the lock was taken, and also when Redis cannot answer: without
+    Redis the call still runs, it just has no lock across replicas.
+    """
+    if redis is None:
+        return True
+    try:
+        return bool(await redis.set(key, token, nx=True, ex=ttl))
+    except RedisError as exc:
+        log.warning("Redis lock %s failed: %s", key, exc)
+        return True
+
+
+_RELEASE_LOCK = """
+if redis.call('get', KEYS[1]) == ARGV[1] then
+    return redis.call('del', KEYS[1])
+end
+return 0
+"""
+
+
+async def release_lock(key: str, token: str) -> None:
+    """Remove a lock only if this token still owns it."""
+    if redis is None:
+        return
+    try:
+        await redis.eval(_RELEASE_LOCK, 1, key, token)
+    except RedisError as exc:
+        log.warning("Redis unlock %s failed: %s", key, exc)
+

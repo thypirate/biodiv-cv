@@ -4,17 +4,22 @@ import asyncio
 import hashlib
 import json
 import time
+import uuid
 from functools import wraps
 from typing import Any
 
 from fastapi.encoders import jsonable_encoder
 
 from app.config import settings
-from app.redis_db import get_cache, is_available, set_cache
+from app.redis_db import acquire_lock, get_cache, is_available, release_lock, set_cache
 
 _redis_stats = {"hits": 0, "fresh": 0, "writes": 0, "fallbacks": 0, "errors": 0}
 # One future per key being fetched, resolved with the result or the error.
 _flights: dict[str, asyncio.Future] = {}
+# A lock in Redis keeps replicas from fetching the same key at once. Its life
+# covers the longest upstream call: http_timeout times the retry attempts.
+_LOCK_TTL_SECONDS = 90.0
+_LOCK_POLL_SECONDS = 0.2
 
 
 def _key(prefix: str, args: tuple, kwargs: dict) -> str:
@@ -82,6 +87,10 @@ def cached_redis(ttl: int = 300):
     does not make each of them try the upstream again. The store is awaited
     before the waiters are released, so they never see the old entry.
 
+    Requests in other replicas wait on a Redis lock for the same key. They poll
+    Redis for the value the lock holder stores. If the lock is not released by
+    the time its life ends, the waiting request calls the upstream itself.
+
     Redis being unavailable is not an error: `get_cache` returns None and every
     call falls through to the upstream, exactly as before Redis existed.
     """
@@ -113,7 +122,20 @@ def cached_redis(ttl: int = 300):
             stale = value
             flight = asyncio.get_running_loop().create_future()
             _flights[key] = flight
+            lock_key = f"lock:{key}"
+            token = uuid.uuid4().hex
+            deadline = time.monotonic() + _LOCK_TTL_SECONDS
             try:
+                while not await acquire_lock(lock_key, token, _LOCK_TTL_SECONDS):
+                    if time.monotonic() >= deadline:
+                        break  # the lock holder is stuck; fetch anyway
+                    await asyncio.sleep(_LOCK_POLL_SECONDS)
+                    fresh, cached = await _read(key, ttl)
+                    if fresh:
+                        _redis_stats["hits"] += 1
+                        flight.set_result(cached)
+                        return cached
+
                 try:
                     result = await func(*args, **kwargs)
                 except Exception as exc:
@@ -136,6 +158,7 @@ def cached_redis(ttl: int = 300):
                 _flights.pop(key, None)
                 if not flight.done():
                     flight.cancel()  # e.g. cancelled while storing; waiters retry
+                await release_lock(lock_key, token)
 
         return wrapper
 

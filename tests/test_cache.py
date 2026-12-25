@@ -23,6 +23,7 @@ class FakeRedis:
 
     def __init__(self, store=None):
         self.store = dict(store or {})
+        self.locks = {}
         self.sets = 0
 
     async def get_cache(self, key):
@@ -33,12 +34,24 @@ class FakeRedis:
         self.sets += 1
         return True
 
+    async def acquire_lock(self, key, token, ttl):
+        if key in self.locks:
+            return False
+        self.locks[key] = token
+        return True
+
+    async def release_lock(self, key, token):
+        if self.locks.get(key) == token:
+            del self.locks[key]
+
 
 @pytest.fixture
 def fake_redis(monkeypatch):
     fake = FakeRedis()
     monkeypatch.setattr(cache_module, "get_cache", fake.get_cache)
     monkeypatch.setattr(cache_module, "set_cache", fake.set_cache)
+    monkeypatch.setattr(cache_module, "acquire_lock", fake.acquire_lock)
+    monkeypatch.setattr(cache_module, "release_lock", fake.release_lock)
     return fake
 
 
@@ -190,6 +203,7 @@ def test_parallel_misses_share_one_upstream_call(fake_redis):
     assert results == [{"ok": True}] * 5
     assert len(calls) == 1
     assert fake_redis.sets == 1
+    assert fake_redis.locks == {}, "the lock was not released"
 
 
 def test_a_failed_call_clears_the_flight(fake_redis):
@@ -206,7 +220,86 @@ def test_a_failed_call_clears_the_flight(fake_redis):
         run(lambda: flaky())
 
     assert cache_module._flights == {}
+    assert fake_redis.locks == {}, "the lock was not released"
     assert run(lambda: flaky()) == {"ok": True}
+
+
+def test_a_request_waits_for_a_lock_held_by_another_replica(fake_redis, monkeypatch):
+    """A replica that did not take the lock waits for the value the other stores."""
+    monkeypatch.setattr(cache_module, "_LOCK_POLL_SECONDS", 0.005)
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        return {"name": "upstream"}
+
+    run(lambda: fetch())
+    age_stored_entry(fake_redis)
+    key = next(iter(fake_redis.store))
+
+    async def scenario():
+        assert await fake_redis.acquire_lock(f"lock:{key}", "other-replica", 30)
+        waiting = asyncio.create_task(fetch())
+        await asyncio.sleep(0.02)
+        assert not waiting.done(), "it did not wait for the other replica"
+        fake_redis.store[key] = json.dumps({"t": time.time(), "v": {"name": "remote"}})
+        fake_redis.locks.clear()
+        return await waiting
+
+    assert asyncio.run(scenario()) == {"name": "remote"}
+    assert len(calls) == 1, "the waiting replica called the upstream too"
+    assert cache_module._flights == {}
+
+
+def test_a_request_takes_over_when_the_other_replica_fails(fake_redis, monkeypatch):
+    """A released lock with no stored value lets the waiter fetch the data itself."""
+    monkeypatch.setattr(cache_module, "_LOCK_POLL_SECONDS", 0.005)
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        return {"ok": True}
+
+    run(lambda: fetch())
+    key = next(iter(fake_redis.store))
+    fake_redis.store.clear()
+
+    async def scenario():
+        assert await fake_redis.acquire_lock(f"lock:{key}", "other-replica", 30)
+        waiting = asyncio.create_task(fetch())
+        await asyncio.sleep(0.02)
+        fake_redis.locks.clear()  # the other replica failed and let go
+        return await waiting
+
+    assert asyncio.run(scenario()) == {"ok": True}
+    assert len(calls) == 2
+    assert fake_redis.locks == {}
+
+
+def test_a_stuck_lock_is_ignored_after_its_life_ends(fake_redis, monkeypatch):
+    """A replica that died holding the lock must not block requests forever."""
+    monkeypatch.setattr(cache_module, "_LOCK_POLL_SECONDS", 0.005)
+    monkeypatch.setattr(cache_module, "_LOCK_TTL_SECONDS", 0.02)
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        return {"ok": True}
+
+    run(lambda: fetch())
+    key = next(iter(fake_redis.store))
+    fake_redis.store.clear()
+
+    async def scenario():
+        assert await fake_redis.acquire_lock(f"lock:{key}", "dead-replica", 30)
+        return await fetch()
+
+    assert asyncio.run(scenario()) == {"ok": True}
+    assert len(calls) == 2
+    assert fake_redis.locks == {"lock:" + key: "dead-replica"}, "it released a lock it never held"
 
 
 def test_waiting_requests_share_a_failed_upstream_call(fake_redis):

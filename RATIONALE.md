@@ -162,9 +162,14 @@ requests for the same key wait on that future and get the same value. If the
 upstream fails they get the same error, or the same stale value when one
 was stored, so each waiter does not try the upstream again. The future is
 removed when the call ends. The store is awaited before the future is
-resolved, so a waiting request never sees the old entry. The future lives in
-one process; each replica has its own, which matches the
-one-process-per-replica design.
+resolved, so a waiting request never sees the old entry.
+
+Across replicas, the caller takes a short-lived lock in Redis with
+`SET NX EX` (`acquire_lock`) and removes it with a compare-and-delete script
+(`release_lock`), so it only removes its own lock. A replica that does not get
+the lock polls Redis for the value the holder stores, and calls the upstream
+itself if the lock is still held when its life ends. When Redis cannot answer,
+the lock is treated as taken, so a call still runs without the lock.
 
 **Test.** `test_parallel_requests_for_an_expired_key_make_one_upstream_call`
 and `test_parallel_misses_share_one_upstream_call` send five parallel calls
