@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import time
 import uuid
 from functools import wraps
@@ -18,9 +19,17 @@ _redis_stats = {"hits": 0, "fresh": 0, "writes": 0, "fallbacks": 0, "errors": 0}
 # One future per key being fetched, resolved with the result or the error.
 _flights: dict[str, asyncio.Future] = {}
 # A lock in Redis keeps replicas from fetching the same key at once. Its life
-# covers the longest upstream call: http_timeout times the retry attempts.
-# Redis SET EX takes whole seconds, so this must be an int.
-_LOCK_TTL_SECONDS = 90
+# covers the longest upstream call: every attempt can use the full
+# http_timeout, and each retry waits 0.4 * 2**n seconds before it starts.
+# A 25% margin covers connection and JSON overhead. Redis SET EX takes whole
+# seconds, so the value is an int.
+def _lock_ttl_seconds(timeout: float, retries: int) -> int:
+    attempts = retries + 1
+    backoff = 0.4 * (2 ** (attempts - 1) - 1)
+    return max(1, math.ceil((attempts * timeout + backoff) * 1.25))
+
+
+_LOCK_TTL_SECONDS = _lock_ttl_seconds(settings.http_timeout, settings.http_retries)
 _LOCK_POLL_SECONDS = 0.2
 
 

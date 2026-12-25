@@ -320,6 +320,21 @@ def test_a_request_takes_over_when_the_other_replica_fails(fake_redis, monkeypat
     assert fake_redis.locks == {}
 
 
+def test_the_lock_life_covers_the_longest_upstream_call():
+    """The lock must last longer than the timeout and retries of one call."""
+    from app.cache import _lock_ttl_seconds
+
+    # Defaults: 3 attempts of 20 s plus 0.4 s and 0.8 s of backoff = 61.2 s.
+    assert _lock_ttl_seconds(20.0, 2) == 77
+    assert _lock_ttl_seconds(5.0, 0) == 7
+    assert _lock_ttl_seconds(20.0, 0) < _lock_ttl_seconds(20.0, 2)
+    assert _lock_ttl_seconds(40.0, 2) < _lock_ttl_seconds(60.0, 2)
+    assert cache_module._LOCK_TTL_SECONDS == _lock_ttl_seconds(
+        cache_module.settings.http_timeout, cache_module.settings.http_retries
+    )
+    assert isinstance(cache_module._LOCK_TTL_SECONDS, int)
+
+
 def test_a_stuck_lock_is_ignored_after_its_life_ends(fake_redis, monkeypatch):
     """A replica that died holding the lock must not block requests forever."""
     monkeypatch.setattr(cache_module, "_LOCK_POLL_SECONDS", 0.005)
