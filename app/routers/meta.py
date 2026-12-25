@@ -182,7 +182,12 @@ def _local_source(
 
 
 async def _find_source(request: Request, source_id: str) -> SourceDetail:
-    for source in await _source_details(request):
+    for source in _upstream_sources():
         if source.key == source_id:
             return source
-    raise HTTPException(status_code=404, detail=f"Source '{source_id}' not found")
+    connection = request.app.state.database
+    dataset = await database.local_dataset(connection, source_id)
+    if not dataset:
+        raise HTTPException(status_code=404, detail=f"Source '{source_id}' not found")
+    taxa_counts, measurement_counts = await database.local_source_counts(connection, source_id)
+    return _local_source(dataset, taxa_counts, measurement_counts)

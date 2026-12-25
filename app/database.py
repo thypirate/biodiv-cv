@@ -107,6 +107,14 @@ async def local_datasets(connection: aiosqlite.Connection) -> list[dict]:
     )
 
 
+async def local_dataset(connection: aiosqlite.Connection, dataset_id: str) -> dict | None:
+    async with connection.execute(
+        "SELECT payload FROM local_datasets WHERE dataset_id = ?", (dataset_id,)
+    ) as cursor:
+        row = await cursor.fetchone()
+    return _payload(row) if row else None
+
+
 async def local_retrieved_at(
     connection: aiosqlite.Connection, dataset_ids: list[str] | None = None
 ) -> str | None:
@@ -271,14 +279,17 @@ async def measurement(connection: aiosqlite.Connection, measurement_id: str) -> 
 
 
 async def local_source_counts(
-    connection: aiosqlite.Connection,
+    connection: aiosqlite.Connection, dataset_id: str | None = None
 ) -> tuple[dict[str, int], dict[str, int]]:
+    where = " WHERE dataset_id = ?" if dataset_id else ""
+    params = (dataset_id,) if dataset_id else ()
     async with connection.execute(
-        "SELECT dataset_id, COUNT(*) FROM local_taxa GROUP BY dataset_id"
+        f"SELECT dataset_id, COUNT(*) FROM local_taxa{where} GROUP BY dataset_id", params
     ) as cursor:
         taxa = {row[0]: row[1] for row in await cursor.fetchall()}
     async with connection.execute(
-        "SELECT dataset_id, COUNT(*) FROM local_measurements GROUP BY dataset_id"
+        f"SELECT dataset_id, COUNT(*) FROM local_measurements{where} GROUP BY dataset_id",
+        params,
     ) as cursor:
         measurements = {row[0]: row[1] for row in await cursor.fetchall()}
     return taxa, measurements
