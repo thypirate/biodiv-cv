@@ -10,6 +10,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -25,6 +28,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -40,6 +46,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -55,6 +64,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas; total of Espermatófitas, Briófitas, Pteridófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -70,6 +82,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Espermatófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:espermatofitas",
   "measurement_remarks": "group: Espermatófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -85,6 +100,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Briófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:briofitas",
   "measurement_remarks": "group: Briófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -100,6 +118,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Pteridófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:pteridofitas",
   "measurement_remarks": "group: Pteridófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -115,6 +136,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:animais",
   "measurement_remarks": "group: Animais; total of Artrópodes, Cordados, Moluscos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -130,6 +154,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Artrópodes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:artropodes",
   "measurement_remarks": "group: Artrópodes",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -145,6 +172,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Cordados",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:cordados",
   "measurement_remarks": "group: Cordados",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -160,6 +190,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Moluscos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:moluscos",
   "measurement_remarks": "group: Moluscos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -175,6 +208,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -190,6 +226,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -205,6 +244,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -220,6 +262,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas; total of Espermatófitas, Briófitas, Pteridófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -235,6 +280,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Espermatófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:espermatofitas",
   "measurement_remarks": "group: Espermatófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -250,6 +298,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Briófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:briofitas",
   "measurement_remarks": "group: Briófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -265,6 +316,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Pteridófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:pteridofitas",
   "measurement_remarks": "group: Pteridófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -280,6 +334,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:animais",
   "measurement_remarks": "group: Animais; total of Artrópodes, Cordados, Moluscos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -295,6 +352,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Artrópodes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:artropodes",
   "measurement_remarks": "group: Artrópodes",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -310,6 +370,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Cordados",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:cordados",
   "measurement_remarks": "group: Cordados",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -325,6 +388,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Moluscos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:moluscos",
   "measurement_remarks": "group: Moluscos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -340,6 +406,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -355,6 +424,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -370,6 +442,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -385,6 +460,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas; total of Espermatófitas, Briófitas, Pteridófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -400,6 +478,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Espermatófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:espermatofitas",
   "measurement_remarks": "group: Espermatófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -415,6 +496,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Briófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:briofitas",
   "measurement_remarks": "group: Briófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -430,6 +514,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Pteridófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:pteridofitas",
   "measurement_remarks": "group: Pteridófitas",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -445,6 +532,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:animais",
   "measurement_remarks": "group: Animais; total of Artrópodes, Cordados, Moluscos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -460,6 +550,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Artrópodes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:artropodes",
   "measurement_remarks": "group: Artrópodes",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -475,6 +568,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Cordados",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:cordados",
   "measurement_remarks": "group: Cordados",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -490,6 +586,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Moluscos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:moluscos",
   "measurement_remarks": "group: Moluscos",
   "source_section": "Tabela 1.2-1 – Espécies terrestres conhecidas em Cabo Verde (Tabela 1.2-1)",
   "license": "attribution required (not stated)"
@@ -506,6 +605,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -522,6 +624,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -538,6 +643,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -554,6 +662,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -570,6 +681,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -586,6 +700,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -602,6 +719,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -618,6 +738,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -634,6 +757,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -650,6 +776,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -666,6 +795,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -682,6 +814,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -698,6 +833,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -714,6 +852,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -730,6 +871,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -745,6 +889,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -760,6 +907,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -775,6 +925,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -790,6 +943,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -805,6 +961,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -820,6 +979,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -835,6 +997,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -850,6 +1015,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -865,6 +1033,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -880,6 +1051,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -896,6 +1070,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -912,6 +1089,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -928,6 +1108,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -944,6 +1127,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -960,6 +1146,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -976,6 +1165,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -992,6 +1184,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1008,6 +1203,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1024,6 +1222,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1040,6 +1241,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1056,6 +1260,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1072,6 +1279,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1088,6 +1298,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1104,6 +1317,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1120,6 +1336,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1136,6 +1355,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1152,6 +1374,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1168,6 +1393,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1184,6 +1412,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1200,6 +1431,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1216,6 +1450,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1232,6 +1469,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1248,6 +1488,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1264,6 +1507,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1280,6 +1526,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1296,6 +1545,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1312,6 +1564,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1328,6 +1583,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1344,6 +1602,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1360,6 +1621,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1376,6 +1640,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1392,6 +1659,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1408,6 +1678,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1424,6 +1697,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1440,6 +1716,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-2 – Espécies terrestres conhecidas, por ilha (Tabela 1.2-2)",
   "license": "attribution required (not stated)"
@@ -1455,6 +1734,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1470,6 +1752,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1485,6 +1770,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1500,6 +1788,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas; total of Espermatófitas, Briófitas, Pteridófitas",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1515,6 +1806,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Espermatófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:espermatofitas",
   "measurement_remarks": "group: Espermatófitas",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1530,6 +1824,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Briófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:briofitas",
   "measurement_remarks": "group: Briófitas",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1545,6 +1842,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Pteridófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:pteridofitas",
   "measurement_remarks": "group: Pteridófitas",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1560,6 +1860,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais; total of Artrópodes, Cordados, Moluscos",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1575,6 +1878,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Artrópodes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:artropodes",
   "measurement_remarks": "group: Artrópodes",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1590,6 +1896,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Cordados",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:cordados",
   "measurement_remarks": "group: Cordados",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1605,6 +1914,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Moluscos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:moluscos",
   "measurement_remarks": "group: Moluscos",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1620,6 +1932,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1635,6 +1950,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1650,6 +1968,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1665,6 +1986,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas; total of Espermatófitas, Briófitas, Pteridófitas",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1680,6 +2004,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Espermatófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:espermatofitas",
   "measurement_remarks": "group: Espermatófitas",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1695,6 +2022,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Briófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:briofitas",
   "measurement_remarks": "group: Briófitas",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1710,6 +2040,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Pteridófitas",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:pteridofitas",
   "measurement_remarks": "group: Pteridófitas",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1725,6 +2058,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais; total of Artrópodes, Cordados, Moluscos",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1740,6 +2076,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Artrópodes",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:artropodes",
   "measurement_remarks": "group: Artrópodes",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1755,6 +2094,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Cordados",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:cordados",
   "measurement_remarks": "group: Cordados",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1770,6 +2112,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Moluscos",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:moluscos",
   "measurement_remarks": "group: Moluscos",
   "source_section": "Tabela 1.2-3 – Espécies terrestres endémicas de Cabo Verde (Tabela 1.2-3)",
   "license": "attribution required (not stated)"
@@ -1786,6 +2131,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1802,6 +2150,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1818,6 +2169,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1834,6 +2188,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1850,6 +2207,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1866,6 +2226,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1882,6 +2245,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1898,6 +2264,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1914,6 +2283,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1930,6 +2302,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1946,6 +2321,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1962,6 +2340,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1978,6 +2359,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -1994,6 +2378,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2010,6 +2397,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2025,6 +2415,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2040,6 +2433,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2055,6 +2451,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2070,6 +2469,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2085,6 +2487,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco",
+  "series_id": "island_wide:ilheu-branco:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2100,6 +2505,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2115,6 +2523,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2130,6 +2541,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2145,6 +2559,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2160,6 +2577,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Raso",
+  "series_id": "island_wide:ilheu-raso:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2176,6 +2596,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2192,6 +2615,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2208,6 +2634,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2224,6 +2653,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2240,6 +2672,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2256,6 +2691,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2272,6 +2710,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2288,6 +2729,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2304,6 +2748,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2320,6 +2767,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2336,6 +2786,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2352,6 +2805,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2368,6 +2824,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2384,6 +2843,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2400,6 +2862,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Boavista",
+  "series_id": "island_wide:boa-vista:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2416,6 +2881,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2432,6 +2900,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2448,6 +2919,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2464,6 +2938,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2480,6 +2957,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2496,6 +2976,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2512,6 +2995,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2528,6 +3014,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2544,6 +3033,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2560,6 +3052,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2576,6 +3071,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2592,6 +3090,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2608,6 +3109,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2624,6 +3128,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2640,6 +3147,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2656,6 +3166,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Fungos",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:endemic_species_count:species:-:fungos",
   "measurement_remarks": "group: Fungos",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2672,6 +3185,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Líquenes",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:endemic_species_count:species:-:liquenes",
   "measurement_remarks": "group: Líquenes",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2688,6 +3204,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Plantas",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:endemic_species_count:species:-:plantas",
   "measurement_remarks": "group: Plantas",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2704,6 +3223,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Animais",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:endemic_species_count:species:-:animais",
   "measurement_remarks": "group: Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2720,6 +3242,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "Total",
   "is_total": true,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:endemic_species_count:species:-:total",
   "measurement_remarks": "group: Total; total of Fungos, Líquenes, Plantas, Animais",
   "source_section": "Tabela 1.2-4 – Espécies terrestres endémicas, por ilha (Tabela 1.2-4)",
   "license": "attribution required (not stated)"
@@ -2735,6 +3260,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 1.37% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2750,6 +3278,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Vicente",
+  "series_id": "island_wide:sao-vicente:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2765,6 +3296,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 6.64% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2780,6 +3314,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "S. Nicolau",
+  "series_id": "island_wide:sao-nicolau:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2795,6 +3332,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 3.68% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2810,6 +3350,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2825,6 +3368,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 17.79% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2840,6 +3386,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Fogo",
+  "series_id": "island_wide:fogo:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2855,6 +3404,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 0% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2870,6 +3422,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Brava",
+  "series_id": "island_wide:brava:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2884,6 +3439,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 18.19% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2898,6 +3456,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas; 5.66% of the marine surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2913,6 +3474,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 25.38% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2928,6 +3492,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santo Antão",
+  "series_id": "island_wide:santo-antao:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2943,6 +3510,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 100% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2958,6 +3528,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santa Luzia",
+  "series_id": "island_wide:santa-luzia:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2972,6 +3545,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco e Raso",
+  "series_id": "island_wide:ilheu-branco-e-raso:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 100% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -2986,6 +3562,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Ilhéu Branco e Raso",
+  "series_id": "island_wide:ilheu-branco-e-raso:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -3001,6 +3580,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 17.72% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -3016,6 +3598,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -3031,6 +3616,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boa Vista",
+  "series_id": "island_wide:boa-vista:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 37.29% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -3046,6 +3634,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boa Vista",
+  "series_id": "island_wide:boa-vista:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -3061,6 +3652,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:protected_area_extent:km2:-:terrestrial",
   "measurement_remarks": "terrestrial protected areas; 28.24% of the terrestrial surface",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -3076,6 +3670,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km2",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:protected_area_extent:km2:-:marine",
   "measurement_remarks": "marine protected areas",
   "source_section": "Tabela 1.2-5 – Superfície e proporção das áreas protegidas, por ilha (Tabela 1.2-5)",
   "license": "attribution required (not stated)"
@@ -3090,6 +3687,9 @@
   "value_qualifier": "approximate",
   "measurement_unit": "species",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:species_count:species:-:-",
   "measurement_remarks": "\"cerca de 6.332 espécies\" described for Cabo Verde, of which 53,4% recorded on land and 46,6% in the sea; figure attributed to the INIDA biodiversity database report (INIDA, 2018)",
   "source_section": "Sumário Executivo, Biodiversidade",
   "license": "attribution required (not stated)"
@@ -3106,6 +3706,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "marinha",
   "is_total": false,
+  "spatial_scope": "marine",
+  "coverage": "Cabo Verde, Zona Económica Exclusiva",
+  "series_id": "marine:cabo-verde-zona-economica-exclusiva:species_count:species:-:marinha",
   "measurement_remarks": "\"mais de 2.900 espécies marinhas\" listed in the EEZ from data compiled up to 2019, across marine flora and fauna",
   "source_section": "Sumário Executivo, Biodiversidade",
   "license": "attribution required (not stated)"
@@ -3120,6 +3723,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "species",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_species_count:species:-:-",
   "measurement_remarks": "terrestrial biodiversity list held 587 national endemisms up to 2015, of which 231 (43%) are exclusive to Santiago",
   "source_section": "Sumário Executivo, Biodiversidade",
   "license": "attribution required (not stated)"
@@ -3135,6 +3741,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "species",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Santiago",
+  "series_id": "island_wide:santiago:endemic_species_count:species:-:-",
   "measurement_remarks": "endemisms exclusive to Santiago; 43% of the 587 national endemisms counted up to 2015",
   "source_section": "Sumário Executivo, Biodiversidade",
   "license": "attribution required (not stated)"
@@ -3149,6 +3758,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "genera",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:endemic_genus_count:genera:-:-",
   "measurement_remarks": "21 endemic genera described: one phanerogam (Tornabenea), one lichen (Gorgadesia mira Tav) and 19 arthropods",
   "source_section": "Sumário Executivo, Biodiversidade",
   "license": "attribution required (not stated)"
@@ -3164,6 +3776,9 @@
   "measurement_unit": "percent",
   "taxonomic_group": "terrestre",
   "is_total": false,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:proportion_threatened:percent:-:terrestre",
   "measurement_remarks": "\"aproximadamente 20%\" of terrestrial species are on the red list, classified as threatened or extinct; assessment attributed to Leyens & Lobin (1996)",
   "source_section": "Sumário Executivo, Biodiversidade",
   "license": "attribution required (not stated)"
@@ -3179,6 +3794,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "flora introduzida",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "forested areas of Santiago and Fogo",
+  "series_id": "site:forested-areas-of-santiago-and-fogo:species_count:species:-:flora-introduzida",
   "measurement_remarks": "preliminary data: \"cerca de 203 espécies de flora introduzidas\" in the forested areas of Santiago and Fogo (Gomes et al., 2019)",
   "source_section": "Sumário Executivo, Áreas Protegidas",
   "license": "attribution required (not stated)"
@@ -3194,6 +3812,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "flora nativa",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "forested areas of Santiago and Fogo",
+  "series_id": "site:forested-areas-of-santiago-and-fogo:species_count:species:-:flora-nativa",
   "measurement_remarks": "preliminary data: 140 native flora species in the forested areas of Santiago and Fogo (Gomes et al., 2019)",
   "source_section": "Sumário Executivo, Áreas Protegidas",
   "license": "attribution required (not stated)"
@@ -3209,6 +3830,9 @@
   "measurement_unit": "species",
   "taxonomic_group": "flora endémica",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "forested areas of Santiago and Fogo",
+  "series_id": "site:forested-areas-of-santiago-and-fogo:endemic_species_count:species:-:flora-endemica",
   "measurement_remarks": "preliminary data: 71 Cabo Verde endemic flora species in the forested areas of Santiago and Fogo, said to be over 71% of the endemic angiosperm richness (Gomes et al., 2019)",
   "source_section": "Sumário Executivo, Áreas Protegidas",
   "license": "attribution required (not stated)"
@@ -3223,6 +3847,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:nest_count:nests:-:-",
   "measurement_remarks": "national total for the 2023 season, attributed to the TAOLA+ coordinator Leno dos Passos. Counts the whole archipelago, so it is not comparable with the Turtle Foundation series, which covers only the beaches that organisation monitors",
   "source_section": "Expresso das Ilhas / Lusa, 17 April 2024",
   "license": "attribution required (not stated)"
@@ -3237,6 +3864,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": true,
+  "spatial_scope": "national",
+  "coverage": "Cabo Verde",
+  "series_id": "national:cabo-verde:nest_count:nests:-:-",
   "measurement_remarks": "national total for the 2022 season, given as the comparison for 2023 (an increase of 60 882 nests)",
   "source_section": "Expresso das Ilhas / Lusa, 17 April 2024",
   "license": "attribution required (not stated)"
@@ -3252,6 +3882,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Boa Vista",
+  "series_id": "island_wide:boa-vista:nest_count:nests:-:-",
   "measurement_remarks": "island total for the 2023 season, island-wide rather than per monitored beach",
   "source_section": "Expresso das Ilhas / Lusa, 17 April 2024",
   "license": "attribution required (not stated)"
@@ -3267,6 +3900,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Sal",
+  "series_id": "island_wide:sal:nest_count:nests:-:-",
   "measurement_remarks": "island total for the 2023 season",
   "source_section": "Expresso das Ilhas / Lusa, 17 April 2024",
   "license": "attribution required (not stated)"
@@ -3282,6 +3918,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "Maio",
+  "series_id": "island_wide:maio:nest_count:nests:-:-",
   "measurement_remarks": "island total for the 2023 season. The article states these three islands hold 95% of national nesting, but the three figures sum to 116 478, which is 90% of the 129 370 national total; both figures are kept as printed",
   "source_section": "Expresso das Ilhas / Lusa, 17 April 2024",
   "license": "attribution required (not stated)"
@@ -3299,6 +3938,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3316,6 +3958,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3333,6 +3978,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3350,6 +3998,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3367,6 +4018,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3384,6 +4038,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3401,6 +4058,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3418,6 +4078,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3435,6 +4098,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3452,6 +4118,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3469,6 +4138,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3486,6 +4158,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%. The report's body text gives 28 566 for 2020 against 28 558 on its own chart; the chart value is used",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3503,6 +4178,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "series read from the chart on p.20, which is the revised series: the caption states the 2021 figure was raised by 779 nests against the 2021 annual report after data were updated. Varandinha is included here with a share of around 12%",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3520,6 +4198,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "the season this report covers. Excludes the 739 nests and 10 beach km of the second community-based project (Varandinha and Santa Mónica), which became independent and is left out of these statistics",
   "source_section": "Data collection and research, chart p.20 (nesting seasons 2009-2022)",
   "license": "facts from report; attribution required"
@@ -3537,6 +4218,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3554,6 +4238,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3571,6 +4258,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3588,6 +4278,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3605,6 +4298,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3622,6 +4318,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3639,6 +4338,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3656,6 +4358,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3673,6 +4378,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3690,6 +4398,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3707,6 +4418,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3724,6 +4438,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3741,6 +4458,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3758,6 +4478,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3775,6 +4498,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3792,6 +4518,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "reported cases of poached loggerhead turtles on the beaches of Boa Vista, island-wide. Read from the chart on p.19",
   "source_section": "Direct protection measures, chart p.19 (nesting seasons 2007-2022)",
   "license": "facts from report; attribution required"
@@ -3809,6 +4538,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "turtles",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches patrolled by Turtle Foundation",
+  "series_id": "monitored_beaches:boa-vista:poaching_cases:turtles:caretta-caretta:-",
   "measurement_remarks": "the single case on Turtle Foundation's own patrolled beaches, in August on Cruz do Morto; the island-wide figure for 2022 is 10",
   "source_section": "Direct protection measures",
   "license": "facts from report; attribution required"
@@ -3826,6 +4558,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "beaches monitored by Fundação Tartaruga and community-based projects",
+  "series_id": "monitored_beaches:boa-vista:beach_length_monitored:km:caretta-caretta:-",
   "measurement_remarks": "30 km patrolled at the start of the 2022 season (50 nests counted on it by end of June)",
   "source_section": "Direct protection measures",
   "license": "facts from report; attribution required"
@@ -3843,6 +4578,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "about twice 2022",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -3860,6 +4598,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:beach_length_monitored:km:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -3876,6 +4617,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:individuals_tagged_new:individuals:caretta-caretta:-",
   "measurement_remarks": "likely ~half of nesting individuals",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -3893,6 +4637,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:individuals_recaptured:individuals:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -3909,6 +4656,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:nests_relocated_to_hatchery:nests:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -3925,6 +4675,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "eggs",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:eggs_relocated_to_hatchery:eggs:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -3941,6 +4694,9 @@
   "value_qualifier": "approximate",
   "measurement_unit": "%",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:hatching_success:-:caretta-caretta:-",
   "measurement_remarks": "approx.; >16000 hatchlings released",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -3959,6 +4715,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "protected_area",
+  "coverage": "Boa Esperança hatchery",
+  "series_id": "protected_area:pa-reserva-natural-boa-esperanca:nests_relocated_to_hatchery:nests:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -3976,6 +4735,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "eggs",
   "is_total": false,
+  "spatial_scope": "protected_area",
+  "coverage": "Boa Esperança hatchery",
+  "series_id": "protected_area:pa-reserva-natural-boa-esperanca:eggs_relocated_to_hatchery:eggs:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -3993,6 +4755,9 @@
   "value_qualifier": "approximate",
   "measurement_unit": "%",
   "is_total": false,
+  "spatial_scope": "protected_area",
+  "coverage": "Boa Esperança hatchery",
+  "series_id": "protected_area:pa-reserva-natural-boa-esperanca:hatching_success:-:caretta-caretta:-",
   "measurement_remarks": "approx.; possibly due to plastic in sand",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4010,6 +4775,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "cases",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:poaching_cases:cases:caretta-caretta:-",
   "measurement_remarks": "island-wide; 2 on monitored beaches",
   "source_section": "Projects Boa Vista > Protection measures on nesting beaches",
   "license": "facts from report; attribution required"
@@ -4027,6 +4795,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:individuals_rescued:individuals:caretta-caretta:-",
   "measurement_remarks": "lost females returned to sea",
   "source_section": "Projects Boa Vista > Protection measures on nesting beaches",
   "license": "facts from report; attribution required"
@@ -4044,6 +4815,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "~15 km of beach",
+  "series_id": "monitored_beaches:boa-vista:carcasses_removed:individuals:caretta-caretta:-",
   "measurement_remarks": "skeletons documented by end of 2023",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4059,6 +4833,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "t",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "nesting beaches",
+  "series_id": "monitored_beaches:boa-vista:marine_litter_removed:t:-:-",
   "source_section": "Projects Boa Vista > Nature conservation",
   "license": "facts from report; attribution required"
  },
@@ -4075,6 +4852,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "season ran until mid-November",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4092,6 +4872,9 @@
   "value_qualifier": "approximate",
   "measurement_unit": "km",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:beach_length_monitored:km:caretta-caretta:-",
   "measurement_remarks": "approx.",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4109,6 +4892,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:nests_relocated_to_hatchery:nests:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -4125,6 +4911,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "eggs",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:eggs_relocated_to_hatchery:eggs:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -4141,6 +4930,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:hatchlings_released:individuals:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -4157,6 +4949,9 @@
   "value_qualifier": "approximate",
   "measurement_unit": "%",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:hatching_success:-:caretta-caretta:-",
   "measurement_remarks": "approx.",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4174,6 +4969,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "cases",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:poaching_cases:cases:caretta-caretta:-",
   "measurement_remarks": "6 animals killed",
   "source_section": "Projects Boa Vista > Protection measures on nesting beaches",
   "license": "facts from report; attribution required"
@@ -4191,6 +4989,9 @@
   "value_qualifier": "less_than",
   "measurement_unit": "%",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:poaching_mortality_rate:-:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Protection measures on nesting beaches",
   "license": "facts from report; attribution required"
  },
@@ -4207,6 +5008,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:individuals_rescued:individuals:caretta-caretta:-",
   "measurement_remarks": "lost or stranded females",
   "source_section": "Projects Boa Vista > Protection measures on nesting beaches",
   "license": "facts from report; attribution required"
@@ -4224,6 +5028,9 @@
   "value_qualifier": "at_least",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "~70 km of beach",
+  "series_id": "monitored_beaches:boa-vista:carcasses_removed:individuals:caretta-caretta:-",
   "measurement_remarks": "over 1000; Apr 2023 to end 2024",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4239,6 +5046,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "t",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "nesting beaches",
+  "series_id": "monitored_beaches:boa-vista:marine_litter_removed:t:-:-",
   "measurement_remarks": "3.4 km of beach",
   "source_section": "Projects Boa Vista > Nature conservation",
   "license": "facts from report; attribution required"
@@ -4254,6 +5064,9 @@
   "value_qualifier": "approximate",
   "measurement_unit": "people",
   "is_total": false,
+  "spatial_scope": "island_wide",
+  "coverage": "whole island",
+  "series_id": "island_wide:boa-vista:visitor_count:people:-:-",
   "measurement_remarks": "estimate",
   "source_section": "Projects Boa Vista > Nature conservation",
   "license": "facts from report; attribution required"
@@ -4271,6 +5084,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:caretta-caretta:-",
   "measurement_remarks": "9565 total nests of which 2 were green turtle",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4288,6 +5104,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:nest_count:nests:chelonia-mydas:-",
   "measurement_remarks": "rare but regular occurrence",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4305,6 +5124,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "km",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:beach_length_monitored:km:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -4321,6 +5143,9 @@
   "value_qualifier": "approximate",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:nesting_female_count:individuals:caretta-caretta:-",
   "measurement_remarks": "estimate from avg 5 clutches per female",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4338,6 +5163,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:individuals_tagged_new:individuals:caretta-caretta:-",
   "measurement_remarks": "69.1% of tagged turtles",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4355,6 +5183,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:individuals_recaptured:individuals:caretta-caretta:-",
   "measurement_remarks": "tagged in previous years",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4372,6 +5203,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "nests",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:nests_relocated_to_hatchery:nests:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -4388,6 +5222,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "eggs",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:eggs_relocated_to_hatchery:eggs:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -4404,6 +5241,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:hatchlings_released:individuals:caretta-caretta:-",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
  },
@@ -4420,6 +5260,9 @@
   "value_qualifier": "approximate",
   "measurement_unit": "%",
   "is_total": false,
+  "spatial_scope": "site",
+  "coverage": "Ponta Pesqueira hatchery (near Lacação)",
+  "series_id": "site:boa-vista:hatching_success:-:caretta-caretta:-",
   "measurement_remarks": "approx.",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4437,6 +5280,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "cases",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:poaching_cases:cases:caretta-caretta:-",
   "measurement_remarks": "2 on Lacacao beach",
   "source_section": "Projects Boa Vista > Protection measures on nesting beaches",
   "license": "facts from report; attribution required"
@@ -4455,6 +5301,9 @@
   "value_qualifier": "range",
   "measurement_unit": "%",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:poaching_mortality_rate:-:caretta-caretta:-",
   "measurement_remarks": "stable range in recent years",
   "source_section": "Projects Boa Vista > Protection measures on nesting beaches",
   "license": "facts from report; attribution required"
@@ -4472,6 +5321,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "individuals",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:individuals_rescued:individuals:caretta-caretta:-",
   "measurement_remarks": "~2.5% of nesting females recorded",
   "source_section": "Projects Boa Vista > Protection measures on nesting beaches",
   "license": "facts from report; attribution required"
@@ -4489,6 +5341,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "%",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "monitored nesting beaches (5 camps + Bofareira)",
+  "series_id": "monitored_beaches:boa-vista:proportion_injured:-:caretta-caretta:-",
   "measurement_remarks": "health monitoring from Sep 2025; mostly carapace then hind flippers",
   "source_section": "Projects Boa Vista > Data collection and research",
   "license": "facts from report; attribution required"
@@ -4504,6 +5359,9 @@
   "value_qualifier": "exact",
   "measurement_unit": "t",
   "is_total": false,
+  "spatial_scope": "monitored_beaches",
+  "coverage": "nesting beaches",
+  "series_id": "monitored_beaches:boa-vista:marine_litter_removed:t:-:-",
   "measurement_remarks": "11 clean-ups; 5 km of beach; 219 volunteers",
   "source_section": "Projects Boa Vista > Nature conservation",
   "license": "facts from report; attribution required"

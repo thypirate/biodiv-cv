@@ -348,6 +348,33 @@ class Measurement(Linked):
     is_total: bool = Field(
         False, description="A total the source prints over other rows — never sum it with them"
     )
+    spatial_scope: Literal[
+        "national",
+        "island_wide",
+        "protected_area",
+        "monitored_beaches",
+        "site",
+        "marine",
+    ] | None = Field(
+        None,
+        description=(
+            "What area the figure covers. Figures with different scopes are "
+            "kept apart and never combined."
+        ),
+    )
+    coverage: str | None = Field(
+        None, description="The area or population covered, as the source describes it"
+    )
+    survey_method: str | None = Field(
+        None, description="How the figure was collected, when the source states it"
+    )
+    series_id: str | None = Field(
+        None,
+        description=(
+            "Comparable series key. Figures with different series_id are never "
+            "combined, even when they share a type and place."
+        ),
+    )
     measurement_remarks: str | None = None
     source_section: str | None = None
     license: str | None = None
@@ -392,3 +419,125 @@ class ChecklistTaxon(Linked):
     inat_taxon_id: int | None = None
     source_section: str | None = None
     source_page: int | None = None
+
+
+# --- analytics --------------------------------------------------------------
+
+
+class TimeSeriesPoint(BaseModel):
+    measurement_id: str
+    period: str
+    value: float | None = None
+    value_min: float | None = None
+    value_max: float | None = None
+    value_qualifier: str = "exact"
+    dataset_id: str
+    is_total: bool = False
+
+
+class TimeSeries(BaseModel):
+    series_id: str
+    dataset_ids: list[str] = Field(default_factory=list)
+    island_id: str | None = None
+    location_id: str | None = None
+    location_label: str | None = None
+    species: str | None = None
+    measurement_type: str
+    measurement_unit: str | None = None
+    taxonomic_group: str | None = None
+    spatial_scope: str | None = None
+    coverage: str | None = None
+    survey_method: str | None = None
+    points: list[TimeSeriesPoint]
+
+
+class TimeSeriesResponse(BaseModel):
+    series: list[TimeSeries]
+    sources: list[str] = Field(default_factory=list)
+    retrieved_at: str | None = None
+
+
+class IslandRichness(BaseModel):
+    island_id: str
+    island: str
+    period: str
+    species_count: float | None = None
+    endemic_species_count: float | None = None
+    datasets: list[str] = Field(default_factory=list)
+
+
+class SpeciesRichnessReport(BaseModel):
+    results: list[IslandRichness]
+    sources: list[str] = Field(default_factory=list)
+    retrieved_at: str | None = None
+
+
+class IslandEndemism(BaseModel):
+    island_id: str
+    island: str
+    period: str
+    species_count: float | None = None
+    endemic_species_count: float | None = None
+    endemic_percent: float | None = None
+    datasets: list[str] = Field(default_factory=list)
+
+
+class NationalEndemism(BaseModel):
+    dataset_id: str
+    period: str
+    species_count: float | None = None
+    endemic_species_count: float | None = None
+
+
+class EndemismReport(BaseModel):
+    results: list[IslandEndemism]
+    national: list[NationalEndemism]
+    sources: list[str] = Field(default_factory=list)
+    retrieved_at: str | None = None
+
+
+class ConservationCategory(BaseModel):
+    status: str
+    labels: list[str] = Field(default_factory=list)
+    count: int
+    endemic: int = 0
+
+
+class ConservationIndicator(BaseModel):
+    measurement_id: str
+    dataset_id: str
+    indicator: str
+    value: float | None = None
+    value_min: float | None = None
+    value_max: float | None = None
+    value_qualifier: str = "exact"
+    unit: str | None = None
+    period: str | None = None
+    coverage: str | None = None
+    spatial_scope: str | None = None
+    taxonomic_group: str | None = None
+
+
+class ConservationReport(BaseModel):
+    by_status: list[ConservationCategory]
+    indicators: list[ConservationIndicator]
+    sources: list[str] = Field(default_factory=list)
+    retrieved_at: str | None = None
+
+
+class SeasonRange(BaseModel):
+    island_id: str | None = None
+    island: str | None = None
+    period: str
+    start_month: int
+    end_month: int
+    months: list[int]
+    species: list[str] = Field(default_factory=list)
+    measurement_types: list[str] = Field(default_factory=list)
+    datasets: list[str] = Field(default_factory=list)
+
+
+class SeasonalityReport(BaseModel):
+    seasons: list[SeasonRange]
+    sources: list[str] = Field(default_factory=list)
+    retrieved_at: str | None = None

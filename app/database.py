@@ -249,6 +249,13 @@ async def measurement_page(
     return total, rows, sources
 
 
+async def all_measurements(connection: aiosqlite.Connection) -> list[dict]:
+    """Every bundled measurement, for the analytics aggregates."""
+    return await _payloads(
+        connection, "SELECT payload FROM local_measurements ORDER BY rowid"
+    )
+
+
 async def measurement_types(connection: aiosqlite.Connection) -> list[dict]:
     """Counts per measurement type, with the units and datasets each one uses."""
     async with connection.execute(

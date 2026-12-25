@@ -126,6 +126,11 @@ Copy `.env.example` to `.env` to change settings. Every variable is prefixed
 | `GET /v1/measurements`                 | Figures from national statistics and monitoring reports — filter by island, species, type, year           |
 | `GET /v1/measurements/types`           | The measurement vocabulary in use, with counts, units and datasets                                        |
 | `GET /v1/measurements/{id}`            | One measurement, with its provenance                                                                      |
+| `GET /v1/analytics/timeseries`         | Comparable measurement series over time — filter by island, species, type, `from`, `to`                    |
+| `GET /v1/analytics/species-richness`   | Species and endemic species totals by island                                                              |
+| `GET /v1/analytics/endemism`           | Endemic species share by island, plus national figures kept apart by dataset                              |
+| `GET /v1/analytics/conservation`       | National threat categories as printed, with conservation indicators                                       |
+| `GET /v1/analytics/seasonality`        | Months covered by each reported monitoring season                                                         |
 
 Species and occurrence responses carry hypermedia `_links` — see
 [Hypermedia (HATEOAS)](#hypermedia-hateoas).

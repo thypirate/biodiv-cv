@@ -36,6 +36,7 @@ import csv
 import itertools
 import re
 import sys
+import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -112,8 +113,32 @@ FIELDS = [
     "measurement_remarks",
     "source_section",
     "license",
+    "spatial_scope",
+    "coverage",
+    "survey_method",
+    "series_id",
 ]
 LICENSE = "attribution required (not stated)"
+
+
+def _slug(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value or "")
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", "-", text.casefold()).strip("-") or "-"
+
+
+def _scope(label: str) -> str:
+    return "national" if label == "Cabo Verde" else "island_wide"
+
+
+def _place(label: str, island_id: str) -> str:
+    return island_id or _slug(label)
+
+
+def _series_id(
+    scope: str, place: str, measurement_type: str, group: str, unit: str = "species"
+) -> str:
+    return f"{scope}:{place}:{measurement_type}:{unit}:-:{_slug(group)}"
 
 
 def _number(text: str) -> float:
@@ -266,6 +291,10 @@ def _by_group(pdf, caption: str, years: list[str], measurement_type: str, table:
                     "event_date": year,
                     "island_id": "",
                     "location_label": "Cabo Verde",
+                    "spatial_scope": "national",
+                    "coverage": "Cabo Verde",
+                    "survey_method": "",
+                    "series_id": _series_id("national", "cabo-verde", measurement_type, group),
                     "measurement_type": measurement_type,
                     "measurement_value": f"{columns[year][label]:g}",
                     "measurement_unit": "species",
@@ -290,11 +319,18 @@ def _by_island(pdf, caption: str, year: str, measurement_type: str, table: str) 
 
     for label, numbers in _rows(lines, ISLANDS, len(group_columns), totals_agree):
         for group, value in zip(group_columns, numbers):
+            island_id = ISLANDS[label]
+            scope = _scope(label)
+            place = _place(label, island_id)
             rows.append(
                 {
                     "event_date": year,
-                    "island_id": ISLANDS[label],
+                    "island_id": island_id,
                     "location_label": label,
+                    "spatial_scope": scope,
+                    "coverage": label,
+                    "survey_method": "",
+                    "series_id": _series_id(scope, place, measurement_type, group),
                     "measurement_type": measurement_type,
                     "measurement_value": f"{value:g}",
                     "measurement_unit": "species",
@@ -327,11 +363,20 @@ def _protected_areas(pdf, caption: str, table: str) -> list[dict]:
             ("terrestrial", numbers[0], numbers[1]),
             ("marine", numbers[2], numbers[3]),
         ):
+            island_id = ISLANDS[label]
+            scope = _scope(label)
+            place = _place(label, island_id)
             rows.append(
                 {
                     "event_date": "2015",
-                    "island_id": ISLANDS[label],
+                    "island_id": island_id,
                     "location_label": label,
+                    "spatial_scope": scope,
+                    "coverage": label,
+                    "survey_method": "",
+                    "series_id": _series_id(
+                        scope, place, "protected_area_extent", realm, unit="km2"
+                    ),
                     "measurement_type": "protected_area_extent",
                     "measurement_value": f"{value:g}",
                     "measurement_unit": "km2",

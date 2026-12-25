@@ -305,6 +305,7 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
 
     measurements: list[Measurement] = []
     seen_measurements: set[str] = set()
+    series_signatures: dict[str, tuple] = {}
     for path in sorted(SRC.glob("*/measurements.csv")):
         for row in _read(path, "measurement", problems):
             row["is_total"] = row.get("is_total") or False
@@ -314,6 +315,21 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
             if measurement.measurement_id in seen_measurements:
                 problems.append(f"{path.name}: duplicate measurement_id {measurement.measurement_id}")
             seen_measurements.add(measurement.measurement_id)
+            if measurement.series_id:
+                signature = (
+                    measurement.spatial_scope,
+                    measurement.survey_method,
+                    measurement.scientific_name,
+                    measurement.measurement_type,
+                    measurement.measurement_unit,
+                )
+                previous = series_signatures.setdefault(measurement.series_id, signature)
+                if previous != signature:
+                    problems.append(
+                        f"{path.name}: {measurement.measurement_id} reuses series_id "
+                        f"{measurement.series_id!r} with a different scope, method, "
+                        "species, type or unit"
+                    )
             if not measurement.event_date:
                 problems.append(
                     f"{path.name}: {measurement.measurement_id} has no period"

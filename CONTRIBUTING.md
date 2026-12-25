@@ -65,7 +65,12 @@ Use UTF-8 CSV with a header row.
   `measurement_type` from `data-src/local/measurement_types.txt`; the build
   fails on a new one, so add the type there in the same pull request. Use
   `is_total=yes` for a group total the source prints beside its parts. Never
-  sum a report's own totals with its parts.
+  sum a report's own totals with its parts. Set `spatial_scope` to one of
+  `national`, `island_wide`, `protected_area`, `monitored_beaches`, `site` or
+  `marine`, set `coverage` to the area the source describes, and set
+  `series_id` to group only comparable figures. Leave `survey_method` blank
+  unless the source states it. The build rejects a `series_id` that mixes
+  scopes, methods, species, types or units.
 - **`corrections.csv`**: hand fixes for a file that a script rewrites. Key
   each row by `source_page` and `scientific_name`, with a `note`.
 

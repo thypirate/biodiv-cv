@@ -74,6 +74,20 @@ def test_place_ids_match_the_reference_data(measurements, taxa):
             assert island in island_ids
 
 
+def test_measurements_state_scope_and_series(measurements):
+    assert all(measurement.spatial_scope for measurement in measurements)
+    assert all(measurement.series_id for measurement in measurements)
+    scopes = {measurement.spatial_scope for measurement in measurements}
+    assert {
+        "national",
+        "island_wide",
+        "monitored_beaches",
+        "protected_area",
+        "site",
+        "marine",
+    } <= scopes
+
+
 def test_measurement_ids_are_unique(measurements):
     ids = [measurement.measurement_id for measurement in measurements]
     assert len(ids) == len(set(ids))
@@ -310,6 +324,29 @@ def test_build_requires_a_citation_for_public_datasets(tmp_path, monkeypatch, ca
 
     error = capsys.readouterr().err
     assert "citation" in error
+
+
+def test_build_rejects_a_series_mixing_scopes(tmp_path, monkeypatch, capsys):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,Citation",
+        measurement_csv=(
+            "measurement_id,dataset_id,event_date,measurement_type,measurement_value,"
+            "spatial_scope,series_id\n"
+            "m1,example,2024,nest_count,10,island_wide,s1\n"
+            "m2,example,2025,nest_count,12,monitored_beaches,s1\n"
+        ),
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "s1" in error
+    assert "series_id" in error
 
 
 def test_build_rejects_beach_location_for_sensitive_species(

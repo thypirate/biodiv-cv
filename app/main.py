@@ -17,7 +17,16 @@ from app import clients, database
 from app.config import settings
 from app.rate_limiter import limiter
 from app.redis_db import close_redis, init_redis
-from app.routers import beaches, checklist, measurements, meta, occurrences, protected_areas, species
+from app.routers import (
+    analytics,
+    beaches,
+    checklist,
+    measurements,
+    meta,
+    occurrences,
+    protected_areas,
+    species,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 
@@ -81,6 +90,7 @@ app.include_router(protected_areas.router)
 app.include_router(beaches.router)
 app.include_router(measurements.router)
 app.include_router(checklist.router)
+app.include_router(analytics.router)
 
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
