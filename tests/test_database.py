@@ -1,10 +1,11 @@
 import asyncio
+import json
 import sqlite3
 
 import pytest
 from redis.exceptions import ConnectionError
 
-from app import redis_db
+from app import database, redis_db
 from app.database import open_database
 
 
@@ -18,6 +19,50 @@ def test_runtime_sqlite_connection_is_read_only():
             await connection.close()
 
     asyncio.run(check())
+
+
+def test_checklist_search_matches_a_kriolu_name(tmp_path):
+    """No bundled dataset has a Kriolu name yet, so use a small test database."""
+    path = tmp_path / "seed.sqlite3"
+    connection = sqlite3.connect(path)
+    connection.execute(
+        "CREATE TABLE local_taxa (payload TEXT, dataset_id TEXT, verbatim_name TEXT, "
+        "scientific_name TEXT, accepted_name TEXT, family TEXT, vernacular_pt TEXT, "
+        "vernacular_kea TEXT, islands TEXT, endemism TEXT, national_status TEXT, "
+        "kingdom TEXT, source_section TEXT)"
+    )
+    payload = {"scientific_name": "Passer iagoensis", "vernacular_kea": "Pardal"}
+    connection.execute(
+        "INSERT INTO local_taxa (payload, dataset_id, verbatim_name, scientific_name, "
+        "vernacular_kea) VALUES (?, ?, ?, ?, ?)",
+        (json.dumps(payload), "test", "Passer iagoensis", "Passer iagoensis", "Pardal"),
+    )
+    connection.execute("PRAGMA user_version = 1")
+    connection.commit()
+    connection.close()
+
+    async def check():
+        db = await open_database(path)
+        try:
+            total, rows, _ = await database.checklist_page(
+                db,
+                island=None,
+                endemic=None,
+                status=None,
+                dataset=None,
+                kingdom=None,
+                query="pardal",
+                limit=50,
+                offset=0,
+            )
+        finally:
+            await db.close()
+        return total, rows
+
+    total, rows = asyncio.run(check())
+
+    assert total == 1
+    assert rows[0]["vernacular_kea"] == "Pardal"
 
 
 def test_redis_is_required_outside_test_mode(monkeypatch):

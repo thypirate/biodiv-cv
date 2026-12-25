@@ -32,7 +32,8 @@ async def list_taxa(
     dataset: str | None = Query(None, description="Dataset id, see /v1/sources"),
     kingdom: str | None = Query(None, description="Animalia, Plantae or Fungi"),
     q: str | None = Query(
-        None, description="Search printed and accepted names, family, common name and section"
+        None,
+        description="Search printed and accepted names, family, Portuguese and Kriolu common names and section",
     ),
     limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
