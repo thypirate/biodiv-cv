@@ -240,7 +240,10 @@ def test_every_resolved_name_is_committed(taxa, measurements):
 
 
 def _write_seed_source(
-    root: Path, dataset_row: str, measurement_csv: str | None = None
+    root: Path,
+    dataset_row: str,
+    measurement_csv: str | None = None,
+    taxa_csv: str | None = None,
 ) -> None:
     (root / "measurement_types.txt").write_text("nest_count\n", encoding="utf-8")
     dataset_dir = root / "example"
@@ -252,6 +255,8 @@ def _write_seed_source(
     )
     if measurement_csv is not None:
         (dataset_dir / "measurements.csv").write_text(measurement_csv, encoding="utf-8")
+    if taxa_csv is not None:
+        (dataset_dir / "taxa.csv").write_text(taxa_csv, encoding="utf-8")
 
 
 def test_build_rejects_a_non_public_dataset(tmp_path, monkeypatch, capsys):
@@ -305,3 +310,31 @@ def test_build_requires_a_citation_for_public_datasets(tmp_path, monkeypatch, ca
 
     error = capsys.readouterr().err
     assert "citation" in error
+
+
+def test_build_rejects_beach_location_for_sensitive_species(
+    tmp_path, monkeypatch, capsys
+):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,Citation",
+        measurement_csv=(
+            "measurement_id,dataset_id,event_date,location_id,scientific_name,"
+            "measurement_type,measurement_value\n"
+            "m1,example,2024,beach-praia-da-bahia,Caretta caretta,nest_count,10\n"
+        ),
+        taxa_csv=(
+            "dataset_id,verbatim_name,scientific_name,national_status\n"
+            "example,Caretta caretta,Caretta caretta,VU\n"
+        ),
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "beach-praia-da-bahia" in error
+    assert "sensitive species" in error

@@ -65,6 +65,9 @@ APPROVED_FIELDS = {
     "measurements": set(Measurement.model_fields),
 }
 
+# National categories that mark a species as sensitive for location sharing.
+SENSITIVE_STATUSES = {"CR", "EN", "VU", "R"}
+
 GBIF_MATCH = "https://api.gbif.org/v1/species/match"
 INAT_TAXA = "https://api.inaturalist.org/v1/taxa"
 USER_AGENT = "cv-biodiv-open-data-api build-local-seed (+https://github.com/thypirate/biodiv-cv)"
@@ -221,15 +224,15 @@ def _blank_to_none(row: dict[str, str]) -> dict:
     return {key: (value if value != "" else None) for key, value in row.items()}
 
 
-def _read(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8") as handle:
-        return [_blank_to_none(row) for row in csv.DictReader(handle)]
-
-
-def _unapproved_columns(path: Path, allowed: set[str]) -> list[str]:
+def _read(path: Path, allowed: set[str], kind: str, problems: list[str]) -> list[dict]:
     with path.open(encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
-        return [name for name in reader.fieldnames or [] if name not in allowed]
+        for column in reader.fieldnames or []:
+            if column not in allowed:
+                problems.append(
+                    f"{path.name}: column {column!r} is not an approved {kind} field"
+                )
+        return [_blank_to_none(row) for row in reader]
 
 
 def _measurement_types() -> set[str]:
@@ -252,11 +255,7 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
 
     datasets: list[LocalDataset] = []
     for path in sorted(SRC.glob("*/datasets.csv")):
-        for column in _unapproved_columns(path, APPROVED_FIELDS["datasets"]):
-            problems.append(
-                f"{path.name}: column {column!r} is not an approved dataset field"
-            )
-        for row in _read(path):
+        for row in _read(path, APPROVED_FIELDS["datasets"], "dataset", problems):
             datasets.append(LocalDataset(**row))
     known_datasets = {dataset.dataset_id for dataset in datasets}
     if len(known_datasets) != len(datasets):
@@ -277,9 +276,7 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
     taxa: list[ChecklistTaxon] = []
     seen_taxa: set[tuple[str, str]] = set()
     for path in sorted(SRC.glob("*/taxa.csv")):
-        for column in _unapproved_columns(path, APPROVED_FIELDS["taxa"]):
-            problems.append(f"{path.name}: column {column!r} is not an approved taxa field")
-        for row in _read(path):
+        for row in _read(path, APPROVED_FIELDS["taxa"], "taxon", problems):
             row["islands"] = (row.get("islands") or "").split(";") if row.get("islands") else []
             row.pop("establishment_means_label", None)
             row.pop("endemism_label", None)
@@ -300,14 +297,16 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
                     problems.append(f"{path.name}: unknown island_id {island!r}")
             taxa.append(taxon)
 
+    sensitive_species = {
+        taxon.scientific_name
+        for taxon in taxa
+        if (taxon.national_status or "").upper() in SENSITIVE_STATUSES
+    }
+
     measurements: list[Measurement] = []
     seen_measurements: set[str] = set()
     for path in sorted(SRC.glob("*/measurements.csv")):
-        for column in _unapproved_columns(path, APPROVED_FIELDS["measurements"]):
-            problems.append(
-                f"{path.name}: column {column!r} is not an approved measurement field"
-            )
-        for row in _read(path):
+        for row in _read(path, APPROVED_FIELDS["measurements"], "measurement", problems):
             row["is_total"] = row.get("is_total") or False
             measurement = Measurement(**row)
             if measurement.dataset_id not in known_datasets:
@@ -341,6 +340,16 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
                 problems.append(
                     f"{path.name}: {measurement.measurement_id} has unknown location_id"
                     f" {measurement.location_id!r}"
+                )
+            if (
+                measurement.location_id
+                and measurement.location_id.startswith("beach-")
+                and measurement.scientific_name in sensitive_species
+            ):
+                problems.append(
+                    f"{path.name}: {measurement.measurement_id} uses beach location "
+                    f"{measurement.location_id} for sensitive species "
+                    f"{measurement.scientific_name}; use an island or a protected area"
                 )
             measurements.append(measurement)
 

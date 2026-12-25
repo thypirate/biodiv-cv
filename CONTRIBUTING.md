@@ -23,9 +23,11 @@ truth and are reviewed in the pull request. Do not edit the JSON in
   a GPS position. Do not add latitude, longitude or coordinate columns; the
   build rejects columns that are not approved fields. Never publish a precise
   location for a threatened species or a nesting site. Leave the field empty.
-- **Sensitive species.** Do not copy an obscured or generalised location as if
-  it were exact. Keep the geography at the island level when the source gives
-  only a count or a general area.
+- **Sensitive species.** A species with a sensitive national status (`CR`,
+  `EN`, `VU` or `R`) may not have a beach-level `location_id`; the build
+  rejects it. Use an island or a protected area instead. Do not copy an
+  obscured or generalised location as if it were exact. Keep the geography at
+  the island level when the source gives only a count or a general area.
 - **Minimum aggregation.** `measurements.csv` carries aggregates from reports
   and statistics, not individual records. Every row needs a period and a value
   or range; the build rejects a row without them. Do not add row-level
