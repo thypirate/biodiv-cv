@@ -79,6 +79,34 @@ def test_rate_limited_responses_are_counted(client):
     assert after["by_status"]["4xx"] >= before["by_status"]["4xx"] + 1
 
 
+def test_unhandled_exception_is_counted_as_5xx_and_reraised(client, monkeypatch):
+    from app import database
+
+    async def boom(_connection):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(database, "islands", boom)
+    before = _health(client)["monitoring"]
+
+    with pytest.raises(RuntimeError, match="boom"):
+        client.get("/v1/islands")
+
+    after = _health(client)["monitoring"]
+    assert after["by_status"]["5xx"] == before["by_status"]["5xx"] + 1
+    assert after["requests_total"] == before["requests_total"] + 1
+    assert after["error_rate"] == round(
+        after["by_status"]["5xx"] / after["requests_total"], 3
+    )
+
+
+def test_user_agent_states_the_release_version():
+    from app.config import settings
+
+    assert settings.user_agent.startswith(
+        f"cv-biodiv-open-data-api/{settings.version} "
+    )
+
+
 def test_upstream_http_failure_is_counted(client, monkeypatch):
     class FakeResponse:
         status_code = 503

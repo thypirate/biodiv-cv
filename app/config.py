@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     # HTTP behaviour
     http_timeout: float = 20.0
     http_retries: int = 2
-    user_agent: str = "cv-biodiv-open-data-api/0.1 (+https://github.com/)"
+    user_agent: str = "cv-biodiv-open-data-api/1.0.0 (+https://github.com/)"
 
     # How long a cached value counts as fresh and is served without asking the
     # upstream at all.

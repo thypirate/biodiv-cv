@@ -92,8 +92,17 @@ app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 @app.middleware("http")
 async def monitor_and_version(request: Request, call_next):
-    """Add the contract version header and count each non-health response."""
-    response = await call_next(request)
+    """Add the contract version header and count each non-health response.
+
+    An unhandled exception is counted as a 5xx before it is re-raised, so the
+    error rate includes failures that never become a normal response.
+    """
+    try:
+        response = await call_next(request)
+    except Exception:
+        if request.url.path != "/health":
+            monitoring.record_request(500)
+        raise
     response.headers["X-API-Version"] = settings.api_version
     if request.url.path != "/health":
         monitoring.record_request(response.status_code)
