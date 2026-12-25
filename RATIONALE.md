@@ -427,3 +427,48 @@ fields and that `total` counts the returned items.
 `test_protected_area_species_lists_linked_local_measurements` checks the area
 species route. `test_island_checklist_species_matches_whole_island_ids` checks
 whole-id island matching in the SQL query.
+
+## 13. Analytics series and indicators
+
+**Problem.** `/v1/measurements` returned a flat list. A client could not get a
+series over time or island indicators, and figures with different scopes could
+be summed by mistake: TAOLA+ counts the whole island, while the Turtle
+Foundation counts only its monitored beaches.
+
+**Change.**
+
+- `Measurement` now carries `spatial_scope` (`national`, `island_wide`,
+  `protected_area`, `monitored_beaches`, `site` or `marine`), `coverage`,
+  `survey_method` and `series_id`. All bundled measurement CSVs state these
+  fields, and the INE extractor writes them too. `survey_method` stays blank
+  because the bundled sources do not state a method.
+- The seed build rejects a `series_id` that mixes a different scope, method,
+  species, type or unit.
+- Five routes under `/v1/analytics` read the bundled SQLite data:
+  - `timeseries` filters by island, species, type, `from` and `to`, and groups
+    points by `series_id`, so scopes stay apart. Source totals are left out
+    unless `include_totals=true`.
+  - `species-richness` returns whole-island species and endemic totals.
+  - `endemism` returns island endemic counts, their share of the island total,
+    and national figures kept separate by dataset.
+  - `conservation` groups national list taxa by their printed category and
+    returns the bundled threat indicators.
+  - `seasonality` reads the months from reported date intervals such as
+    `2023-06/2023-10`. The sources publish no monthly counts, so the response
+    says the seasons are coverage, not counts per month.
+
+**Why it is safe.**
+
+- Series join only on equal `series_id`. A row with no `series_id` gets a key
+  built from its scope, place, type, unit, species and group, so it cannot
+  join another scope by accident.
+- Totals remain flagged and are excluded by default, as on `/v1/measurements`.
+- All routes read the bundled database only and set `retrieved_at` from the
+datasets they used. No new external calls were added.
+
+**Test.** `tests/test_analytics.py` checks each route: scope separation and
+period filters for `timeseries`, total exclusion, island richness,
+endemism shares and national series, conservation categories and indicator,
+and season months. `test_measurements_state_scope_and_series` checks the
+formal fields on every bundled row, and
+`test_build_rejects_a_series_mixing_scopes` checks the build guard.
