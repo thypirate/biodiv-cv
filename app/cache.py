@@ -69,24 +69,19 @@ def _retention(ttl: int | None) -> int | None:
     return ttl * settings.cache_fallback_factor
 
 
-async def _read(key: str, ttl: int) -> tuple[bool, Any] | None:
-    """`(is_fresh, value)` for a stored entry, or None if there is no usable one."""
+async def _read(key: str, ttl: int) -> tuple[bool, Any]:
+    """`(is_fresh, value)`; `(False, None)` when there is no usable entry."""
     cached = await get_cache(key)
     if not cached:
-        return None
+        return False, None
     try:
         entry = json.loads(cached)
         value, stored_at = entry["v"], entry["t"]
     except (json.JSONDecodeError, KeyError, TypeError):
-        return None  # written by an older version; refetch
+        return False, None  # written by an older version; refetch
     if stored_at is None:
-        return None
+        return False, None
     return time.time() - stored_at < ttl, value
-
-
-async def _store(key: str, payload: str, ttl: int | None) -> None:
-    if await set_cache(key, payload, _retention(ttl)):
-        _redis_stats["writes"] += 1
 
 
 def cached_redis(ttl: int = 300):
@@ -116,18 +111,18 @@ def cached_redis(ttl: int = 300):
         @wraps(func)
         async def wrapper(*args, **kwargs):
             key = _key(prefix, args, kwargs)
-            cached = await _read(key, ttl)
-            if cached and cached[0]:
+            fresh, value = await _read(key, ttl)
+            if fresh:
                 _redis_stats["hits"] += 1
-                return cached[1]
+                return value
 
             async with _key_lock(key):
                 # Another request may have refreshed the key while we waited.
-                cached = await _read(key, ttl)
-                if cached and cached[0]:
+                fresh, value = await _read(key, ttl)
+                if fresh:
                     _redis_stats["hits"] += 1
-                    return cached[1]
-                stale = cached[1] if cached else None
+                    return value
+                stale = value
 
                 try:
                     result = await func(*args, **kwargs)
@@ -140,7 +135,8 @@ def cached_redis(ttl: int = 300):
 
                 _redis_stats["fresh"] += 1
                 payload = json.dumps({"t": time.time(), "v": jsonable_encoder(result)})
-                await _store(key, payload, ttl)
+                if await set_cache(key, payload, _retention(ttl)):
+                    _redis_stats["writes"] += 1
                 return result
 
         return wrapper

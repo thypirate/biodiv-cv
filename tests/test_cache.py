@@ -98,11 +98,7 @@ def test_a_stale_entry_is_revalidated(fake_redis):
         return {"generation": len(calls)}
 
     run(lambda: fetch())
-    # Age the stored entry past its freshness window.
-    key, stored = next(iter(fake_redis.store.items()))
-    entry = json.loads(stored)
-    entry["t"] = time.time() - 3600
-    fake_redis.store[key] = json.dumps(entry)
+    age_stored_entry(fake_redis)
 
     assert run(lambda: fetch()) == {"generation": 2}
     assert len(calls) == 2
@@ -119,10 +115,7 @@ def test_a_stale_value_is_served_when_the_upstream_fails(fake_redis):
         return {"name": "gbif"}
 
     run(lambda: flaky())
-    key, stored = next(iter(fake_redis.store.items()))
-    entry = json.loads(stored)
-    entry["t"] = time.time() - 3600
-    fake_redis.store[key] = json.dumps(entry)
+    age_stored_entry(fake_redis)
 
     assert run(lambda: flaky()) == {"name": "gbif"}
     assert len(attempts) == 2, "it should try the upstream before falling back"
