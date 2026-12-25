@@ -15,7 +15,20 @@ from tests.test_normalizers import GBIF_OCCURRENCE, GBIF_SPECIES
 def test_health(client):
     body = client.get("/health").json()
     assert body["status"] == "ok"
-    assert "cache" in body
+    cache = body["cache"]
+    assert set(cache) == {
+        "enabled",
+        "hit_rate",
+        "hits",
+        "fresh",
+        "coalesced",
+        "writes",
+        "fallbacks",
+        "errors",
+    }
+    answered = cache["hits"] + cache["fresh"]
+    expected = round(cache["hits"] / answered, 3) if answered else None
+    assert cache["hit_rate"] == expected
 
 
 def test_islands(client):
@@ -365,10 +378,12 @@ def test_upstream_routes_have_strict_rate_limit(client, monkeypatch):
         return None
 
     monkeypatch.setattr(gbif, "iucn_category", no_status)
-    codes = [client.get("/v1/species/1/conservation").status_code for _ in range(21)]
+    responses = [client.get("/v1/species/1/conservation") for _ in range(21)]
+    codes = [r.status_code for r in responses]
 
     assert 429 not in codes[:20]
     assert codes[20] == 429
+    assert responses[20].json()["error"].startswith("Rate limit exceeded: ")
 
 
 def test_router_routes_get_the_default_rate_limit(client):
