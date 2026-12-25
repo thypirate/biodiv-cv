@@ -6,13 +6,19 @@ from fastapi import APIRouter, Query, Request
 
 from app import database
 from app.links import checklist_links, page_links
+from app.openapi_examples import CHECKLIST_PAGE_EXAMPLE, ok_example
 from app.rate_limiter import limiter
 from app.schemas import ChecklistTaxon, Page
 
 router = APIRouter(prefix="/v1/checklist", tags=["checklist"])
 
 
-@router.get("", response_model=Page[ChecklistTaxon], summary="Taxa on Cape Verde's local checklists")
+@router.get(
+    "",
+    response_model=Page[ChecklistTaxon],
+    summary="Taxa on Cape Verde's local checklists",
+    responses=ok_example(CHECKLIST_PAGE_EXAMPLE),
+)
 @limiter.limit("120/minute")
 async def list_taxa(
     request: Request,

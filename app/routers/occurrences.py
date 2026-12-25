@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.clients import optional
 from app.links import page_links
+from app.openapi_examples import OBSERVATIONS_PAGE_EXAMPLE, ok_example
 from app.rate_limiter import limiter
 from app.schemas import Occurrence, Page
 from app.sources import gbif, inaturalist
@@ -95,6 +96,7 @@ async def stats(request: Request,
         "A rolling view of iNaturalist. Records can move between requests, "
         "so paging can repeat or skip records when the source order changes."
     ),
+    responses=ok_example(OBSERVATIONS_PAGE_EXAMPLE),
 )
 @limiter.limit("20/minute")
 async def observations(
@@ -107,8 +109,7 @@ async def observations(
 ) -> Page[Occurrence]:
     # iNaturalist paginates by page number; translate offset into a page and
     # an in-page position. A slice that crosses a page boundary needs a second
-    # fetch. Live observations can move between requests, so a paginated
-    # export is a rolling view of the source.
+    # fetch.
     page_index, skip = divmod(offset, limit)
 
     async def fetch(page: int):

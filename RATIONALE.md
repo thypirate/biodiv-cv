@@ -1,7 +1,7 @@
 # Rationale for the biodiv-cv improvements
 
 Notes for the changes taken from `PROJECT-IMPROVEMENTS.md` that apply to this
-repository. Sections 1, 2 and 4 of that guide cover other repositories.
+repository. Sections 1, 2 and 4 of `PROJECT-IMPROVEMENTS.md` cover other repositories.
 
 ## 1. Observations return the exact slice
 
@@ -75,6 +75,8 @@ The page is still one static file with no build step.
 
 **Test.** `test_homepage_serves_search_page` checks that `/` is served, that
 the page targets `/v1/checklist`, and that the example link uses `edwardsii`.
+`test_homepage_offers_a_gbif_search_when_there_are_no_local_records` checks
+the empty state message and the GBIF search link.
 
 ## 4. Shareable homepage searches
 
@@ -99,3 +101,37 @@ checks this.
 Each search takes a new token. When a fetch returns, the page drops the
 result if a newer search has started, so a slow answer cannot overwrite newer
 results. `test_homepage_ignores_a_stale_search_response` checks the token.
+
+## 5. OpenAPI response examples
+
+**Problem.** `/openapi.json` and `/docs` described the response shapes but
+showed no example values. A reader had to call a route to see what the JSON
+looks like.
+
+**Change.** `app/openapi_examples.py` holds one example for each of four
+routes: `/v1/checklist`, `/v1/species/{key}`, `/v1/observations` and
+`/v1/species/top`. Each route in `app/routers/` passes its example in the
+`responses` argument. The schema stays in place, and the example sits beside
+it. The examples use real taxa from the bundled data.
+
+**Test.** `test_openapi_response_examples_match_the_response_models` checks
+that each route has both a schema and an example in `/openapi.json`. It also
+checks that each example passes the route's response model.
+
+## 6. Homepage accessibility
+
+**Problem.** The page had some labels and a `role="status"` status line, but no
+other screen-reader cues and no visible focus style. A keyboard user could tab
+through it, but the focus ring depended on the browser.
+
+**Change.** The search form is a named `role="search"` landmark. The status
+line keeps `role="status"`, `aria-live="polite"` and gains `aria-atomic="true"`
+so the whole message is read. The results section is marked `aria-busy` while
+a search runs. A `:focus-visible` rule gives a clear outline. The page uses
+only native controls (form, input, button, links, details), so no key handlers
+were needed.
+
+**Test.** `test_homepage_controls_have_labels_and_landmarks`,
+`test_homepage_status_is_a_live_region` and
+`test_homepage_marks_the_results_busy_while_searching` check the markup and the
+busy attribute strings in the served HTML.

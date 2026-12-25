@@ -36,7 +36,7 @@ Then build and check:
 
 ```bash
 uv run scripts/build_local_seed.py --offline   # rebuild from committed inputs
-uv run scripts/build_local_seed.py --report report.md  # list names with no GBIF match
+uv run scripts/build_local_seed.py --report report.md  # write the build report (counts, duplicates, unmatched names)
 uv run scripts/build_local_seed.py --check-links
 ```
 

@@ -3,7 +3,9 @@ touches the network."""
 
 import pytest
 from fastapi import HTTPException
+from pydantic import TypeAdapter
 
+from app.schemas import ChecklistTaxon, Occurrence, Page, SpeciesDetail
 from app.sources import gbif, inaturalist, protectedplanet
 from tests.test_normalizers import GBIF_OCCURRENCE, GBIF_SPECIES
 
@@ -477,6 +479,14 @@ def test_homepage_clears_an_empty_query_from_the_url(client):
     assert ": location.pathname;" in html
 
 
+def test_homepage_offers_a_gbif_search_when_there_are_no_local_records(client):
+    """An empty local result must say so and link to a GBIF search."""
+    html = client.get("/").text
+    assert "No local records found." in html
+    assert "https://www.gbif.org/species/search?q=${encodeURIComponent(input.value.trim())}" in html
+    assert "Search GBIF instead" in html
+
+
 def test_homepage_clears_view_json_link_on_an_empty_search(client):
     """The view JSON link must not keep the URL of the old search."""
     html = client.get("/").text
@@ -492,11 +502,50 @@ def test_homepage_ignores_a_stale_search_response(client):
     assert html.count("if (token !== searchToken) return;") == 2
 
 
+def test_homepage_controls_have_labels_and_landmarks(client):
+    """Screen readers need a name for each control and each landmark."""
+    html = client.get("/").text
+    assert '<label for="q">Search species</label>' in html
+    assert '<form id="search-form" role="search">' in html
+    assert '<section id="results" aria-label="Species records"></section>' in html
+    assert ':focus-visible { outline:' in html
+
+
+def test_homepage_status_is_a_live_region(client):
+    """Search progress, errors and the no-match message must be announced."""
+    html = client.get("/").text
+    assert 'role="status" aria-live="polite" aria-atomic="true"' in html
+
+
+def test_homepage_marks_the_results_busy_while_searching(client):
+    html = client.get("/").text
+    assert 'results.setAttribute("aria-busy", "true")' in html
+    assert html.count('results.removeAttribute("aria-busy")') == 3
+
+
 def test_observations_openapi_describes_rolling_paging(client):
     schema = client.get("/openapi.json").json()
     description = schema["paths"]["/v1/observations"]["get"]["description"]
     assert "rolling view" in description
     assert "repeat or skip" in description
+
+
+@pytest.mark.parametrize(
+    ("path", "model"),
+    [
+        ("/v1/checklist", Page[ChecklistTaxon]),
+        ("/v1/species/{key}", SpeciesDetail),
+        ("/v1/observations", Page[Occurrence]),
+        ("/v1/species/top", list[SpeciesDetail]),
+    ],
+)
+def test_openapi_response_examples_match_the_response_models(client, path, model):
+    schema = client.get("/openapi.json").json()
+    content = schema["paths"][path]["get"]["responses"]["200"]["content"]
+    media = content["application/json"]
+    assert "schema" in media
+    assert "example" in media
+    TypeAdapter(model).validate_python(media["example"])
 
 
 def test_observations_report_when_they_were_fetched(client, monkeypatch):
