@@ -11,14 +11,49 @@ report figures to `measurements.csv`, or both. The CSVs are the source of
 truth and are reviewed in the pull request. Do not edit the JSON in
 `app/data/local/` by hand; the build script writes it.
 
+### Publication rules / Regras de publicação
+
+- **Public data only.** `data-src/local/` is a public git directory. A dataset
+  with `access=on_request` or `access=agreement` is rejected by the build.
+  Restricted raw data must stay out of the repository and out of the git
+  history. If a publisher approves an aggregated view, add only that view as a
+  new dataset with `access=public`, its own citation and a note on what was
+  left out.
+- **Geographic precision.** Local data may name an island or a site label, not
+  a GPS position. Do not add latitude, longitude or coordinate columns; the
+  build rejects columns that are not approved fields. Never publish a precise
+  location for a threatened species or a nesting site. Leave the field empty.
+- **Sensitive species.** Do not copy an obscured or generalised location as if
+  it were exact. Keep the geography at the island level when the source gives
+  only a count or a general area.
+- **Minimum aggregation.** `measurements.csv` carries aggregates from reports
+  and statistics, not individual records. Every row needs a period and a value
+  or range; the build rejects a row without them. Do not add row-level
+  occurrence data to a local dataset.
+- **Publication delay.** Respect any embargo or delay the source sets. Do not
+  publish figures before the agreed date, and record the limit in `notes` or
+  `temporal_coverage`.
+- **Attribution.** Every public dataset needs a publisher, a licence and a
+  citation; the build rejects a dataset without a citation. Record the source
+  URL and `retrieved_at`, and keep names and categories as the source prints
+  them. Never claim or relicense someone else's data.
+- **Withdrawal.** If a source withdraws or corrects data, open a pull request
+  to remove or flag the affected rows and update `notes` and `retrieved_at`.
+  Keep hand fixes in `corrections.csv` when a script rewrites the source CSV.
+  A withdrawn dataset does not go into the next seed.
+- **Approved fields.** Use only the columns defined in `app/schemas.py` for
+  `LocalDataset`, `ChecklistTaxon` and `Measurement`. The build fails on an
+  extra column, so a location, contact or other unapproved field cannot slip
+  into the seed.
+
 ## What format to use / Que formato usar
 
 Use UTF-8 CSV with a header row.
 
 - **`datasets.csv`**: `dataset_id`, `title`, `publisher`, `url`, `type`,
   `license`, `access`, `citation`, `temporal_coverage`, `retrieved_at`,
-  `notes`. Keep names, spellings and categories as the source prints them. Do
-  not merge two source categories into one.
+  `contact`, `notes`. Keep names, spellings and categories as the source
+  prints them. Do not merge two source categories into one.
 - **`taxa.csv`**: one row per listed taxon. Set `dataset_id`,
   `verbatim_name`, `scientific_name`, `rank`, `kingdom`, `family`,
   `national_status`, `national_status_label`, `source_page` and the other

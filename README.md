@@ -180,7 +180,10 @@ curl 'http://127.0.0.1:8000/v1/measurements?island=boa-vista&species=Caretta%20c
 
 Rebuild the bundled data from the reviewable CSVs in `data-src/local/` with
 `uv run scripts/build_local_seed.py` (add `--check-links` to re-verify every
-source URL still resolves).
+source URL still resolves). The build accepts public datasets only and rejects
+non-public `access`, unapproved columns and rows without a citation. See
+[CONTRIBUTING.md](CONTRIBUTING.md#publication-rules--regras-de-publicação) for
+the publication rules.
 
 The beach list is generated too: `data-src/beaches/beaches.json` is the
 compiled, source-referenced inventory, and `uv run scripts/refresh_beaches.py`

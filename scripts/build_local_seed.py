@@ -19,6 +19,9 @@ Validation is strict on the things that quietly corrupt a dataset:
   * every `location_id` must exist in the bundled beaches or protected areas
   * every row must reference a `dataset_id` that has a datasets.csv entry
   * `measurement_id` and the (dataset, verbatim name) pair must be unique
+  * a dataset in this public directory must have `access=public` and a citation
+  * every CSV column must be an approved schema field — no stray coordinate,
+    location or personal columns are silently ignored
 
 Any of those fails the build. Name resolution does not: a name GBIF cannot match
 is written with `gbif_match_type: NONE` and listed in the report, because the
@@ -53,6 +56,14 @@ from app.schemas import ChecklistTaxon, LocalDataset, Measurement
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data-src" / "local"
 OUT = ROOT / "app" / "data" / "local"
+
+# Columns allowed in each CSV. The two *_label columns are legacy labels the
+# loader drops; everything else must be a field of the schema model.
+APPROVED_FIELDS = {
+    "datasets": set(LocalDataset.model_fields),
+    "taxa": set(ChecklistTaxon.model_fields) | {"establishment_means_label", "endemism_label"},
+    "measurements": set(Measurement.model_fields),
+}
 
 GBIF_MATCH = "https://api.gbif.org/v1/species/match"
 INAT_TAXA = "https://api.inaturalist.org/v1/taxa"
@@ -215,6 +226,12 @@ def _read(path: Path) -> list[dict]:
         return [_blank_to_none(row) for row in csv.DictReader(handle)]
 
 
+def _unapproved_columns(path: Path, allowed: set[str]) -> list[str]:
+    with path.open(encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        return [name for name in reader.fieldnames or [] if name not in allowed]
+
+
 def _measurement_types() -> set[str]:
     lines = (SRC / "measurement_types.txt").read_text(encoding="utf-8").splitlines()
     return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
@@ -235,17 +252,33 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
 
     datasets: list[LocalDataset] = []
     for path in sorted(SRC.glob("*/datasets.csv")):
+        for column in _unapproved_columns(path, APPROVED_FIELDS["datasets"]):
+            problems.append(
+                f"{path.name}: column {column!r} is not an approved dataset field"
+            )
         for row in _read(path):
             datasets.append(LocalDataset(**row))
     known_datasets = {dataset.dataset_id for dataset in datasets}
     if len(known_datasets) != len(datasets):
         problems.append("duplicate dataset_id across datasets.csv files")
+    for dataset in datasets:
+        if dataset.access != "public":
+            problems.append(
+                f"{dataset.dataset_id}: access is {dataset.access!r}, not 'public' — "
+                "data-src/local is a public directory, so restricted raw data must "
+                "stay out of git history; only an approved aggregated view marked "
+                "public may be added as its own dataset"
+            )
+        if not dataset.citation:
+            problems.append(f"{dataset.dataset_id}: a public dataset needs a citation")
 
     resolver = Resolver(offline=offline)
 
     taxa: list[ChecklistTaxon] = []
     seen_taxa: set[tuple[str, str]] = set()
     for path in sorted(SRC.glob("*/taxa.csv")):
+        for column in _unapproved_columns(path, APPROVED_FIELDS["taxa"]):
+            problems.append(f"{path.name}: column {column!r} is not an approved taxa field")
         for row in _read(path):
             row["islands"] = (row.get("islands") or "").split(";") if row.get("islands") else []
             row.pop("establishment_means_label", None)
@@ -270,6 +303,10 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
     measurements: list[Measurement] = []
     seen_measurements: set[str] = set()
     for path in sorted(SRC.glob("*/measurements.csv")):
+        for column in _unapproved_columns(path, APPROVED_FIELDS["measurements"]):
+            problems.append(
+                f"{path.name}: column {column!r} is not an approved measurement field"
+            )
         for row in _read(path):
             row["is_total"] = row.get("is_total") or False
             measurement = Measurement(**row)
@@ -278,6 +315,18 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
             if measurement.measurement_id in seen_measurements:
                 problems.append(f"{path.name}: duplicate measurement_id {measurement.measurement_id}")
             seen_measurements.add(measurement.measurement_id)
+            if not measurement.event_date:
+                problems.append(
+                    f"{path.name}: {measurement.measurement_id} has no period"
+                )
+            if (
+                measurement.measurement_value is None
+                and measurement.value_min is None
+                and measurement.value_max is None
+            ):
+                problems.append(
+                    f"{path.name}: {measurement.measurement_id} has no value or range"
+                )
             if measurement.measurement_type not in known_types:
                 problems.append(
                     f"{path.name}: {measurement.measurement_id} uses measurement_type"

@@ -237,3 +237,71 @@ def test_every_resolved_name_is_committed(taxa, measurements):
     for measurement in measurements:
         if measurement.gbif_usage_key:
             assert (measurement.scientific_name, "") in matches
+
+
+def _write_seed_source(
+    root: Path, dataset_row: str, measurement_csv: str | None = None
+) -> None:
+    (root / "measurement_types.txt").write_text("nest_count\n", encoding="utf-8")
+    dataset_dir = root / "example"
+    dataset_dir.mkdir()
+    (dataset_dir / "datasets.csv").write_text(
+        "dataset_id,title,publisher,url,type,license,access,citation\n"
+        f"{dataset_row}\n",
+        encoding="utf-8",
+    )
+    if measurement_csv is not None:
+        (dataset_dir / "measurements.csv").write_text(measurement_csv, encoding="utf-8")
+
+
+def test_build_rejects_a_non_public_dataset(tmp_path, monkeypatch, capsys):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "restricted,Restricted report,Publisher,,report_extract,CC BY 4.0,"
+        "on_request,Citation",
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "restricted" in error
+    assert "on_request" in error
+
+
+def test_build_rejects_unapproved_columns(tmp_path, monkeypatch, capsys):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,Citation",
+        "measurement_id,dataset_id,event_date,latitude,measurement_type,"
+        "measurement_value\nm1,example,2024,15.0,nest_count,10\n",
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "latitude" in error
+    assert "approved" in error
+
+
+def test_build_requires_a_citation_for_public_datasets(tmp_path, monkeypatch, capsys):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,",
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "citation" in error
