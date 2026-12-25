@@ -21,6 +21,7 @@ from app.routers import (
     analytics,
     beaches,
     checklist,
+    endemic,
     measurements,
     meta,
     occurrences,
@@ -90,6 +91,7 @@ app.include_router(protected_areas.router)
 app.include_router(beaches.router)
 app.include_router(measurements.router)
 app.include_router(checklist.router)
+app.include_router(endemic.router)
 app.include_router(analytics.router)
 
 

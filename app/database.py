@@ -135,18 +135,17 @@ async def local_retrieved_at(
     return row[0] if row else None
 
 
-async def checklist_page(
-    connection: aiosqlite.Connection,
+def _taxa_clauses(
     *,
     island: str | None,
     endemic: bool | None,
+    endemism: str | None,
+    establishment_means: str | None,
     status: str | None,
     dataset: str | None,
     kingdom: str | None,
     query: str | None,
-    limit: int,
-    offset: int,
-) -> tuple[int, list[dict], list[str]]:
+) -> tuple[list[str], list[object]]:
     clauses: list[str] = []
     params: list[object] = []
     if island:
@@ -155,6 +154,12 @@ async def checklist_page(
     if endemic is not None:
         operator = "<>" if endemic else "="
         clauses.append(f"trim(COALESCE(endemism, '')) {operator} ''")
+    if endemism:
+        clauses.append("casefold(trim(COALESCE(endemism, ''))) = ?")
+        params.append(endemism.casefold())
+    if establishment_means:
+        clauses.append("casefold(trim(COALESCE(establishment_means, ''))) = ?")
+        params.append(establishment_means.casefold())
     if status:
         clauses.append("upper(COALESCE(national_status, '')) = upper(?)")
         params.append(status)
@@ -172,6 +177,33 @@ async def checklist_page(
             "COALESCE(vernacular_kea, '') || ' ' || COALESCE(source_section, '')), ?) > 0"
         )
         params.append(query.casefold())
+    return clauses, params
+
+
+async def checklist_page(
+    connection: aiosqlite.Connection,
+    *,
+    island: str | None,
+    endemic: bool | None,
+    status: str | None,
+    dataset: str | None,
+    kingdom: str | None,
+    query: str | None,
+    limit: int,
+    offset: int,
+    endemism: str | None = None,
+    establishment_means: str | None = None,
+) -> tuple[int, list[dict], list[str]]:
+    clauses, params = _taxa_clauses(
+        island=island,
+        endemic=endemic,
+        endemism=endemism,
+        establishment_means=establishment_means,
+        status=status,
+        dataset=dataset,
+        kingdom=kingdom,
+        query=query,
+    )
 
     where = f" WHERE {' AND '.join(clauses)}" if clauses else ""
     bound = tuple(params)
@@ -188,6 +220,15 @@ async def checklist_page(
     ) as cursor:
         sources = [row[0] for row in await cursor.fetchall()]
     return total, rows, sources
+
+
+async def all_taxa(
+    connection: aiosqlite.Connection, *, endemic: bool | None = None
+) -> list[dict]:
+    where = " WHERE trim(COALESCE(endemism, '')) <> ''" if endemic else ""
+    return await _payloads(
+        connection, f"SELECT payload FROM local_taxa{where} ORDER BY rowid"
+    )
 
 
 async def checklist_status_rows(connection: aiosqlite.Connection) -> list[dict]:

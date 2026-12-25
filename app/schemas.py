@@ -541,3 +541,36 @@ class SeasonalityReport(BaseModel):
     seasons: list[SeasonRange]
     sources: list[str] = Field(default_factory=list)
     retrieved_at: str | None = None
+
+
+class EndemicNameCount(BaseModel):
+    name: str | None = Field(
+        None,
+        description="Stated value, or null when no listing of the taxon states one",
+    )
+    count: int
+
+
+class EndemicIslandCount(BaseModel):
+    island_id: str
+    island: str
+    count: int
+
+
+class EndemicSpeciesStats(BaseModel):
+    total: int = Field(description="Distinct endemic taxa")
+    listings: int = Field(
+        description="Checklist rows behind those taxa; one taxon can have several listings"
+    )
+    by_endemism: list[EndemicNameCount]
+    by_kingdom: list[EndemicNameCount]
+    by_establishment_means: list[EndemicNameCount]
+    by_national_status: list[EndemicNameCount]
+    by_island: list[EndemicIslandCount] = Field(
+        default_factory=list, description="Islands named by a source"
+    )
+    islands_unstated: int = Field(
+        description="Endemic taxa whose source does not state an island"
+    )
+    sources: list[str] = Field(default_factory=list)
+    retrieved_at: str | None = None
