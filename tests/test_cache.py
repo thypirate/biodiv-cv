@@ -13,6 +13,7 @@ import json
 import time
 
 import pytest
+from fastapi import HTTPException
 
 import app.cache as cache_module
 from app.cache import cached_redis
@@ -126,7 +127,7 @@ def test_a_stale_value_is_served_when_the_upstream_fails(fake_redis):
     async def flaky():
         attempts.append(1)
         if len(attempts) > 1:
-            raise RuntimeError("upstream is down")
+            raise HTTPException(status_code=504, detail="upstream is down")
         return {"name": "gbif"}
 
     run(lambda: flaky())
@@ -134,6 +135,44 @@ def test_a_stale_value_is_served_when_the_upstream_fails(fake_redis):
 
     assert run(lambda: flaky()) == {"name": "gbif"}
     assert len(attempts) == 2, "it should try the upstream before falling back"
+
+
+def test_an_unexpected_error_is_not_hidden_by_a_stale_value(fake_redis):
+    """A bug in the cached function must surface, not be masked by old data."""
+    attempts = []
+
+    @cached_redis(ttl=60)
+    async def buggy():
+        attempts.append(1)
+        if len(attempts) > 1:
+            raise TypeError("a bug, not an outage")
+        return {"name": "gbif"}
+
+    run(lambda: buggy())
+    age_stored_entry(fake_redis)
+
+    with pytest.raises(TypeError):
+        run(lambda: buggy())
+    assert len(attempts) == 2
+    assert cache_module._flights == {}
+
+
+def test_a_non_upstream_http_error_is_not_hidden_by_a_stale_value(fake_redis):
+    attempts = []
+
+    @cached_redis(ttl=60)
+    async def not_found():
+        attempts.append(1)
+        if len(attempts) > 1:
+            raise HTTPException(status_code=404, detail="not found")
+        return {"name": "gbif"}
+
+    run(lambda: not_found())
+    age_stored_entry(fake_redis)
+
+    with pytest.raises(HTTPException) as raised:
+        run(lambda: not_found())
+    assert raised.value.status_code == 404
 
 
 def test_it_raises_when_the_upstream_fails_with_a_cold_cache(fake_redis):
@@ -390,7 +429,7 @@ def test_waiting_requests_share_the_stale_value_when_the_upstream_fails(fake_red
         attempts.append(1)
         if len(attempts) > 1:
             await asyncio.sleep(0.01)
-            raise RuntimeError("upstream is down")
+            raise HTTPException(status_code=502, detail="upstream is down")
         return {"name": "gbif"}
 
     run(lambda: flaky())

@@ -8,6 +8,7 @@ import uuid
 from functools import wraps
 from typing import Any
 
+from fastapi import HTTPException
 from fastapi.encoders import jsonable_encoder
 
 from app.config import settings
@@ -140,7 +141,12 @@ def cached_redis(ttl: int = 300):
                 try:
                     result = await func(*args, **kwargs)
                 except Exception as exc:
-                    if stale is not None:
+                    # Only a failing upstream justifies serving stale data. A bug
+                    # in the decorated function must surface, not hide behind it.
+                    upstream_failed = (
+                        isinstance(exc, HTTPException) and exc.status_code in (502, 504)
+                    )
+                    if upstream_failed and stale is not None:
                         _redis_stats["fallbacks"] += 1
                         flight.set_result(stale)
                         return stale
