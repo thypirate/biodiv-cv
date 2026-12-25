@@ -117,6 +117,7 @@
       </form>
 
       <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" id="retry" hidden>Try again</button>
       <section id="results" aria-label="Species records"></section>
 
       <details>
@@ -152,6 +153,7 @@
       const input = document.getElementById("q");
       const results = document.getElementById("results");
       const status = document.getElementById("status");
+      const retry = document.getElementById("retry");
       const dev = document.getElementById("dev");
       const viewJson = document.getElementById("view-json");
       const copyButton = document.getElementById("copy-request");
@@ -233,6 +235,7 @@
       async function search(push = true) {
         const token = ++searchToken;
         const query = input.value.trim();
+        retry.hidden = true;
         updateUrl(query, push);
         if (!query) {
           lastUrl = "";
@@ -260,12 +263,18 @@
           if (token !== searchToken) return;
           results.removeAttribute("aria-busy");
           status.textContent = "The search failed. Please try again.";
+          retry.hidden = false;
         }
       }
 
       form.addEventListener("submit", event => {
         event.preventDefault();
         search(true);
+      });
+
+      retry.addEventListener("click", () => {
+        input.focus();
+        search(false);
       });
 
       window.addEventListener("popstate", () => {

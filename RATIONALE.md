@@ -135,3 +135,16 @@ were needed.
 `test_homepage_status_is_a_live_region` and
 `test_homepage_marks_the_results_busy_while_searching` check the markup and the
 busy attribute strings in the served HTML.
+
+## 7. Homepage retry button
+
+**Problem.** When a search failed, the page only showed "The search failed.
+Please try again." The reader had to press Search again, and there was no clear
+control for that.
+
+**Change.** A hidden `Try again` button sits below the status line. A failed
+search shows it. A new search hides it. A click moves focus back to the search
+input and runs the same query again, without a new history entry.
+
+**Test.** `test_homepage_offers_a_retry_button_when_a_search_fails` checks the
+button markup and the show/hide and click strings in the served HTML.
