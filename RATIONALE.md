@@ -148,3 +148,24 @@ input and runs the same query again, without a new history entry.
 
 **Test.** `test_homepage_offers_a_retry_button_when_a_search_fails` checks the
 button markup and the show/hide and click strings in the served HTML.
+
+## 8. Cache stampede lock
+
+**Problem.** When a cached key went stale or was missing, every parallel
+request for it called the upstream. A burst of traffic on one key could send
+a burst of upstream calls.
+
+**Change.** `app/cache.py` keeps one `asyncio.Lock` per key with a call in
+flight. A caller that misses or finds a stale entry takes the lock, reads
+Redis again, and only calls the upstream if the key is still not fresh. The
+others wait and then read the value the first caller stored. The last caller
+to leave removes the lock. The store is now awaited before the lock is
+released, so a waiting request sees the new value instead of a second miss.
+The lock lives in one process; each replica has its own, which matches the
+one-process-per-replica design.
+
+**Test.** `test_parallel_requests_for_an_expired_key_make_one_upstream_call`
+and `test_parallel_misses_share_one_upstream_call` send five parallel calls
+and check one upstream call and the same result for all five.
+`test_a_failed_call_releases_the_lock` checks that a failed call leaves no
+lock behind and that the next call works.
