@@ -36,3 +36,14 @@ jobs:
 
       - name: Lint
         run: uv run ruff check .
+
+      - name: Type check
+        run: uv run mypy
+
+      - name: Check the bundled local seed rebuilds identically offline
+        run: |
+          uv run --frozen scripts/build_local_seed.py --offline
+          git diff --exit-code app/data
+
+      - name: Check the SQLite seed builds cleanly
+        run: uv run --frozen python -m db.example_seed --check

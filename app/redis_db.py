@@ -70,7 +70,8 @@ async def get_cache(key: str) -> str | None:
     if redis is None:
         return None
     try:
-        return await redis.get(key)
+        value = await redis.get(key)
+        return value.decode() if isinstance(value, bytes) else value
     except RedisError as exc:
         log.warning("Redis GET %s failed: %s", key, exc)
         return None

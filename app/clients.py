@@ -49,11 +49,11 @@ def _encode(value: Any) -> str:
     return str(value)
 
 
-def _clean(params: dict[str, Any] | None) -> list[tuple[str, str]]:
+def _clean(params: dict[str, Any] | None) -> list[tuple[str, str | int | float | bool | None]]:
 
     if not params:
         return []
-    out: list[tuple[str, str]] = []
+    out: list[tuple[str, str | int | float | bool | None]] = []
     for key, value in params.items():
         if value is None:
             continue

@@ -40,10 +40,11 @@ async def open_database(path: Path | None = None) -> aiosqlite.Connection:
     await connection.execute("PRAGMA query_only = ON")
     async with connection.execute("PRAGMA user_version") as cursor:
         row = await cursor.fetchone()
-    if row[0] != SCHEMA_VERSION:
+    version = row[0] if row else None
+    if version != SCHEMA_VERSION:
         await connection.close()
         raise RuntimeError(
-            f"Unsupported SQLite schema version {row[0]}; expected {SCHEMA_VERSION}"
+            f"Unsupported SQLite schema version {version}; expected {SCHEMA_VERSION}"
         )
     return connection
 
@@ -117,13 +118,13 @@ async def local_retrieved_at(
         )
         async with connection.execute(sql, tuple(dataset_ids)) as cursor:
             row = await cursor.fetchone()
-        if row[0]:
+        if row and row[0]:
             return row[0]
     async with connection.execute(
         "SELECT MAX(retrieved_at) FROM local_datasets WHERE retrieved_at IS NOT NULL"
     ) as cursor:
         row = await cursor.fetchone()
-    return row[0]
+    return row[0] if row else None
 
 
 async def checklist_page(
@@ -167,7 +168,8 @@ async def checklist_page(
     where = f" WHERE {' AND '.join(clauses)}" if clauses else ""
     bound = tuple(params)
     async with connection.execute(f"SELECT COUNT(*) FROM local_taxa{where}", bound) as cursor:
-        total = (await cursor.fetchone())[0]
+        row = await cursor.fetchone()
+        total = row[0] if row else 0
     async with connection.execute(
         f"SELECT payload FROM local_taxa{where} ORDER BY rowid LIMIT ? OFFSET ?",
         (*bound, limit, offset),
@@ -224,7 +226,8 @@ async def measurement_page(
     async with connection.execute(
         f"SELECT COUNT(*) FROM local_measurements{where}", bound
     ) as cursor:
-        total = (await cursor.fetchone())[0]
+        row = await cursor.fetchone()
+        total = row[0] if row else 0
     async with connection.execute(
         f"SELECT payload FROM local_measurements{where} ORDER BY rowid LIMIT ? OFFSET ?",
         (*bound, limit, offset),

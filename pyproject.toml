@@ -17,6 +17,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "httpx2>=2.18.2",
+    "mypy>=2.5.0",
     "pytest>=9.1.1",
     "ruff>=0.17.8",
 ]
@@ -25,6 +26,11 @@ dev = [
 testpaths = ["tests"]
 pythonpath = ["."]
 filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["app"]
+plugins = ["pydantic.mypy"]
 
 [tool.ruff]
 line-length = 110
