@@ -30,3 +30,4 @@ scripts/__pycache__/
 # Working notes, not part of the published repo. Move to docs/ if a proposal
 # in here becomes a decision worth versioning.
 scratchpad.md
+PROJECT-IMPROVEMENTS.md
