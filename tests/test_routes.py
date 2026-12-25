@@ -95,6 +95,9 @@ def test_island_species_returns_local_and_gbif_records(client, monkeypatch):
 
     assert seen == {"limit": 5, "island": "Boa Vista"}
     assert body["island"]["id"] == "boa-vista"
+    assert body["total"] == len(body["results"])
+    assert body["gbif_limit"] == 5
+    assert body["gbif_capped"] is False
     assert body["unavailable_sources"] == []
     assert "gbif" in body["sources"]
     by_name = {
@@ -121,6 +124,23 @@ def test_island_species_returns_local_and_gbif_records(client, monkeypatch):
     assert shearwater["measurement_count"] == 0
 
 
+def test_island_species_reports_when_the_gbif_list_is_capped(client, monkeypatch):
+    async def top_species(limit, *, island=None):
+        return [{"key": 2481518, "count": 2}]
+
+    async def detail(key):
+        return GBIF_SPECIES
+
+    monkeypatch.setattr(gbif, "top_species", top_species)
+    monkeypatch.setattr(gbif, "species_detail", detail)
+
+    body = client.get("/v1/islands/boa-vista/species?limit=1").json()
+
+    assert body["gbif_limit"] == 1
+    assert body["gbif_capped"] is True
+    assert body["total"] == len(body["results"])
+
+
 def test_island_species_survives_gbif_failure(client, monkeypatch):
     async def down(*_args, **_kwargs):
         raise HTTPException(status_code=502, detail="GBIF failed")
@@ -129,6 +149,7 @@ def test_island_species_survives_gbif_failure(client, monkeypatch):
     body = client.get("/v1/islands/boa-vista/species").json()
 
     assert body["unavailable_sources"] == ["gbif"]
+    assert body["gbif_capped"] is False
     assert {row["scientific_name"] for row in body["results"]} == {
         "Caretta caretta",
         "Chelonia mydas",
@@ -195,6 +216,34 @@ def test_protected_area_species_lists_linked_local_measurements(client, monkeypa
     assert item["measurement_count"] == 3
     assert item["datasets"] == ["turtle-foundation-ar-2023"]
     assert body["sources"] == ["turtle-foundation-ar-2023"]
+    assert client.get("/v1/protected-areas/nope/species").status_code == 404
+
+
+def test_protected_area_species_finds_bundled_area_with_wdpa_enabled(client, monkeypatch):
+    from app.schemas import ProtectedArea
+
+    async def live(*, limit, with_geometry=False):
+        return [
+            ProtectedArea(
+                id="wdpa-only",
+                name="Live only",
+                island="Sal",
+                data_quality="wdpa",
+            )
+        ]
+
+    monkeypatch.setattr(protectedplanet, "list_areas", live)
+    bundled = client.get(
+        "/v1/protected-areas/pa-reserva-natural-boa-esperanca/species"
+    )
+
+    assert bundled.status_code == 200
+    assert bundled.json()["total"] == 1
+    assert bundled.json()["results"][0]["scientific_name"] == "Caretta caretta"
+    # A live-only area still resolves, with no bundled measurements to show.
+    live_only = client.get("/v1/protected-areas/wdpa-only/species")
+    assert live_only.status_code == 200
+    assert live_only.json()["total"] == 0
     assert client.get("/v1/protected-areas/nope/species").status_code == 404
 
 

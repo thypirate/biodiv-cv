@@ -65,16 +65,20 @@ async def _gbif_species_details(rows: list[dict[str, Any]]) -> list[dict[str, An
     response_model=IslandSpecies,
     summary="Species recorded on one island",
     description=(
-        "Merges bundled local records that name the island with GBIF occurrence "
-        "records assigned to it by data providers. Island membership uses each "
-        "source's own island field, not a bounding box."
+        "Merges bundled local records that name the island with up to `limit` "
+        "top GBIF species for it. `total` counts the returned items only, and "
+        "`gbif_capped` is true when GBIF hit that limit and may have more. "
+        "Island membership uses each source's own island field, not a "
+        "bounding box."
     ),
 )
 @limiter.limit("20/minute")
 async def island_species(
     request: Request,
     island_id: str,
-    limit: int = Query(20, ge=1, le=50, description="Maximum GBIF species to rank"),
+    limit: int = Query(
+        20, ge=1, le=50, description="Maximum number of top GBIF species to include"
+    ),
 ) -> IslandSpecies:
     connection = request.app.state.database
     row = await database.island(connection, island_id)
@@ -157,6 +161,8 @@ async def island_species(
     return IslandSpecies(
         island=island,
         total=len(results),
+        gbif_limit=limit,
+        gbif_capped=gbif_rows is not None and len(gbif_rows) >= limit,
         results=results,
         sources=sorted(sources),
         unavailable_sources=unavailable,

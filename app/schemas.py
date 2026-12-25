@@ -234,7 +234,22 @@ class PlaceSpecies(Linked):
 
 class IslandSpecies(BaseModel):
     island: Island
-    total: int
+    total: int = Field(
+        description=(
+            "Items in results: bundled local species plus at most gbif_limit "
+            "top GBIF species"
+        )
+    )
+    gbif_limit: int = Field(
+        description="Maximum number of top GBIF species this response can include"
+    )
+    gbif_capped: bool = Field(
+        False,
+        description=(
+            "True when GBIF returned gbif_limit species, so more species may exist "
+            "on the island"
+        ),
+    )
     results: list[PlaceSpecies]
     sources: list[str] = Field(default_factory=list)
     unavailable_sources: list[str] = Field(default_factory=list)

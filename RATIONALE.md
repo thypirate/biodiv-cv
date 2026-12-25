@@ -392,6 +392,9 @@ measurements name for it.
   the cached species detail, with at most eight calls in flight. Each item keeps
   its GBIF count, local measurement count and dataset ids separate. If GBIF
   fails, the local items still return and `unavailable_sources` says `gbif`.
+  GBIF supplies at most `limit` top species, so `total` counts the returned
+  items only and `gbif_capped` is true when GBIF hit the limit and more may
+  exist. The fields `gbif_limit` and `gbif_capped` make the cap visible.
 - `GET /v1/islands/{id}/stats` combines GBIF occurrence count for the island
   name with local measurement totals, local species count, bundled protected
   areas and beaches that name the island. GBIF is optional, like the national
@@ -417,6 +420,8 @@ measurements name for it.
 `test_island_species_returns_local_and_gbif_records` checks the merged list,
 counts, links and a local-only and a GBIF-only species.
 `test_island_species_survives_gbif_failure` checks the partial result.
+`test_island_species_reports_when_the_gbif_list_is_capped` checks the cap
+fields and that `total` counts the returned items.
 `test_island_stats_reports_local_and_gbif_counts` and
 `test_island_stats_survives_gbif_failure` check the island indicators.
 `test_protected_area_species_lists_linked_local_measurements` checks the area

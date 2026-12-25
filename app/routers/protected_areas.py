@@ -183,11 +183,24 @@ async def areas_geojson(
 )
 @limiter.limit("20/minute")
 async def area_species(request: Request, area_id: str) -> ProtectedAreaSpecies:
-    areas, _ = await _load(request)
-    area = next((item for item in areas if item.id == area_id), None)
+    connection = request.app.state.database
+    # Local measurements link to bundled INGT area ids, so resolve those first.
+    # The live WDPA list may use other ids and must not hide them.
+    bundled = await database.protected_areas(connection)
+    area = next(
+        (
+            ProtectedArea.model_validate(row)
+            for row in bundled
+            if row["id"] == area_id
+        ),
+        None,
+    )
+    if area is None:
+        areas, _ = await _load(request)
+        area = next((item for item in areas if item.id == area_id), None)
     if area is None:
         raise HTTPException(status_code=404, detail=f"Protected area '{area_id}' not found")
-    rows = await database.place_species(request.app.state.database, location_id=area_id)
+    rows = await database.place_species(connection, location_id=area_id)
     results = []
     for row in rows:
         item = PlaceSpecies(
