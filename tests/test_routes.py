@@ -523,6 +523,15 @@ def test_homepage_marks_the_results_busy_while_searching(client):
     assert html.count('results.removeAttribute("aria-busy")') == 3
 
 
+def test_homepage_offers_a_retry_button_when_a_search_fails(client):
+    """A failed search must show a button that runs the same search again."""
+    html = client.get("/").text
+    assert '<button type="button" id="retry" hidden>Try again</button>' in html
+    assert "retry.hidden = true;" in html
+    assert "retry.hidden = false;" in html
+    assert 'retry.addEventListener("click"' in html
+
+
 def test_observations_openapi_describes_rolling_paging(client):
     schema = client.get("/openapi.json").json()
     description = schema["paths"]["/v1/observations"]["get"]["description"]

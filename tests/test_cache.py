@@ -43,15 +43,19 @@ def fake_redis(monkeypatch):
 
 
 def run(coroutine_factory):
-    """Run a coroutine and let the fire-and-forget Redis writes finish."""
+    return asyncio.run(coroutine_factory())
 
-    async def scenario():
-        result = await coroutine_factory()
-        if cache_module._pending:
-            await asyncio.gather(*cache_module._pending)
-        return result
 
-    return asyncio.run(scenario())
+def age_stored_entry(fake_redis):
+    """Move the stored entry past its freshness window."""
+    key, stored = next(iter(fake_redis.store.items()))
+    entry = json.loads(stored)
+    entry["t"] = time.time() - 3600
+    fake_redis.store[key] = json.dumps(entry)
+
+
+async def burst(fetch, count=5):
+    return await asyncio.gather(*(fetch() for _ in range(count)))
 
 
 def test_fresh_data_is_returned_and_stored(fake_redis):
@@ -94,11 +98,7 @@ def test_a_stale_entry_is_revalidated(fake_redis):
         return {"generation": len(calls)}
 
     run(lambda: fetch())
-    # Age the stored entry past its freshness window.
-    key, stored = next(iter(fake_redis.store.items()))
-    entry = json.loads(stored)
-    entry["t"] = time.time() - 3600
-    fake_redis.store[key] = json.dumps(entry)
+    age_stored_entry(fake_redis)
 
     assert run(lambda: fetch()) == {"generation": 2}
     assert len(calls) == 2
@@ -115,10 +115,7 @@ def test_a_stale_value_is_served_when_the_upstream_fails(fake_redis):
         return {"name": "gbif"}
 
     run(lambda: flaky())
-    key, stored = next(iter(fake_redis.store.items()))
-    entry = json.loads(stored)
-    entry["t"] = time.time() - 3600
-    fake_redis.store[key] = json.dumps(entry)
+    age_stored_entry(fake_redis)
 
     assert run(lambda: flaky()) == {"name": "gbif"}
     assert len(attempts) == 2, "it should try the upstream before falling back"
@@ -156,6 +153,60 @@ def test_an_unreachable_redis_degrades_instead_of_failing(monkeypatch):
     assert run(lambda: fetch()) == {"ok": True}
     assert run(lambda: fetch()) == {"ok": True}
     assert len(calls) == 2
+
+
+def test_parallel_requests_for_an_expired_key_make_one_upstream_call(fake_redis):
+    """A stampede must not reach the upstream more than once per key."""
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        await asyncio.sleep(0.01)
+        return {"generation": len(calls)}
+
+    run(lambda: fetch())
+    age_stored_entry(fake_redis)
+
+    results = asyncio.run(burst(fetch))
+
+    assert results == [{"generation": 2}] * 5
+    assert len(calls) == 2, "each waiting request called the upstream"
+    assert cache_module._locks == {}, "finished keys keep a lock forever"
+
+
+def test_parallel_misses_share_one_upstream_call(fake_redis):
+    """Concurrent cold requests also share a single upstream call."""
+    calls = []
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        calls.append(1)
+        await asyncio.sleep(0.01)
+        return {"ok": True}
+
+    results = asyncio.run(burst(fetch))
+
+    assert results == [{"ok": True}] * 5
+    assert len(calls) == 1
+    assert fake_redis.sets == 1
+
+
+def test_a_failed_call_releases_the_lock(fake_redis):
+    attempts = []
+
+    @cached_redis(ttl=60)
+    async def flaky():
+        attempts.append(1)
+        if len(attempts) == 1:
+            raise RuntimeError("upstream is down")
+        return {"ok": True}
+
+    with pytest.raises(RuntimeError):
+        run(lambda: flaky())
+
+    assert cache_module._locks == {}
+    assert run(lambda: flaky()) == {"ok": True}
 
 
 def test_an_entry_written_by_an_older_version_is_refetched(fake_redis):
