@@ -43,6 +43,11 @@ async def lifespan(app: FastAPI):
         await app.state.database.close()
 
 
+def _handle_rate_limit(request: Request, exc: Exception) -> Response:
+    """FastAPI types exception handlers with `Exception`, while slowapi's
+    handler expects `RateLimitExceeded`. FastAPI only calls it for that type."""
+    return _rate_limit_exceeded_handler(request, cast(RateLimitExceeded, exc))
+
 
 app = FastAPI(
     title=settings.app_name,
@@ -58,13 +63,6 @@ app = FastAPI(
 
 # App level rate-limiter
 app.state.limiter = limiter
-
-def _handle_rate_limit(request: Request, exc: Exception) -> Response:
-    """FastAPI types exception handlers with `Exception`, while slowapi's
-    handler expects `RateLimitExceeded`. FastAPI only calls it for that type."""
-    return _rate_limit_exceeded_handler(request, cast(RateLimitExceeded, exc))
-
-
 app.add_exception_handler(RateLimitExceeded, _handle_rate_limit)
 app.add_middleware(SlowAPIMiddleware)
 

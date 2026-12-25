@@ -48,14 +48,14 @@ def _key(prefix: str, args: tuple, kwargs: dict) -> str:
 def cache_stats() -> dict[str, Any]:
     """What the cache has done since boot, as /health reports it.
 
-    `hits` are requests answered from a fresh cached value, and `fresh` the
-    upstream calls that followed a miss or a stale entry. `coalesced` counts
-    requests that shared another request's upstream call, in this process or in
-    another replica; they are not hits, so `hit_rate` only measures how often
-    an existing cached value answered a request. `writes` is what was stored,
-    and `fallbacks` the times an upstream failed and a stale value was served
-    instead of an error. `errors` counts upstream failures with nothing stale
-    to fall back on, which are the ones a client sees.
+    `hits` are decorated source calls answered from a fresh cached value, and
+    `fresh` are calls that reach the upstream after a miss or a stale entry.
+    `coalesced` counts calls that shared another call's upstream work, in this
+    process or in another replica; they are not hits, so `hit_rate` only
+    measures how often an existing cached value answered a call. `writes` is
+    what was stored, and `fallbacks` the times an upstream failed and a stale
+    value was served instead of an error. `errors` counts upstream failures
+    with nothing stale to fall back on, which are the ones a client sees.
     """
     total = _redis_stats["hits"] + _redis_stats["fresh"]
     return {
