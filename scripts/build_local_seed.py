@@ -352,6 +352,25 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
                     f"{path.name}: {measurement.measurement_id} has unknown island_id"
                     f" {measurement.island_id!r}"
                 )
+            if measurement.spatial_scope == "national" and measurement.island_id:
+                problems.append(
+                    f"{path.name}: {measurement.measurement_id} is a national figure "
+                    f"but has island_id {measurement.island_id!r}"
+                )
+            country_label = next(
+                (
+                    value
+                    for value in (measurement.coverage, measurement.location_label)
+                    if (value or "").strip().casefold() == "cabo verde"
+                ),
+                None,
+            )
+            if measurement.spatial_scope != "national" and country_label:
+                problems.append(
+                    f"{path.name}: {measurement.measurement_id} has country coverage "
+                    f"{country_label!r} for spatial_scope {measurement.spatial_scope!r}; "
+                    "a country-level figure must use spatial_scope 'national'"
+                )
             if measurement.location_id and measurement.location_id not in location_ids:
                 problems.append(
                     f"{path.name}: {measurement.measurement_id} has unknown location_id"

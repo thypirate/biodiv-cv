@@ -349,6 +349,54 @@ def test_build_rejects_a_series_mixing_scopes(tmp_path, monkeypatch, capsys):
     assert "series_id" in error
 
 
+def test_build_rejects_a_country_figure_marked_as_an_island(
+    tmp_path, monkeypatch, capsys
+):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,Citation",
+        measurement_csv=(
+            "measurement_id,dataset_id,event_date,island_id,measurement_type,"
+            "measurement_value,spatial_scope,coverage,series_id\n"
+            "m1,example,2024,boa-vista,nest_count,3311,island_wide,Cabo Verde,s1\n"
+        ),
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "Cabo Verde" in error
+    assert "country" in error
+
+
+def test_build_rejects_a_national_figure_with_an_island_id(
+    tmp_path, monkeypatch, capsys
+):
+    from scripts import build_local_seed as seed
+
+    _write_seed_source(
+        tmp_path,
+        "example,Example,Publisher,,report_extract,CC BY 4.0,public,Citation",
+        measurement_csv=(
+            "measurement_id,dataset_id,event_date,island_id,measurement_type,"
+            "measurement_value,spatial_scope,coverage,series_id\n"
+            "m1,example,2024,boa-vista,nest_count,3311,national,Cabo Verde,s1\n"
+        ),
+    )
+    monkeypatch.setattr(seed, "SRC", tmp_path)
+
+    with pytest.raises(SystemExit):
+        seed.build(offline=True, with_inat=False)
+
+    error = capsys.readouterr().err
+    assert "national figure" in error
+    assert "island_id" in error
+
+
 def test_build_rejects_beach_location_for_sensitive_species(
     tmp_path, monkeypatch, capsys
 ):

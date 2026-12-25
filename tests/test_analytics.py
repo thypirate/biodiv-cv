@@ -1,5 +1,7 @@
 """Route tests for the analytics endpoints over the bundled local data."""
 
+from app.data.reference import ISLANDS
+
 
 def test_timeseries_keeps_monitoring_scopes_apart(client):
     body = client.get(
@@ -102,6 +104,28 @@ def test_endemism_reports_island_share_and_national_series(client):
     assert national[("livro-branco-2020", "2015")]["endemic_species_count"] == 587
 
 
+def test_island_indicators_never_use_country_level_figures(client):
+    island_ids = {island.id for island in ISLANDS}
+    richness = client.get("/v1/analytics/species-richness").json()
+    endemism = client.get("/v1/analytics/endemism").json()
+
+    for row in richness["results"]:
+        assert row["island_id"] in island_ids
+        assert row["island"] != "Cabo Verde"
+        assert row["species_count"] not in {3251, 3309, 3311, 6332}
+
+    for row in endemism["results"]:
+        assert row["island_id"] in island_ids
+        assert row["island"] != "Cabo Verde"
+        assert row["species_count"] not in {3251, 3309, 3311, 6332}
+        assert row["endemic_species_count"] not in {540, 553, 587}
+
+    national = {(row["dataset_id"], row["period"]): row for row in endemism["national"]}
+    assert national[("ine-2016", "2016")]["species_count"] == 3311
+    assert national[("ine-2016", "2016")]["endemic_species_count"] == 553
+    assert national[("livro-branco-2020", "2015")]["endemic_species_count"] == 587
+
+
 def test_conservation_groups_national_statuses_and_indicator(client):
     body = client.get("/v1/analytics/conservation").json()
     by_status = {row["status"]: row for row in body["by_status"]}
@@ -126,6 +150,25 @@ def test_conservation_groups_national_statuses_and_indicator(client):
     ]
     assert "livro-branco-2020" in body["sources"]
     assert "romeiras-2015" in body["sources"]
+
+
+def test_timeseries_keeps_different_beach_and_island_coverage_apart(client):
+    body = client.get(
+        "/v1/analytics/timeseries",
+        params={"island": "boa-vista", "type": "carcasses_removed"},
+    ).json()
+    series = {item["series_id"]: item for item in body["series"]}
+
+    assert set(series) == {
+        "monitored_beaches:boa-vista:carcasses_removed:individuals:caretta-caretta:-",
+        "island_wide:boa-vista:carcasses_removed:individuals:caretta-caretta:-",
+    }
+    assert series[
+        "monitored_beaches:boa-vista:carcasses_removed:individuals:caretta-caretta:-"
+    ]["coverage"] == "about 15 km of beach"
+    assert series[
+        "island_wide:boa-vista:carcasses_removed:individuals:caretta-caretta:-"
+    ]["coverage"] == "around 70 kilometres of beach"
 
 
 def test_seasonality_reports_months_covered_by_each_season(client):

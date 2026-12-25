@@ -472,3 +472,17 @@ endemism shares and national series, conservation categories and indicator,
 and season months. `test_measurements_state_scope_and_series` checks the
 formal fields on every bundled row, and
 `test_build_rejects_a_series_mixing_scopes` checks the build guard.
+
+**Source wording and country guard.** `spatial_scope`, `coverage` and
+`series_id` were checked against each source. The livro-branco forest figures
+cover the forested areas of the five Natural Parks, not only Santiago and Fogo;
+the Turtle Foundation coverages now quote the report's wording (30 km, 35 km,
+beaches of Boa Vista, 3.4 kilometres of beach, and so on). Carcasses removed
+over 15 km in 2023 and over around 70 km across 2023-2024 are separate series.
+The build now rejects a national figure with an `island_id`, or a non-national
+figure with the country label `Cabo Verde`. The island species-richness and
+endemism routes accept only known island ids with whole-island scope and no
+country label; national figures stay in the endemism `national` list.
+`test_island_indicators_never_use_country_level_figures`,
+`test_build_rejects_a_country_figure_marked_as_an_island` and
+`test_build_rejects_a_national_figure_with_an_island_id` check this.

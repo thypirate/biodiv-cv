@@ -176,14 +176,27 @@ async def _island_indicators(request: Request) -> tuple[list[dict[str, Any]], li
     return rows, islands
 
 
-def _island_total_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _island_total_rows(
+    rows: list[dict[str, Any]], island_ids: set[str]
+) -> list[dict[str, Any]]:
+    """Whole-island species indicators only, never a country-level figure.
+
+    A row must name a known island, be classified as whole-island scope, and
+    must not carry the country label. This keeps a national total from showing
+    up as an island figure even if its scope were mistyped.
+    """
     return [
         row
         for row in rows
         if row.get("spatial_scope") == "island_wide"
         and row.get("measurement_type") in {"species_count", "endemic_species_count"}
         and (row.get("taxonomic_group") or "Total") == "Total"
-        and row.get("island_id")
+        and row.get("island_id") in island_ids
+        and "cabo verde"
+        not in {
+            (row.get("coverage") or "").strip().casefold(),
+            (row.get("location_label") or "").strip().casefold(),
+        }
         and row.get("event_date")
     ]
 
@@ -218,9 +231,10 @@ def _island_periods(rows: list[dict[str, Any]]) -> dict[tuple[str, str], dict[st
 async def species_richness(request: Request) -> SpeciesRichnessReport:
     connection = request.app.state.database
     rows, islands = await _island_indicators(request)
+    island_ids = {island["id"] for island in islands}
     entries = {
         key: entry
-        for key, entry in _island_periods(_island_total_rows(rows)).items()
+        for key, entry in _island_periods(_island_total_rows(rows, island_ids)).items()
         if entry["species_count"] is not None
     }
     by_id = {island["id"]: island["name"] for island in islands}
@@ -259,7 +273,8 @@ async def species_richness(request: Request) -> SpeciesRichnessReport:
 async def endemism(request: Request) -> EndemismReport:
     connection = request.app.state.database
     rows, islands = await _island_indicators(request)
-    entries = _island_periods(_island_total_rows(rows))
+    island_ids = {island["id"] for island in islands}
+    entries = _island_periods(_island_total_rows(rows, island_ids))
     by_id = {island["id"]: island["name"] for island in islands}
     order = {island["id"]: index for index, island in enumerate(islands)}
 
@@ -284,7 +299,7 @@ async def endemism(request: Request) -> EndemismReport:
 
     national: dict[tuple[str, str], dict[str, Any]] = {}
     for row in rows:
-        if row.get("spatial_scope") != "national":
+        if row.get("spatial_scope") != "national" or row.get("island_id"):
             continue
         if row.get("measurement_type") not in {"species_count", "endemic_species_count"}:
             continue
