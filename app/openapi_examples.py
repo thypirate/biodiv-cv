@@ -126,6 +126,11 @@ SPECIES_DETAIL_EXAMPLE = {
     "gbif_url": "https://www.gbif.org/species/2768857",
 }
 
+SPECIES_TOP_EXAMPLE = {
+    "results": [SPECIES_DETAIL_EXAMPLE],
+    "unavailable": [2481519],
+}
+
 OBSERVATIONS_PAGE_EXAMPLE = {
     "_links": {
         "self": {"href": "/v1/observations?limit=20&offset=0", "title": "This page"},

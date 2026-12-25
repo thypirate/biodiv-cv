@@ -93,6 +93,27 @@ class NationalProtection(BaseModel):
     source: str = "local checklist (see /v1/sources)"
 
 
+class SpeciesRanking(Linked):
+    """Light ranking item: names, rank and record count only."""
+
+    gbif_key: int | None = None
+    scientific_name: str
+    canonical_name: str | None = None
+    authorship: str | None = None
+    rank: str | None = None
+    occurrence_count_cv: int | None = None
+
+
+class SpeciesTop(BaseModel, Generic[T]):
+    """A ranked species list plus the keys that failed to load."""
+
+    results: list[T]
+    unavailable: list[int] = Field(
+        default_factory=list,
+        description="GBIF species keys whose detail could not be loaded",
+    )
+
+
 class SpeciesDetail(Species):
     conservation: ConservationStatus | None = None
     national_protection: list[NationalProtection] = Field(

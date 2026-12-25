@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
@@ -10,13 +11,26 @@ from app.links import page_links
 from app.openapi_examples import (
     SPECIES_DETAIL_EXAMPLE,
     SPECIES_SEARCH_PAGE_EXAMPLE,
+    SPECIES_TOP_EXAMPLE,
     ok_example,
 )
 from app.rate_limiter import limiter
-from app.schemas import ConservationStatus, NationalProtection, Page, Species, SpeciesDetail
+from app.schemas import (
+    ConservationStatus,
+    NationalProtection,
+    Page,
+    Species,
+    SpeciesDetail,
+    SpeciesRanking,
+    SpeciesTop,
+)
 from app.sources import gbif, wikipedia
 
 router = APIRouter(prefix="/v1/species", tags=["species"])
+
+# One detail build fans out to several upstream sources. A top-50 request
+# must not start all of them at once, so bound the builds in flight.
+_TOP_CONCURRENCY = 8
 
 
 @router.get(
@@ -48,27 +62,45 @@ async def search(
 
 @router.get(
     "/top",
-    response_model=list[SpeciesDetail],
+    response_model=SpeciesTop[SpeciesDetail | SpeciesRanking],
     summary="Most-recorded species in Cape Verde",
-    responses=ok_example([SPECIES_DETAIL_EXAMPLE]),
+    responses=ok_example(SPECIES_TOP_EXAMPLE),
 )
 @limiter.limit("20/minute")
-async def top(request: Request, limit: int = Query(10, ge=1, le=50)) -> list[SpeciesDetail]:
-
+async def top(
+    request: Request,
+    limit: int = Query(10, ge=1, le=50),
+    fields: Literal["full", "light"] = Query(
+        "full", description="Use light for ranking fields only, with no enrichment calls"
+    ),
+) -> SpeciesTop[SpeciesDetail | SpeciesRanking]:
     counts = await gbif.top_species(limit)
-    details = await asyncio.gather(
-        *(
-            _build_detail(
+    semaphore = asyncio.Semaphore(_TOP_CONCURRENCY)
+
+    async def build(row: dict[str, Any]) -> SpeciesDetail | SpeciesRanking:
+        async with semaphore:
+            if fields == "light":
+                return await _build_ranking(row["key"], known_count=row["count"])
+            return await _build_detail(
                 request.app.state.database,
                 row["key"],
                 with_summary=False,
                 known_count=row["count"],
             )
-            for row in counts
-        ),
-        return_exceptions=True,
+
+    outcomes = await asyncio.gather(
+        *(build(row) for row in counts), return_exceptions=True
     )
-    return [item for item in details if isinstance(item, SpeciesDetail)]
+    results: list[SpeciesDetail | SpeciesRanking] = []
+    unavailable: list[int] = []
+    for row, outcome in zip(counts, outcomes, strict=True):
+        if isinstance(outcome, BaseException):
+            unavailable.append(row["key"])
+        else:
+            results.append(outcome)
+    return SpeciesTop[SpeciesDetail | SpeciesRanking](
+        results=results, unavailable=unavailable
+    )
 
 
 @router.get("/resolve", response_model=SpeciesDetail, summary="Resolve a scientific name to a species")
@@ -100,6 +132,23 @@ async def conservation(request: Request, key: int) -> ConservationStatus:
     if status is None:
         raise HTTPException(status_code=404, detail="No IUCN Red List assessment linked to this taxon")
     return status
+
+
+async def _build_ranking(key: int, *, known_count: int | None) -> SpeciesRanking:
+    """Light ranking item: one GBIF lookup, with no enrichment or local queries."""
+    raw = await gbif.species_detail(key)
+    if not raw:
+        raise HTTPException(status_code=404, detail=f"GBIF species {key} not found")
+    base = gbif.to_species(raw)
+    return SpeciesRanking(
+        gbif_key=base.gbif_key,
+        scientific_name=base.scientific_name,
+        canonical_name=base.canonical_name,
+        authorship=base.authorship,
+        rank=base.rank,
+        occurrence_count_cv=known_count,
+        links=base.links,
+    )
 
 
 async def _build_detail(

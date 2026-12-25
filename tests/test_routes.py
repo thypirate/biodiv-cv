@@ -1,13 +1,22 @@
 """Route-level tests. Upstream adapters are stubbed so the suite never
 touches the network."""
 
+import asyncio
 from typing import Any
 
 import pytest
 from fastapi import HTTPException
 from pydantic import TypeAdapter
 
-from app.schemas import ChecklistTaxon, Occurrence, Page, Species, SpeciesDetail
+from app.schemas import (
+    ChecklistTaxon,
+    Occurrence,
+    Page,
+    Species,
+    SpeciesDetail,
+    SpeciesRanking,
+    SpeciesTop,
+)
 from app.sources import gbif, inaturalist, protectedplanet
 from tests.test_normalizers import GBIF_OCCURRENCE, GBIF_SPECIES
 
@@ -496,8 +505,93 @@ def test_top_reuses_facet_count(client, monkeypatch, known):
     monkeypatch.setattr(gbif, "iucn_category", AsyncMock(return_value=None))
     response = client.get("/v1/species/top?limit=1")
     assert response.status_code == 200
-    assert response.json()[0]["occurrence_count_cv"] == known
+    body = response.json()
+    assert body["results"][0]["occurrence_count_cv"] == known
+    assert body["unavailable"] == []
     count.assert_not_awaited()
+
+
+def test_top_bounds_concurrent_detail_builds(client, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from app.routers import species as species_router
+
+    active = 0
+    peak = 0
+
+    async def detail(key):
+        nonlocal active, peak
+        active += 1
+        peak = max(peak, active)
+        await asyncio.sleep(0.01)
+        active -= 1
+        return GBIF_SPECIES
+
+    rows = [{"key": 2481518 + i, "count": i} for i in range(20)]
+    monkeypatch.setattr(gbif, "top_species", AsyncMock(return_value=rows))
+    monkeypatch.setattr(gbif, "species_detail", detail)
+    monkeypatch.setattr(gbif, "vernacular_names", AsyncMock(return_value=[]))
+    monkeypatch.setattr(gbif, "iucn_category", AsyncMock(return_value=None))
+
+    response = client.get("/v1/species/top?limit=20")
+
+    assert response.status_code == 200
+    assert len(response.json()["results"]) == 20
+    assert 1 < peak <= species_router._TOP_CONCURRENCY
+
+
+def test_top_light_fields_skip_enrichment(client, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    names = AsyncMock(return_value=["cagarra-de-cabo-verde"])
+    iucn = AsyncMock(return_value=None)
+    monkeypatch.setattr(gbif, "top_species", AsyncMock(
+        return_value=[{"key": 2481518, "count": 1078}]))
+    monkeypatch.setattr(gbif, "species_detail", AsyncMock(return_value=GBIF_SPECIES))
+    monkeypatch.setattr(gbif, "vernacular_names", names)
+    monkeypatch.setattr(gbif, "iucn_category", iucn)
+
+    body = client.get("/v1/species/top?limit=1&fields=light").json()
+
+    item = body["results"][0]
+    assert set(item) == {
+        "_links",
+        "gbif_key",
+        "scientific_name",
+        "canonical_name",
+        "authorship",
+        "rank",
+        "occurrence_count_cv",
+    }
+    assert item["occurrence_count_cv"] == 1078
+    assert item["scientific_name"] == GBIF_SPECIES["scientificName"]
+    names.assert_not_awaited()
+    iucn.assert_not_awaited()
+
+
+def test_top_reports_species_keys_that_fail_to_load(client, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    async def detail(key):
+        if key == 10:
+            return None  # becomes a 404 inside the detail build
+        if key == 11:
+            raise HTTPException(status_code=502, detail="GBIF failed")
+        return GBIF_SPECIES
+
+    monkeypatch.setattr(gbif, "top_species", AsyncMock(return_value=[
+        {"key": 2481518, "count": 3},
+        {"key": 10, "count": 2},
+        {"key": 11, "count": 1},
+    ]))
+    monkeypatch.setattr(gbif, "species_detail", detail)
+    monkeypatch.setattr(gbif, "vernacular_names", AsyncMock(return_value=[]))
+    monkeypatch.setattr(gbif, "iucn_category", AsyncMock(return_value=None))
+
+    body = client.get("/v1/species/top?limit=3").json()
+
+    assert [item["gbif_key"] for item in body["results"]] == [2481518]
+    assert body["unavailable"] == [10, 11]
 
 
 def test_homepage_serves_search_page(client):
@@ -593,7 +687,7 @@ def test_observations_openapi_describes_rolling_paging(client):
         ("/v1/checklist", Page[ChecklistTaxon]),
         ("/v1/species/{key}", SpeciesDetail),
         ("/v1/observations", Page[Occurrence]),
-        ("/v1/species/top", list[SpeciesDetail]),
+        ("/v1/species/top", SpeciesTop[SpeciesDetail | SpeciesRanking]),
         ("/v1/species/search", Page[Species]),
         ("/v1/checklist/statuses", list[dict[str, Any]]),
     ],

@@ -98,7 +98,7 @@ Copy `.env.example` to `.env` to change settings. Every variable is prefixed
 | `GET /health`                          | Liveness, plus cache hit rate and what the cache has done since boot                                      |
 | `GET /v1/species/search?q=`            | Search the GBIF backbone by scientific or common name                                                     |
 | `GET /v1/species/resolve?name=`        | Fuzzy-match a scientific name to a full profile                                                           |
-| `GET /v1/species/top?limit=`           | Most-recorded species in Cape Verde                                                                       |
+| `GET /v1/species/top?limit=`           | Most-recorded species in Cape Verde; `fields=light` skips enrichment                                      |
 | `GET /v1/species/{key}`                | Merged profile: taxonomy, common names, IUCN status, Wikipedia summary, record count, national protection |
 | `GET /v1/species/{key}/conservation`   | IUCN Red List category alone                                                                              |
 | `GET /v1/occurrences`                  | Records in Cape Verde — filter by taxon, name, year, basis of record, coordinates                         |
