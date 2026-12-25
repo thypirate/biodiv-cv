@@ -101,11 +101,14 @@ Copy `.env.example` to `.env` to change settings. Every variable is prefixed
 | `GET /v1/species/top?limit=`           | Most-recorded species as `{"results": [...], "unavailable": [keys]}`; `fields=light` skips enrichment      |
 | `GET /v1/species/{key}`                | Merged profile: taxonomy, common names, IUCN status, Wikipedia summary, record count, national protection |
 | `GET /v1/species/{key}/conservation`   | IUCN Red List category alone                                                                              |
-| `GET /v1/occurrences`                  | Records in Cape Verde — filter by taxon, name, year, basis of record, coordinates                         |
+| `GET /v1/occurrences`                  | Records in Cape Verde — filter by taxon, name, year, island, basis of record, coordinates                |
+| `GET /v1/occurrences/geojson`          | Occurrence records as a GeoJSON FeatureCollection                                                         |
+| `GET /v1/occurrences/clusters`         | Occurrence records grouped into GeoJSON map markers with counts                                           |
 | `GET /v1/occurrences/stats`            | National totals, breakdown by kingdom, basis of record and year                                           |
 | `GET /v1/observations`                 | Community observations from iNaturalist                                                                   |
 | `GET /v1/protected-areas`              | All 47 protected areas, filterable by island and legal category                                           |
 | `GET /v1/protected-areas/designations` | The five legal categories, with counts and total area                                                     |
+| `GET /v1/protected-areas/geojson`      | Protected areas as GeoJSON; uses source polygons when available, else bounding boxes                      |
 | `GET /v1/protected-areas/{id}`         | One protected area, with area, centroid, bbox and establishing decree                                     |
 | `GET /v1/islands`                      | The ten islands, with area and highest point                                                              |
 | `GET /v1/islands/{id}`                 | One island                                                                                                |

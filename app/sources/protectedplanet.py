@@ -20,6 +20,10 @@ def _to_area(raw: dict[str, Any]) -> ProtectedArea:
     lat, lon = raw.get("latitude"), raw.get("longitude")
     locations = raw.get("locations") or []
     wdpa_id = raw.get("wdpa_id")
+    geometry = raw.get("geometry")
+    feature = raw.get("geojson")
+    if not isinstance(geometry, dict) and isinstance(feature, dict):
+        geometry = feature.get("geometry")
     return ProtectedArea(
         id=str(wdpa_id or raw.get("id")),
         name=raw.get("name") or raw.get("original_name") or "unnamed",
@@ -31,12 +35,15 @@ def _to_area(raw: dict[str, Any]) -> ProtectedArea:
         wdpa_id=wdpa_id,
         coordinates=Coordinates(latitude=lat, longitude=lon) if lat and lon else None,
         url=raw.get("links", {}).get("protected_planet") if isinstance(raw.get("links"), dict) else None,
+        geometry=geometry if isinstance(geometry, dict) else None,
         data_quality="wdpa",
     )
 
 
 @cached_redis(ttl=settings.cache_ttl_long)
-async def list_areas(limit: int = 50, page: int = 1) -> list[ProtectedArea] | None:
+async def list_areas(
+    limit: int = 50, page: int = 1, *, with_geometry: bool = False
+) -> list[ProtectedArea] | None:
     if not enabled():
         return None
     data = await get_json(
@@ -46,6 +53,7 @@ async def list_areas(limit: int = 50, page: int = 1) -> list[ProtectedArea] | No
             "country": "CPV",
             "per_page": limit,
             "page": page,
+            "with_geometry": "true" if with_geometry else None,
         },
         source="Protected Planet",
     )

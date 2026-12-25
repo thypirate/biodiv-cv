@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Generic, Literal, TypeVar
+from typing import Any, Generic, Literal, TypeVar
 
 from pydantic import BaseModel, Field
 
@@ -134,6 +134,23 @@ class Coordinates(BaseModel):
     uncertainty_m: float | None = None
 
 
+class GeoJSONFeature(BaseModel):
+    type: Literal["Feature"] = "Feature"
+    geometry: dict[str, Any] | None = None
+    properties: dict[str, Any] = Field(default_factory=dict)
+    bbox: list[float] | None = None
+
+
+class GeoJSONFeatureCollection(BaseModel):
+    type: Literal["FeatureCollection"] = "FeatureCollection"
+    features: list[GeoJSONFeature]
+    total: int | None = None
+    limit: int | None = None
+    offset: int | None = None
+    retrieved_at: str | None = None
+    sources: list[str] = Field(default_factory=list)
+
+
 class Occurrence(Linked):
     id: str
     source: Literal["gbif", "inaturalist"]
@@ -175,6 +192,9 @@ class ProtectedArea(BaseModel):
     )
     bbox: list[float] | None = Field(
         None, description="[west, south, east, north] in EPSG:4326"
+    )
+    geometry: dict[str, Any] | None = Field(
+        None, description="GeoJSON Polygon or MultiPolygon when the source provides it"
     )
     legal_instrument: str | None = Field(
         None, description="The decree that established or regulates the area"

@@ -234,9 +234,125 @@ def test_occurrences_resolve_name_to_taxon_key(client, monkeypatch):
     monkeypatch.setattr(gbif, "match_name", match)
     monkeypatch.setattr(gbif, "search_occurrences", search)
 
-    body = client.get("/v1/occurrences?scientific_name=Calonectris edwardsii").json()
+    body = client.get("/v1/occurrences?scientific_name=Calonectris edwardsii&island=Sal").json()
     assert seen["taxon_key"] == 2481518
+    assert seen["island"] == "Sal"
     assert body["results"][0]["source"] == "gbif"
+
+
+def test_occurrences_geojson_returns_map_features(client, monkeypatch):
+    seen = {}
+
+    async def search(**kwargs):
+        seen.update(kwargs)
+        return {
+            "count": 2,
+            "results": [
+                GBIF_OCCURRENCE,
+                {
+                    **GBIF_OCCURRENCE,
+                    "key": 2,
+                    "decimalLatitude": None,
+                    "decimalLongitude": None,
+                },
+            ],
+            "_retrieved_at": "2026-12-25T00:00:00Z",
+        }
+
+    monkeypatch.setattr(gbif, "search_occurrences", search)
+    body = client.get(
+        "/v1/occurrences/geojson?island=Sal&year=2026&has_coordinate=true&q=Caretta"
+    ).json()
+
+    assert seen["island"] == "Sal"
+    assert seen["year"] == "2026"
+    assert seen["has_coordinate"] is True
+    assert body["type"] == "FeatureCollection"
+    assert body["total"] == 2
+    assert body["retrieved_at"] == "2026-12-25T00:00:00Z"
+    assert len(body["features"]) == 1  # the record without coordinates is skipped
+    feature = body["features"][0]
+    assert feature["geometry"] == {"type": "Point", "coordinates": [-25.0, 16.9]}
+    assert feature["properties"]["id"] == str(GBIF_OCCURRENCE["key"])
+    assert feature["properties"]["scientific_name"] == GBIF_OCCURRENCE["scientificName"]
+
+
+def test_occurrence_clusters_group_nearby_points(client, monkeypatch):
+    rows = [
+        {**GBIF_OCCURRENCE, "key": 1, "decimalLatitude": 16.91, "decimalLongitude": -25.01},
+        {**GBIF_OCCURRENCE, "key": 2, "decimalLatitude": 16.92, "decimalLongitude": -25.02},
+        {**GBIF_OCCURRENCE, "key": 3, "decimalLatitude": 15.10, "decimalLongitude": -23.60},
+    ]
+    seen = {}
+
+    async def search(**kwargs):
+        seen.update(kwargs)
+        return {
+            "count": 10,
+            "results": rows,
+            "_retrieved_at": "2026-12-25T00:00:00Z",
+        }
+
+    monkeypatch.setattr(gbif, "search_occurrences", search)
+    body = client.get(
+        "/v1/occurrences/clusters?cell_size=0.5&island=Sal&has_coordinate=true"
+    ).json()
+
+    assert seen["island"] == "Sal"
+    assert seen["has_coordinate"] is True
+    assert body["type"] == "FeatureCollection"
+    assert body["total"] == 10
+    assert [feature["properties"]["count"] for feature in body["features"]] == [2, 1]
+    first = body["features"][0]["geometry"]["coordinates"]
+    assert first == [-25.015, 16.915]
+    assert body["features"][1]["geometry"]["coordinates"] == [-23.6, 15.1]
+
+
+def test_protected_areas_geojson_uses_bbox_when_no_polygon(client, monkeypatch):
+    async def no_token(**_):
+        return None
+
+    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+    body = client.get("/v1/protected-areas/geojson?island=Sal").json()
+
+    assert body["type"] == "FeatureCollection"
+    assert body["total"] == 11
+    assert body["sources"] == ["ingt"]
+    feature = body["features"][0]
+    assert feature["geometry"]["type"] == "Polygon"
+    assert len(feature["geometry"]["coordinates"][0]) == 5
+    assert feature["properties"]["geometry_source"] == "bbox"
+    assert feature["properties"]["island"] == "Sal"
+    assert feature["bbox"]
+
+
+def test_protected_areas_geojson_uses_source_polygon(client, monkeypatch):
+    from app.schemas import ProtectedArea
+
+    geometry = {
+        "type": "Polygon",
+        "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]],
+    }
+
+    async def live(*, limit, with_geometry=False):
+        assert limit == 100
+        assert with_geometry is True
+        return [
+            ProtectedArea(
+                id="pa-test",
+                name="Test area",
+                bbox=[0, 0, 1, 1],
+                geometry=geometry,
+                data_quality="wdpa",
+            )
+        ]
+
+    monkeypatch.setattr(protectedplanet, "list_areas", live)
+    body = client.get("/v1/protected-areas/geojson").json()
+
+    assert body["sources"] == ["protected-planet"]
+    assert body["features"][0]["geometry"] == geometry
+    assert body["features"][0]["properties"]["geometry_source"] == "polygon"
 
 
 def test_occurrences_unknown_name_404(client, monkeypatch):
