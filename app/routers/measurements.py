@@ -62,31 +62,7 @@ async def list_measurements(
 @router.get("/types", summary="Measurement types in use, with counts")
 @limiter.limit("120/minute")
 async def types(request: Request) -> list[dict[str, Any]]:
-    counts: dict[str, dict[str, Any]] = {}
-    rows = await database.all_measurements(request.app.state.database)
-    for row in rows:
-        measurement = Measurement.model_validate(row)
-        row = counts.setdefault(
-            measurement.measurement_type,
-            {
-                "measurement_type": measurement.measurement_type,
-                "count": 0,
-                "units": set(),
-                "datasets": set(),
-            },
-        )
-        row["count"] += 1
-        if measurement.measurement_unit:
-            row["units"].add(measurement.measurement_unit)
-        row["datasets"].add(measurement.dataset_id)
-
-    return sorted(
-        (
-            {**row, "units": sorted(row["units"]), "datasets": sorted(row["datasets"])}
-            for row in counts.values()
-        ),
-        key=lambda row: -row["count"],
-    )
+    return await database.measurement_types(request.app.state.database)
 
 
 @router.get("/{measurement_id}", response_model=Measurement, summary="A single measurement")

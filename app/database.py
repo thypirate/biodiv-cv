@@ -238,10 +238,25 @@ async def measurement_page(
     return total, rows, sources
 
 
-async def all_measurements(connection: aiosqlite.Connection) -> list[dict]:
-    return await _payloads(
-        connection, "SELECT payload FROM local_measurements ORDER BY rowid"
-    )
+async def measurement_types(connection: aiosqlite.Connection) -> list[dict]:
+    """Counts per measurement type, with the units and datasets each one uses."""
+    async with connection.execute(
+        "SELECT measurement_type, COUNT(*) AS count, "
+        "GROUP_CONCAT(DISTINCT measurement_unit) AS units, "
+        "GROUP_CONCAT(DISTINCT dataset_id) AS datasets "
+        "FROM local_measurements "
+        "GROUP BY measurement_type ORDER BY count DESC, measurement_type"
+    ) as cursor:
+        rows = await cursor.fetchall()
+    return [
+        {
+            "measurement_type": row["measurement_type"],
+            "count": row["count"],
+            "units": sorted(u for u in (row["units"] or "").split(",") if u),
+            "datasets": sorted(d for d in (row["datasets"] or "").split(",") if d),
+        }
+        for row in rows
+    ]
 
 
 async def measurement(connection: aiosqlite.Connection, measurement_id: str) -> dict | None:

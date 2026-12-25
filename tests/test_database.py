@@ -65,6 +65,47 @@ def test_checklist_search_matches_a_kriolu_name(tmp_path):
     assert rows[0]["vernacular_kea"] == "Pardal"
 
 
+def test_measurement_types_aggregates_in_sql(tmp_path):
+    path = tmp_path / "seed.sqlite3"
+    connection = sqlite3.connect(path)
+    connection.execute(
+        "CREATE TABLE local_measurements (measurement_type TEXT, measurement_unit TEXT, "
+        "dataset_id TEXT)"
+    )
+    rows = [
+        ("nest_count", "nests", "ine-2016"),
+        ("nest_count", "nests", "turtle-foundation"),
+        ("nest_count", None, "ine-2016"),
+        ("species_count", "species", "ine-2016"),
+    ]
+    connection.executemany("INSERT INTO local_measurements VALUES (?, ?, ?)", rows)
+    connection.execute("PRAGMA user_version = 1")
+    connection.commit()
+    connection.close()
+
+    async def check():
+        db = await open_database(path)
+        try:
+            return await database.measurement_types(db)
+        finally:
+            await db.close()
+
+    assert asyncio.run(check()) == [
+        {
+            "measurement_type": "nest_count",
+            "count": 3,
+            "units": ["nests"],
+            "datasets": ["ine-2016", "turtle-foundation"],
+        },
+        {
+            "measurement_type": "species_count",
+            "count": 1,
+            "units": ["species"],
+            "datasets": ["ine-2016"],
+        },
+    ]
+
+
 def test_redis_is_required_outside_test_mode(monkeypatch):
     class UnavailableRedis:
         async def ping(self):
