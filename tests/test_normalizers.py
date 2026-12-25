@@ -93,6 +93,36 @@ def test_gbif_species_prefers_portuguese_then_english():
     assert species.taxonomy.class_ == "Aves"
 
 
+def test_gbif_name_match_exposes_confidence_and_rank():
+    exact = gbif.to_name_match(
+        "Caretta caretta",
+        {
+            "usageKey": 8894817,
+            "matchType": "EXACT",
+            "confidence": 99,
+            "rank": "SPECIES",
+            "scientificName": "Caretta caretta (Linnaeus, 1758)",
+            "status": "ACCEPTED",
+        },
+    )
+    assert exact.confirmed_species is True
+    assert exact.confidence == 99
+    assert exact.taxon_key == 8894817
+
+    higher = gbif.to_name_match(
+        "Lotus latifolius",
+        {
+            "usageKey": 2965320,
+            "matchType": "HIGHERRANK",
+            "confidence": 94,
+            "rank": "GENUS",
+            "scientificName": "Lotus L.",
+        },
+    )
+    assert higher.confirmed_species is False
+    assert higher.match_type == "HIGHERRANK"
+
+
 def test_inat_observation_normalises():
     occ = inaturalist.to_occurrence(INAT_OBSERVATION)
     assert occ.source == "inaturalist"

@@ -110,7 +110,18 @@ name: str = Query(..., min_length=3)) -> SpeciesDetail:
     match = await gbif.match_name(name)
     if not match:
         raise HTTPException(status_code=404, detail=f"No GBIF backbone match for '{name}'")
-    return await _build_detail(request.app.state.database, match["usageKey"])
+    name_match = gbif.to_name_match(name, match)
+    if not name_match.confirmed_species:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                f"GBIF matched '{name}' to {name_match.matched_name or 'a taxon'} "
+                f"with match type {name_match.match_type} and rank "
+                f"{name_match.rank or 'unknown'}; this is not a confirmed species"
+            ),
+        )
+    detail = await _build_detail(request.app.state.database, match["usageKey"])
+    return detail.model_copy(update={"name_match": name_match})
 
 
 @router.get(

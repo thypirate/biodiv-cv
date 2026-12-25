@@ -161,10 +161,11 @@ class Resolver:
             if self.calls % 50 == 0:
                 self.save()  # a first run is ~1000 requests; do not lose them to a Ctrl-C
 
+        confidence = row.get("gbif_confidence")
         return {
             "usageKey": int(row["gbif_usage_key"]) if row.get("gbif_usage_key") else None,
             "matchType": row.get("gbif_match_type") or "NONE",
-            "confidence": row.get("gbif_confidence") or None,
+            "confidence": int(confidence) if confidence else None,
             "scientificName": row.get("accepted_name") or None,
         }
 
@@ -409,6 +410,7 @@ def build(*, offline: bool, with_inat: bool) -> tuple[list, list, list, list[str
         match = matches.get((taxon.scientific_name, taxon.kingdom)) or {}
         taxon.gbif_usage_key = match.get("usageKey")
         taxon.gbif_match_type = match.get("matchType") or "NONE"
+        taxon.gbif_confidence = match.get("confidence")
         taxon.accepted_name = match.get("scientificName")
         if taxon.gbif_match_type != "EXACT":
             unmatched.append(

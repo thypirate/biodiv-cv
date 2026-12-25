@@ -58,6 +58,7 @@ CHECKLIST_PAGE_EXAMPLE = {
             "legal_protection": "Decreto-Lei 8/2022, Anexo I",
             "gbif_usage_key": 2768857,
             "gbif_match_type": "EXACT",
+            "gbif_confidence": 99,
             "accepted_name": "Asparagus squarrosus J.A.Schmidt",
             "inat_taxon_id": None,
             "source_section": "Anexo I, Espermatófitas",

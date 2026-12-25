@@ -311,6 +311,39 @@ def _upstream_sources() -> list[SourceDetail]:
             used_for=["protected areas"],
         ),
         SourceDetail(
+            key="obis",
+            name="Ocean Biodiversity Information System (OBIS)",
+            url="https://obis.org",
+            license="Per-dataset (CC0 / CC BY / CC BY-NC)",
+            publisher="Ocean Biodiversity Information System (OBIS), UNESCO-IOC",
+            citation=(
+                "OBIS (2026) Ocean Biodiversity Information System. "
+                "Intergovernmental Oceanographic Commission of UNESCO. https://obis.org"
+            ),
+            notes=(
+                "Marine records in OBIS area 36 (Cape Verde). Many OBIS records "
+                "are also published to GBIF, so OBIS counts stay in their own field "
+                "and are never added to GBIF totals."
+            ),
+            used_for=["marine occurrences", "marine record counts"],
+        ),
+        SourceDetail(
+            key="worms",
+            name="World Register of Marine Species (WoRMS)",
+            url="https://www.marinespecies.org",
+            license="CC BY 4.0",
+            publisher="WoRMS Editorial Board (VLIZ)",
+            citation=(
+                "WoRMS Editorial Board (2026). World Register of Marine Species. "
+                "Available from https://www.marinespecies.org at VLIZ. doi:10.14284/170"
+            ),
+            notes=(
+                "Name checks for marine taxa, with AphiaID and accepted name. "
+                "It does not replace the GBIF backbone match."
+            ),
+            used_for=["marine name checks", "taxonomy"],
+        ),
+        SourceDetail(
             key="protected-planet",
             name="Protected Planet (WDPA)",
             url="https://www.protectedplanet.net",

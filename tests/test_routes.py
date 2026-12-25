@@ -404,6 +404,91 @@ def test_species_detail_merges_every_source(client, monkeypatch):
     assert body["gbif_url"].endswith("/2481518")
 
 
+def test_resolve_exposes_name_match_confidence(client, monkeypatch):
+    from app.sources import wikipedia
+
+    async def match(name):
+        return {
+            "usageKey": 2481518,
+            "matchType": "EXACT",
+            "confidence": 99,
+            "rank": "SPECIES",
+            "scientificName": "Calonectris edwardsii (Oustalet, 1883)",
+            "status": "ACCEPTED",
+        }
+
+    async def detail(key):
+        return GBIF_SPECIES
+
+    async def none(*_args, **_kwargs):
+        return None
+
+    async def count(taxon_key=None):
+        return 0
+
+    monkeypatch.setattr(gbif, "match_name", match)
+    monkeypatch.setattr(gbif, "species_detail", detail)
+    monkeypatch.setattr(gbif, "vernacular_names", none)
+    monkeypatch.setattr(gbif, "iucn_category", none)
+    monkeypatch.setattr(gbif, "occurrence_count", count)
+    monkeypatch.setattr(wikipedia, "summary", none)
+
+    body = client.get("/v1/species/resolve?name=Calonectris%20edwardsii").json()
+
+    assert body["canonical_name"] == "Calonectris edwardsii"
+    assert body["name_match"] == {
+        "query": "Calonectris edwardsii",
+        "source": "gbif",
+        "match_type": "EXACT",
+        "confidence": 99,
+        "taxon_key": 2481518,
+        "aphia_id": None,
+        "matched_name": "Calonectris edwardsii (Oustalet, 1883)",
+        "rank": "SPECIES",
+        "status": "ACCEPTED",
+        "confirmed_species": True,
+    }
+
+
+def test_resolve_rejects_a_higher_rank_match(client, monkeypatch):
+    async def match(name):
+        return {
+            "usageKey": 2965320,
+            "matchType": "HIGHERRANK",
+            "confidence": 94,
+            "rank": "GENUS",
+            "scientificName": "Lotus L.",
+            "status": "ACCEPTED",
+        }
+
+    async def detail(key):
+        raise AssertionError("a higher-rank match must not load a species profile")
+
+    monkeypatch.setattr(gbif, "match_name", match)
+    monkeypatch.setattr(gbif, "species_detail", detail)
+
+    response = client.get("/v1/species/resolve?name=Lotus%20latifolius")
+
+    assert response.status_code == 404
+    detail_text = response.json()["detail"]
+    assert "HIGHERRANK" in detail_text
+    assert "not a confirmed species" in detail_text
+
+
+def test_checklist_higher_rank_match_is_not_linked_as_a_species(client):
+    body = client.get(
+        "/v1/checklist", params={"q": "Lotus latifolius", "limit": 10}
+    ).json()
+    rows = [row for row in body["results"] if row["gbif_match_type"] == "HIGHERRANK"]
+    assert rows
+    taxon = rows[0]
+    links = taxon["_links"]
+    assert "conservation" not in links
+    assert "occurrences" not in links
+    assert links["species"]["href"].startswith("/v1/species/resolve?name=")
+    assert links["species"]["href"] != f"/v1/species/{taxon['gbif_usage_key']}"
+
+
 def test_species_detail_404(client, monkeypatch):
     async def missing(key):
         return None

@@ -114,6 +114,28 @@ class SpeciesTop(BaseModel, Generic[T]):
     )
 
 
+class NameMatch(BaseModel):
+    """How a written name resolved to a taxon, kept apart from the profile.
+
+    A match is not a confirmation: a higher-rank match carries the key of a
+    genus or family, not a species, and `confirmed_species` says so.
+    """
+
+    query: str
+    source: Literal["gbif", "worms"]
+    match_type: str | None = Field(None, description="EXACT, FUZZY, HIGHERRANK or NONE")
+    confidence: int | None = Field(None, description="Match confidence 0-100, when the source states one")
+    taxon_key: int | None = Field(None, description="GBIF usage key, when the source is GBIF")
+    aphia_id: int | None = Field(None, description="WoRMS AphiaID, when the source is WoRMS")
+    matched_name: str | None = None
+    rank: str | None = None
+    status: str | None = Field(None, description="Taxonomic status as the source states it")
+    confirmed_species: bool = Field(
+        False,
+        description="True only when the match is exact or fuzzy at species level or below",
+    )
+
+
 class SpeciesDetail(Species):
     conservation: ConservationStatus | None = None
     national_protection: list[NationalProtection] = Field(
@@ -126,6 +148,9 @@ class SpeciesDetail(Species):
         None, description="GBIF occurrence records for this taxon in Cape Verde"
     )
     gbif_url: str | None = None
+    name_match: NameMatch | None = Field(
+        None, description="Name match details, set by /v1/species/resolve"
+    )
 
 
 class Coordinates(BaseModel):
@@ -153,8 +178,11 @@ class GeoJSONFeatureCollection(BaseModel):
 
 class Occurrence(Linked):
     id: str
-    source: Literal["gbif", "inaturalist"]
+    source: Literal["gbif", "inaturalist", "obis"]
     scientific_name: str | None = None
+    aphia_id: int | None = Field(
+        None, description="WoRMS AphiaID when the source states one"
+    )
     vernacular_name: str | None = None
     gbif_species_key: int | None = None
     event_date: str | None = None
@@ -415,6 +443,7 @@ class ChecklistTaxon(Linked):
     legal_protection: str | None = None
     gbif_usage_key: int | None = Field(None, description="Resolved at build time")
     gbif_match_type: str | None = Field(None, description="EXACT, FUZZY, HIGHERRANK or NONE")
+    gbif_confidence: int | None = Field(None, description="GBIF match confidence 0-100, when stated")
     accepted_name: str | None = None
     inat_taxon_id: int | None = None
     source_section: str | None = None
@@ -540,6 +569,44 @@ class SeasonRange(BaseModel):
 class SeasonalityReport(BaseModel):
     seasons: list[SeasonRange]
     sources: list[str] = Field(default_factory=list)
+    retrieved_at: str | None = None
+
+
+class MarineOccurrencePage(BaseModel):
+    """One OBIS page. OBIS pages by cursor, so there is no offset."""
+
+    total: int | None = None
+    limit: int
+    after: str | None = Field(None, description="Cursor used for this page")
+    next_after: str | None = Field(
+        None, description="Pass this occurrence id as `after` for the next page"
+    )
+    end_of_records: bool = False
+    results: list[Occurrence]
+    sources: list[str] = Field(default_factory=list)
+    retrieved_at: str | None = None
+
+
+class MarineSpecies(BaseModel):
+    """A marine name check from WoRMS plus its OBIS record count.
+
+    The OBIS count covers OBIS area 36 (Cape Verde) and stays separate from
+    GBIF totals: many OBIS records are also published to GBIF.
+    """
+
+    query: str
+    name_match: NameMatch
+    accepted_name: str | None = None
+    accepted_aphia_id: int | None = None
+    authority: str | None = None
+    rank: str | None = None
+    taxonomic_status: str | None = Field(None, description="Status as WoRMS states it")
+    worms_url: str | None = None
+    obis_occurrences_cv: int | None = Field(
+        None, description="OBIS records in OBIS area 36 (Cape Verde)"
+    )
+    sources: list[str] = Field(default_factory=list)
+    unavailable_sources: list[str] = Field(default_factory=list)
     retrieved_at: str | None = None
 
 

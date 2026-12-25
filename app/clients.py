@@ -90,6 +90,9 @@ async def get_json(
             if response.status_code == 404:
                 return None
             if response.status_code < 400:
+                # WoRMS answers 204 with no body when a name matches nothing.
+                if response.status_code == 204 or not response.content:
+                    return None
                 data = response.json()
                 if isinstance(data, dict):
                     data["_retrieved_at"] = utc_now()

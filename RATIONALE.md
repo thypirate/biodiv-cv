@@ -486,3 +486,63 @@ country label; national figures stay in the endemism `national` list.
 `test_island_indicators_never_use_country_level_figures`,
 `test_build_rejects_a_country_figure_marked_as_an_island` and
 `test_build_rejects_a_national_figure_with_an_island_id` check this.
+
+## 14. Marine sources and taxonomy-independent name matches
+
+**Problem.** Cabo Verde is an island country, but the API had no marine
+source. OBIS records were missing, and marine names had no check outside the
+GBIF backbone. The GBIF match API also returned a match type and confidence
+that the API threw away, so `/v1/species/resolve` treated a genus-level
+HIGHERRANK match as if it were a confirmed species.
+
+**Change, marine sources.**
+
+- `app/sources/obis.py` queries OBIS occurrences with `areaid=36`, the OBIS
+  area named Cape Verde in `/v3/area`, and normalises them to `Occurrence`
+  with `source: "obis"`, an `aphia_id`, and a link to the OBIS record.
+  `occurrence_count` returns the OBIS total for a name or AphiaID. OBIS pages
+  by cursor (`size` and `after`), not by offset, so the route takes `after`
+  and returns `next_after` as a `MarineOccurrencePage`.
+- `app/sources/worms.py` does an exact WoRMS lookup (`like=false`,
+  `marine_only=true`) and builds a `NameMatch` with the AphiaID, rank and
+  status. WoRMS answers HTTP 204 when a name matches nothing, so
+  `clients.get_json` now returns `None` for an empty body.
+- `GET /v1/marine/occurrences` serves OBIS records as a
+  `MarineOccurrencePage` with cursor paging.
+- `GET /v1/marine/species/{name}` returns the WoRMS match, accepted name and
+  AphiaID, and the OBIS record count in the same box. A higher-rank match is
+  returned with `confirmed_species: false`. An OBIS failure leaves the count
+  null and lists `obis` in `unavailable_sources`. The `areaid` filter replaces an earlier coarse
+bounding box: the box let in records from neighbouring waters, and the live
+API counts differ (`areaid=36` returned 73,594 Cape Verde records in
+total, against 49,640 for the box).
+- `/v1/sources` lists OBIS and WoRMS with their licences and citations. The
+  OBIS note says that many records are also in GBIF.
+
+**Why no double counting.** Both routes are cached through `cached_redis`
+and never add OBIS figures to GBIF figures. The OBIS count lives in its own
+`obis_occurrences_cv` field, and `/v1/occurrences` and its stats still read
+GBIF only. The bounding box is coarse, and the response says so.
+
+**Change, name matches.**
+
+- `NameMatch` carries `match_type`, `confidence`, `rank`, `status`,
+  `taxon_key` or `aphia_id`, and `confirmed_species`. It is true only for an
+  EXACT or FUZZY match at species rank or below. `SpeciesDetail` gains an
+  optional `name_match`, which `/v1/species/resolve` fills.
+- `/v1/species/resolve` now returns 404 for a HIGHERRANK or other
+  non-species match, with the rank and match type in the message, instead of
+  loading the higher taxon as a species profile.
+- `ChecklistTaxon` gains `gbif_confidence`, filled by the seed build. A
+  HIGHERRANK checklist row no longer gets a species profile link; its species
+  link points at resolve instead.
+
+**Test.** `tests/test_marine_routes.py` covers the OBIS normaliser, the
+bounding-box query, WoRMS empty and matched responses, the HTTP 204
+handling, both marine routes, the higher-rank flag, the WoRMS 404, the OBIS
+failure, and the source licences and overlap note. In `tests/test_routes.py`,
+`test_resolve_exposes_name_match_confidence`,
+`test_resolve_rejects_a_higher_rank_match` and
+`test_checklist_higher_rank_match_is_not_linked_as_a_species` cover the name
+match changes. `test_gbif_name_match_exposes_confidence_and_rank` covers the
+GBIF helper.

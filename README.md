@@ -125,6 +125,8 @@ Copy `.env.example` to `.env` to change settings. Every variable is prefixed
 | `GET /v1/checklist/statuses`           | National threat categories, with counts and the labels each source prints                                 |
 | `GET /v1/endemic-species`              | Endemic taxa — filter by island, kingdom, endemism type, establishment means, status and text             |
 | `GET /v1/endemic-species/stats`        | Counts of endemic taxa by endemism type, kingdom, establishment means, national status and island         |
+| `GET /v1/marine/occurrences`           | Marine records from OBIS in OBIS area 36 (Cape Verde); paged by `after` cursor, kept apart from GBIF      |
+| `GET /v1/marine/species/{name}`        | WoRMS name check with AphiaID and accepted name, plus the OBIS record count for that area                 |
 | `GET /v1/measurements`                 | Figures from national statistics and monitoring reports — filter by island, species, type, year           |
 | `GET /v1/measurements/types`           | The measurement vocabulary in use, with counts, units and datasets                                        |
 | `GET /v1/measurements/{id}`            | One measurement, with its provenance                                                                      |

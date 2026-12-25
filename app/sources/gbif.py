@@ -9,6 +9,7 @@ from app.links import occurrence_links, species_links
 from app.schemas import (
     ConservationStatus,
     Coordinates,
+    NameMatch,
     Occurrence,
     Species,
     Taxonomy,
@@ -16,6 +17,8 @@ from app.schemas import (
 
 BASE = settings.gbif_base
 CV = settings.country_code
+
+SPECIES_RANKS = {"SPECIES", "SUBSPECIES", "VARIETY", "FORM", "INFRASPECIFIC_NAME"}
 
 KINGDOMS = {
     0: "incertae sedis",
@@ -56,6 +59,31 @@ def _pick_vernacular(rows: list[dict[str, Any]]) -> list[str]:
         ranked.append((_LANGS.index(lang), name))
     ranked.sort(key=lambda pair: pair[0])
     return list(dict.fromkeys(name for _, name in ranked))
+
+
+def to_name_match(query: str, raw: dict[str, Any]) -> NameMatch:
+    """Describe a GBIF name match, including its confidence and rank.
+
+    A HIGHERRANK match returns the key of a higher taxon, so it is never a
+    confirmed species even when GBIF states a usage key.
+    """
+    match_type = raw.get("matchType")
+    rank = raw.get("rank")
+    confidence = raw.get("confidence")
+    return NameMatch(
+        query=query,
+        source="gbif",
+        match_type=match_type,
+        confidence=int(confidence) if confidence is not None else None,
+        taxon_key=raw.get("usageKey"),
+        matched_name=raw.get("scientificName") or raw.get("canonicalName"),
+        rank=rank,
+        status=raw.get("status"),
+        confirmed_species=(
+            match_type in {"EXACT", "FUZZY"}
+            and (rank or "").upper() in SPECIES_RANKS
+        ),
+    )
 
 
 def to_species(raw: dict[str, Any]) -> Species:

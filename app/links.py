@@ -45,6 +45,11 @@ def occurrence_links(occurrence: Occurrence) -> dict[str, Link]:
         links["source_record"] = Link(
             href=occurrence.url, title=f"Original record on {occurrence.source}"
         )
+    if occurrence.aphia_id:
+        links["worms"] = Link(
+            href=f"https://www.marinespecies.org/aphia.php?p=taxdetails&id={occurrence.aphia_id}",
+            title="WoRMS taxon record",
+        )
     key = occurrence.gbif_species_key
     if key:
         links["species"] = Link(href=f"/v1/species/{key}", title="Species profile")
@@ -149,7 +154,9 @@ def place_species_links(
 def checklist_links(taxon: ChecklistTaxon) -> dict[str, Link]:
     """A listed taxon points at its species profile and what is recorded of it."""
     links: dict[str, Link] = {"dataset": Link(href="/v1/sources", title="Provenance of every source")}
-    key = taxon.gbif_usage_key
+    # A HIGHERRANK match points at a genus or family, so it must not be served
+    # as if it were a species profile.
+    key = None if taxon.gbif_match_type == "HIGHERRANK" else taxon.gbif_usage_key
     if key:
         links["species"] = Link(href=f"/v1/species/{key}", title="Species profile")
         links["conservation"] = Link(

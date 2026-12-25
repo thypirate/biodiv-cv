@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     inat_base: str = "https://api.inaturalist.org/v1"
     wikipedia_base: str = "https://en.wikipedia.org/api/rest_v1"
     protected_planet_base: str = "https://api.protectedplanet.net/v3"
+    obis_base: str = "https://api.obis.org/v3"
+    worms_base: str = "https://www.marinespecies.org/rest"
 
     # iNaturalist place id for Cape Verde (admin_level 0). Override if it ever changes.
     inat_place_id: int = 9445
