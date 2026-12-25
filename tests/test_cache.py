@@ -320,6 +320,74 @@ def test_a_request_takes_over_when_the_other_replica_fails(fake_redis, monkeypat
     assert fake_redis.locks == {}
 
 
+@pytest.fixture
+def clean_stats(monkeypatch):
+    """Each stats test starts from zero, whatever the other tests counted."""
+    stats = dict.fromkeys(cache_module._redis_stats, 0)
+    monkeypatch.setattr(cache_module, "_redis_stats", stats)
+    return cache_module.cache_stats
+
+
+def test_a_fresh_cache_hit_counts_as_a_hit(fake_redis, clean_stats):
+    @cached_redis(ttl=60)
+    async def fetch():
+        return {"ok": True}
+
+    run(lambda: fetch())
+    run(lambda: fetch())
+
+    stats = clean_stats()
+    assert stats["hits"] == 1
+    assert stats["fresh"] == 1
+    assert stats["coalesced"] == 0
+    assert stats["hit_rate"] == 0.5
+
+
+def test_shared_in_process_calls_are_coalesced_not_hits(fake_redis, clean_stats):
+    @cached_redis(ttl=60)
+    async def fetch():
+        await asyncio.sleep(0.01)
+        return {"ok": True}
+
+    assert asyncio.run(burst(fetch)) == [{"ok": True}] * 5
+
+    stats = clean_stats()
+    assert stats["hits"] == 0
+    assert stats["fresh"] == 1
+    assert stats["coalesced"] == 4
+    assert stats["hit_rate"] == 0.0
+
+
+def test_a_lock_waiter_is_coalesced_not_a_hit(fake_redis, clean_stats, monkeypatch):
+    """A replica that waits for another replica's stored value did not hit a
+    warm cache, so hit_rate must not count it as one."""
+    monkeypatch.setattr(cache_module, "_LOCK_POLL_SECONDS", 0.005)
+
+    @cached_redis(ttl=60)
+    async def fetch():
+        return {"name": "upstream"}
+
+    run(lambda: fetch())
+    age_stored_entry(fake_redis)
+    key = next(iter(fake_redis.store))
+    monkeypatch.setattr(cache_module, "_redis_stats", dict.fromkeys(cache_module._redis_stats, 0))
+
+    async def scenario():
+        assert await fake_redis.acquire_lock(f"lock:{key}", "other-replica", 30)
+        waiting = asyncio.create_task(fetch())
+        await asyncio.sleep(0.02)
+        fake_redis.store[key] = json.dumps({"t": time.time(), "v": {"name": "remote"}})
+        fake_redis.locks.clear()
+        return await waiting
+
+    assert asyncio.run(scenario()) == {"name": "remote"}
+    stats = clean_stats()
+    assert stats["hits"] == 0
+    assert stats["fresh"] == 0
+    assert stats["coalesced"] == 1
+    assert stats["hit_rate"] is None
+
+
 def test_the_lock_life_covers_the_longest_upstream_call():
     """The lock must last longer than the timeout and retries of one call."""
     from app.cache import _lock_ttl_seconds

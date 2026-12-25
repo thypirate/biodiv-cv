@@ -3,8 +3,9 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import cast
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
@@ -57,7 +58,14 @@ app = FastAPI(
 
 # App level rate-limiter
 app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)  # type: ignore[arg-type]
+
+def _handle_rate_limit(request: Request, exc: Exception) -> Response:
+    """FastAPI types exception handlers with `Exception`, while slowapi's
+    handler expects `RateLimitExceeded`. FastAPI only calls it for that type."""
+    return _rate_limit_exceeded_handler(request, cast(RateLimitExceeded, exc))
+
+
+app.add_exception_handler(RateLimitExceeded, _handle_rate_limit)
 app.add_middleware(SlowAPIMiddleware)
 
 app.add_middleware(

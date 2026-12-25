@@ -15,7 +15,14 @@ from fastapi.encoders import jsonable_encoder
 from app.config import settings
 from app.redis_db import acquire_lock, get_cache, is_available, release_lock, set_cache
 
-_redis_stats = {"hits": 0, "fresh": 0, "writes": 0, "fallbacks": 0, "errors": 0}
+_redis_stats = {
+    "hits": 0,
+    "fresh": 0,
+    "coalesced": 0,
+    "writes": 0,
+    "fallbacks": 0,
+    "errors": 0,
+}
 # One future per key being fetched, resolved with the result or the error.
 _flights: dict[str, asyncio.Future] = {}
 # A lock in Redis keeps replicas from fetching the same key at once. Its life
@@ -41,11 +48,14 @@ def _key(prefix: str, args: tuple, kwargs: dict) -> str:
 def cache_stats() -> dict[str, Any]:
     """What the cache has done since boot, as /health reports it.
 
-    `hits` are requests answered without calling the upstream themselves,
-    `fresh` the upstream calls that followed a miss or a stale entry, `writes`
-    what was stored, and `fallbacks` the times an upstream failed and a stale
-    value was served instead of an error. `errors` counts upstream failures
-    with nothing stale to fall back on, which are the ones a client sees.
+    `hits` are requests answered from a fresh cached value, and `fresh` the
+    upstream calls that followed a miss or a stale entry. `coalesced` counts
+    requests that shared another request's upstream call, in this process or in
+    another replica; they are not hits, so `hit_rate` only measures how often
+    an existing cached value answered a request. `writes` is what was stored,
+    and `fallbacks` the times an upstream failed and a stale value was served
+    instead of an error. `errors` counts upstream failures with nothing stale
+    to fall back on, which are the ones a client sees.
     """
     total = _redis_stats["hits"] + _redis_stats["fresh"]
     return {
@@ -127,7 +137,7 @@ def cached_redis(ttl: int = 300):
                     if flight.cancelled():
                         continue  # the caller of the upstream was cancelled; try again
                     raise
-                _redis_stats["hits"] += 1
+                _redis_stats["coalesced"] += 1
                 return result
 
             stale = value
@@ -143,7 +153,7 @@ def cached_redis(ttl: int = 300):
                     await asyncio.sleep(_LOCK_POLL_SECONDS)
                     fresh, cached = await _read(key, ttl)
                     if fresh:
-                        _redis_stats["hits"] += 1
+                        _redis_stats["coalesced"] += 1
                         flight.set_result(cached)
                         return cached
 
