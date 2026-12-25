@@ -329,3 +329,50 @@ repository and its git history.
 `test_build_rejects_beach_location_for_sensitive_species` each build a small
 temporary source tree and check the error. The offline rebuild still
 reproduces the committed seed byte for byte.
+
+## 11. GeoJSON endpoints
+
+**Problem.** Map clients had to read occurrence coordinates one record at a
+time and had no polygon layer for protected areas. Protected areas carried a
+bbox and centroid but not their source polygon.
+
+**Change.** Three plain GeoJSON routes were added, using the existing fields:
+
+- `GET /v1/occurrences/geojson` returns a `FeatureCollection` of Points with
+  the same filters as `/v1/occurrences`: `taxon_key`, `scientific_name`, `q`,
+  `year`, `island`, `has_coordinate` and `basis_of_record`. The `island`
+  filter was added to `/v1/occurrences` too and is passed to GBIF as its
+  `island` search parameter. Records without coordinates are left out. The
+  collection carries `total`, `limit`, `offset` and `retrieved_at`.
+- `GET /v1/occurrences/clusters` takes the same filters plus `cell_size`.
+  It groups one GBIF page of georeferenced records by grid cell and returns
+  one Point per cell at the mean coordinates, with a `count` property. The
+  description says that `total` is the full GBIF match count, not the number
+  of clustered rows.
+- `GET /v1/protected-areas/geojson` takes the island, designation and marine
+  filters. It requests WDPA geometry with `with_geometry=true` when a token is
+  set. If a source polygon is present, it is used and marked as `polygon` in
+  `properties.geometry_source`. Otherwise the bbox is drawn as a rectangle and
+  marked as `bbox`; a centroid Point or null geometry are the last fallbacks.
+
+All three routes share one filter dependency in
+`app/routers/occurrences.py`, so the query parameters and name resolution stay
+in one place. No RTree index or Shapely was added because no route filters by
+polygon containment yet.
+
+**Why it is safe.**
+
+- GeoJSON coordinates are `[longitude, latitude]`, and occurrence records are
+  converted with the existing `gbif.to_occurrence` normaliser.
+- The bbox fallback is labelled in the response, so a client does not mistake
+  it for an official boundary.
+- The seed keeps serving without a WDPA token; the existing protected-area
+  routes are not affected. `ProtectedArea.geometry` is optional.
+
+**Test.** `test_occurrences_geojson_returns_map_features` checks the filters,
+point geometry and skipped records without coordinates.
+`test_occurrence_clusters_group_nearby_points` checks the grid grouping and
+counts. `test_protected_areas_geojson_uses_bbox_when_no_polygon` checks the
+bbox fallback, and `test_protected_areas_geojson_uses_source_polygon` checks a
+source polygon. `test_occurrences_resolve_name_to_taxon_key` also checks the
+`island` filter.
