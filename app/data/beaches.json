@@ -49,19 +49,6 @@
   "sand": "golden"
  },
  {
-  "id": "beach-praia-de-atalanta",
-  "name": "Praia de Atalanta",
-  "island": {
-   "name": "Boa Vista",
-   "href": "/v1/islands/boa-vista"
-  },
-  "coordinates": {
-   "latitude": 16.202,
-   "longitude": -22.865
-  },
-  "sand": "golden"
- },
- {
   "id": "beach-praia-de-cabral",
   "name": "Praia de Cabral",
   "island": {
@@ -277,19 +264,6 @@
   "sand": "golden"
  },
  {
-  "id": "beach-porto-ingles",
-  "name": "Porto Inglês",
-  "island": {
-   "name": "Maio",
-   "href": "/v1/islands/maio"
-  },
-  "coordinates": {
-   "latitude": 15.138,
-   "longitude": -23.211
-  },
-  "sand": "golden"
- },
- {
   "id": "beach-praia-preta",
   "name": "Praia Preta",
   "island": {
@@ -356,8 +330,8 @@
    "href": "/v1/islands/sal"
   },
   "coordinates": {
-   "latitude": 16.599,
-   "longitude": -22.904
+   "latitude": 16.6146,
+   "longitude": -22.8972
   },
   "sand": "golden"
  },
@@ -395,8 +369,8 @@
    "href": "/v1/islands/sal"
   },
   "coordinates": {
-   "latitude": 16.599,
-   "longitude": -22.904
+   "latitude": 16.596858,
+   "longitude": -22.902997
   },
   "sand": "golden"
  },
@@ -552,19 +526,6 @@
    "longitude": -25.075
   },
   "sand": "light/pale"
- },
- {
-  "id": "beach-praia-do-frances-santo-antao",
-  "name": "Praia do Francês",
-  "island": {
-   "name": "Santo Antão",
-   "href": "/v1/islands/santo-antao"
-  },
-  "coordinates": {
-   "latitude": 16.959,
-   "longitude": -25.31
-  },
-  "sand": "dark"
  },
  {
   "id": "beach-praia-do-topo",

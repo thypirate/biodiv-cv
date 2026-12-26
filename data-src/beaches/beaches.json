@@ -232,6 +232,14 @@
     "S59": {
       "name": "Wikipedia — Fogo, Cape Verde",
       "url": "https://en.wikipedia.org/wiki/Fogo,_Cape_Verde"
+    },
+    "S60": {
+      "name": "Where Is My Beach — Kite Beach",
+      "url": "https://whereismybeach.com/en/beach/praia-de-kite-beach"
+    },
+    "S61": {
+      "name": "CaboVerde-Info — Porto Antigo (Santa Maria)",
+      "url": "https://www.caboverde-info.com/Ilhas/Sal/Santa-Maria/Porto-Antigo"
     }
   },
   "island_notes": {
@@ -310,17 +318,6 @@
         "S54"
       ],
       "note": "Southwest beach known for small sea caves; exact coordinates uncertain."
-    },
-    {
-      "id": "beach-praia-de-atalanta",
-      "name": "Praia de Atalanta",
-      "island": "Boa Vista",
-      "sand": "golden",
-      "latitude": 16.202,
-      "longitude": -22.865,
-      "coord_precision": "unverified",
-      "sources": [],
-      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
     },
     {
       "id": "beach-praia-de-cabral",
@@ -607,17 +604,6 @@
       ]
     },
     {
-      "id": "beach-porto-ingles",
-      "name": "Porto Inglês",
-      "island": "Maio",
-      "sand": "golden",
-      "latitude": 15.138,
-      "longitude": -23.211,
-      "coord_precision": "unverified",
-      "sources": [],
-      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
-    },
-    {
       "id": "beach-praia-preta",
       "name": "Praia Preta",
       "island": "Maio",
@@ -700,13 +686,13 @@
       "nearest_town": "near Santa Maria",
       "sand": "golden",
       "swimmable": "not recommended — watersports",
-      "latitude": 16.599,
-      "longitude": -22.904,
-      "coord_precision": "approx_settlement",
-      "coord_source": "S55",
+      "latitude": 16.6146,
+      "longitude": -22.8972,
+      "coord_precision": "beach",
+      "coord_source": "S60",
       "sources": [
         "S3",
-        "S55"
+        "S60"
       ]
     },
     {
@@ -751,13 +737,13 @@
       "nearest_town": "Santa Maria area",
       "sand": "golden",
       "swimmable": "yes",
-      "latitude": 16.599,
-      "longitude": -22.904,
-      "coord_precision": "approx_settlement",
-      "coord_source": "S55",
+      "latitude": 16.596858,
+      "longitude": -22.902997,
+      "coord_precision": "beach",
+      "coord_source": "S61",
       "sources": [
         "S33",
-        "S55"
+        "S61"
       ]
     },
     {
@@ -955,22 +941,6 @@
       "note": "North-coast beach between Ribeira Grande and Ponta do Sol; approximate."
     },
     {
-      "id": "beach-praia-do-frances-santo-antao",
-      "name": "Praia do Francês",
-      "island": "Santo Antão",
-      "nearest_town": "Tarrafal de Monte Trigo",
-      "sand": "dark",
-      "swimmable": "caution",
-      "latitude": 16.959,
-      "longitude": -25.31,
-      "coord_precision": "approx_settlement",
-      "coord_source": "S50",
-      "sources": [
-        "S22"
-      ],
-      "note": "Sands with reputed medicinal properties; at/near Tarrafal de Monte Trigo."
-    },
-    {
       "id": "beach-praia-do-topo",
       "name": "Praia do Topo",
       "island": "Santo Antão",
@@ -1099,8 +1069,10 @@
       "latitude": 16.594,
       "longitude": -24.4,
       "coord_precision": "unverified",
-      "sources": [],
-      "note": "Carried over on 2026-10-20 from the previously hand-maintained app/data/beaches.json. No source was recorded for it there, and its coordinates have not been checked against one — cite a source or remove it."
+      "sources": [
+        "S22"
+      ],
+      "note": "Named by S22 in Tarrafal, São Nicolau, known for its medicinal sands; coordinates carried over unverified from the earlier seed."
     },
     {
       "id": "beach-praia-do-tarrafal-de-sao-nicolau",

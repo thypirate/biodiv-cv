@@ -15,6 +15,14 @@ SERVED = ROOT / "app" / "data" / "beaches.json"
 SERVED_SOURCES = ROOT / "app" / "data" / "beach_sources.json"
 COMPILED = ROOT / "data-src" / "beaches" / "beaches.json"
 
+# Duplicate records removed on purpose: each repeated a real beach that is
+# still served under its own id, so these retired ids are allowed to be gone.
+RETIRED_DUPLICATES = {
+    "beach-praia-de-atalanta",  # same beach as beach-cabo-de-santa-maria
+    "beach-porto-ingles",  # the town of Porto Inglês; its beach is beach-bitxe-rotxa
+    "beach-praia-do-frances-santo-antao",  # Praia do Francês is in São Nicolau
+}
+
 
 @pytest.fixture(scope="module")
 def beaches():
@@ -37,8 +45,17 @@ def test_published_ids_are_never_dropped(beaches):
     if committed.returncode != 0:
         pytest.skip("no committed beaches.json to compare against")
 
-    published = {beach["id"] for beach in json.loads(committed.stdout)}
+    published = {beach["id"] for beach in json.loads(committed.stdout)} - RETIRED_DUPLICATES
     assert published <= {beach["id"] for beach in beaches}
+
+
+def test_no_two_beaches_share_coordinates(beaches):
+    placed = [
+        (beach["coordinates"]["latitude"], beach["coordinates"]["longitude"])
+        for beach in beaches
+        if beach.get("coordinates") is not None
+    ]
+    assert len(placed) == len(set(placed))
 
 
 def test_island_links_are_absolute_and_resolve(beaches):

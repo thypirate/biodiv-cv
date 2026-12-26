@@ -60,8 +60,8 @@ def test_islands(client):
 def test_beaches_are_served_from_the_sqlite_seed(client):
     body = client.get("/v1/beaches").json()
 
-    assert body["total"] == 64
-    assert len(body["sources"]) == 55
+    assert body["total"] == 61
+    assert len(body["sources"]) == 57
     first = body["results"][0]
     assert body["sources"]["s1"]["name"]
     assert client.get(f"/v1/beaches/{first['id']}").json() == first
