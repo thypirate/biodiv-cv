@@ -2,8 +2,7 @@
 
 ## 1.0.1 — 2026-12-26
 
-- Corrected Lotus latifolius to GBIF Lotus oliveirae and Brachiaria lata subsp. caboverdiana to its GBIF synonym.
-- Normalized the Centaurium tenuiflorum ligature and linked Kickxia elegans subsp. elegans to the species; added corrections.csv.
+- Normalized ligature glyphs and linked Lotus latifolius, Brachiaria lata subsp. caboverdeana and Kickxia elegans subsp. elegans to GBIF.
 
 ## 1.0.0 — 2026-12-25
 

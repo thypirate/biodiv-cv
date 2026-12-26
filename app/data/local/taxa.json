@@ -5213,7 +5213,7 @@
  {
   "dataset_id": "decreto-lei-8-2022",
   "verbatim_name": "Brachiaria lata ssp. caboverdeana Conert & C. Köhler",
-  "scientific_name": "Brachiaria lata subsp. caboverdiana",
+  "scientific_name": "Brachiaria lata ssp. caboverdeana",
   "authorship": "Conert & C. Köhler",
   "rank": "subspecies",
   "kingdom": "Plantae",
@@ -5225,7 +5225,7 @@
   "national_status_source": "decreto-lei-8-2022",
   "legal_protection": "Decreto-Lei 8/2022, Anexo I",
   "gbif_usage_key": 4132962,
-  "gbif_match_type": "EXACT",
+  "gbif_match_type": "FUZZY",
   "accepted_name": "Brachiaria lata subsp. caboverdiana Conert & C.Kohler",
   "source_section": "Anexo I, Espermatófitas",
   "source_page": 18
@@ -6664,7 +6664,7 @@
  {
   "dataset_id": "decreto-lei-8-2022",
   "verbatim_name": "Stercoraoetus harteni Mahunka & Mahunka- Papp",
-  "scientific_name": "Stercoraoetus harteni",
+  "scientific_name": "Stercoranoetus harteni",
   "authorship": "Mahunka & Mahunka- Papp",
   "rank": "species",
   "kingdom": "Animalia",
@@ -6673,7 +6673,9 @@
   "endemism": "cabo_verde",
   "national_status_source": "decreto-lei-8-2022",
   "legal_protection": "Decreto-Lei 8/2022, Anexo II",
-  "gbif_match_type": "NONE",
+  "gbif_usage_key": 6901224,
+  "gbif_match_type": "EXACT",
+  "accepted_name": "Stercoranoetus harteni Mahunka & Mahunka-Papp, 1991",
   "source_section": "Anexo II, ARACNÍDEOS",
   "source_page": 22
  },
@@ -7764,7 +7766,7 @@
  {
   "dataset_id": "decreto-lei-8-2022",
   "verbatim_name": "Pellenes vanhartei (Wesolowska, 1998)",
-  "scientific_name": "Pellenes vanhartei",
+  "scientific_name": "Pellenes vanharteni",
   "authorship": "(Wesolowska, 1998)",
   "rank": "species",
   "kingdom": "Animalia",
@@ -7773,7 +7775,9 @@
   "endemism": "cabo_verde",
   "national_status_source": "decreto-lei-8-2022",
   "legal_protection": "Decreto-Lei 8/2022, Anexo II",
-  "gbif_match_type": "NONE",
+  "gbif_usage_key": 2172428,
+  "gbif_match_type": "EXACT",
+  "accepted_name": "Pellenes vanharteni Wesołowska, 1998",
   "source_section": "Anexo II, ARACNÍDEOS",
   "source_page": 24
  },
@@ -20015,7 +20019,7 @@
  {
   "dataset_id": "romeiras-2015",
   "verbatim_name": "Brachiaria lata (Schumach.) C.E.Hubb. subsp. caboverdeana Conert & C.Köhler",
-  "scientific_name": "Brachiaria lata subsp. caboverdiana",
+  "scientific_name": "Brachiaria lata subsp. caboverdeana",
   "authorship": "(Schumach.) C.E.Hubb. Conert & C.Köhler",
   "rank": "species",
   "kingdom": "Plantae",
@@ -20029,7 +20033,7 @@
   "status_criteria": "B1ab(iii)+2ab(iii)",
   "previous_status": "VU",
   "gbif_usage_key": 4132962,
-  "gbif_match_type": "EXACT",
+  "gbif_match_type": "FUZZY",
   "accepted_name": "Brachiaria lata subsp. caboverdiana Conert & C.Kohler",
   "source_section": "Table 1",
   "source_page": 5

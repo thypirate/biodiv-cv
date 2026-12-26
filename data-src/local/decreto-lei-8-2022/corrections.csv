@@ -11,7 +11,6 @@ source_page,scientific_name,field,value,note
 40,Nomioides (Nomioides) deceptor capverd y,scientific_name,Nomioides (Nomioides) deceptor capverdensis,same row
 14,Asplenium aethiopicum ssp. Braithwaitii,scientific_name,Asplenium aethiopicum subsp. braithwaitei,GBIF matches this synonym (4258161)
 16,Diplotaxis harra subsp. Harra,scientific_name,Diplotaxis harra subsp. harra,epithet capitalised in the decree; GBIF matches the lowercase subspecies (5376411)
-18,Brachiaria lata ssp. caboverdeana,scientific_name,Brachiaria lata subsp. caboverdiana,GBIF holds this synonym (4132962); source spelling caboverdeana kept in verbatim_name
 19,Toltecía pusilla,scientific_name,Toltecia pusilla,accented spelling in the decree; GBIF matches Toltecia pusilla (7889367)
 24,Ebo patellidens /Halodromus patellidens,scientific_name,Halodromus patellidens,decree prints two names; GBIF accepts Halodromus patellidens (6719155)
 24,Xysticus blackwalli /Xysticus pigrides,scientific_name,Xysticus pigrides,decree prints two names; GBIF accepts Xysticus pigrides (2165203)
@@ -19,3 +18,5 @@ source_page,scientific_name,field,value,note
 36,Scopula paneliusissp. subirrorata,scientific_name,Scopula paneliusi subirrorata,missing space before ssp. in the decree; GBIF matches the subspecies (6119008)
 36,Scopula paneliusissp. subirrorata,rank,subspecies,same row; corrected name is a subspecies
 37,Geron priaperus,scientific_name,Geron priapeus,misspelling in the decree; GBIF matches Geron priapeus (5094029)
+22,Stercoraoetus harteni,scientific_name,Stercoranoetus harteni,genus spelling in the decree; GBIF matches Stercoranoetus harteni (6901224)
+24,Pellenes vanhartei,scientific_name,Pellenes vanharteni,missing n in the decree; GBIF matches Pellenes vanharteni (2172428)

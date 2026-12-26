@@ -269,36 +269,6 @@ def check(rows: list[dict]) -> None:
             )
 
 
-def apply_corrections(rows: list[dict]) -> list[str]:
-    """Apply hand corrections from corrections.csv, keyed by page and extracted name."""
-    path = OUT.parent / "corrections.csv"
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8") as handle:
-        corrections = [row for row in csv.DictReader(handle) if not row["source_page"].startswith("#")]
-
-    index: dict[tuple[str, str], list[dict]] = {}
-    for row in rows:
-        index.setdefault((str(row["source_page"]), row["scientific_name"]), []).append(row)
-
-    notes: list[str] = []
-    applied = 0
-    for correction in corrections:
-        targets = index.get((correction["source_page"], correction["scientific_name"]), [])
-        if not targets:
-            notes.append(
-                f"stale correction: no row on page {correction['source_page']} reads"
-                f" {correction['scientific_name']!r} any more"
-            )
-            continue
-        for row in targets:
-            row[correction["field"]] = correction["value"]
-            applied += 1
-    if applied:
-        print(f"applied {applied} hand corrections from {path.name}")
-    return notes
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract Romeiras et al. 2015 Table 1")
     parser.add_argument("--pdf", type=Path, help="local copy of the PDF (downloaded if omitted)")
@@ -312,7 +282,6 @@ def main() -> None:
             urllib.request.urlretrieve(PDF_URL, pdf_path)
 
     rows, warnings = extract(pdf_path)
-    warnings = apply_corrections(rows) + warnings
     check(rows)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

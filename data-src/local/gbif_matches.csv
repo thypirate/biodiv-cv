@@ -588,7 +588,7 @@ Passer iagoensis,Animalia,5231194,EXACT,,"Passer iagoensis (Gould, 1838)",,2026-
 Pediasia strenua,Animalia,1888821,EXACT,,"Pediasia strenua Bassi, 1992",,2026-10-21
 Pelagodroma marina,Animalia,2481991,EXACT,,"Pelagodroma marina (Latham, 1790)",,2026-10-21
 Pelecanus onocrotalus,Animalia,2480350,EXACT,,"Pelecanus onocrotalus Linnaeus, 1758",,2026-10-21
-Pellenes vanhartei,Animalia,,NONE,,,,2026-10-21
+Pellenes vanharteni,Animalia,2172428,EXACT,,"Pellenes vanharteni Wesołowska, 1998",,2026-12-26
 Pentagonica hexagona,Animalia,7368513,EXACT,,"Pentagonica hexagona (Wollaston, 1867)",,2026-10-21
 Pentatemnus affinis,Animalia,1219518,EXACT,,"Pentatemnus affinis T.V.Wollaston, 1867",,2026-10-21
 Perenethis simoni,Animalia,2150849,EXACT,,"Perenethis simoni (Lessert, 1916)",,2026-10-21
@@ -693,7 +693,7 @@ Stenella attenuata,Animalia,5220050,EXACT,,"Stenella attenuata (Gray, 1846)",,20
 Stenella frontalis,Animalia,5220045,EXACT,,"Stenella frontalis (G.Cuvier, 1829)",,2026-10-21
 Stenolophus relucens,Animalia,7425845,EXACT,,"Stenolophus relucens Erichson, 1843",,2026-10-21
 Stenoptilia fogoa,Animalia,9696788,EXACT,,"Stenoptilia fogoa Arenberger & Aistleitner, 2012",,2026-10-21
-Stercoraoetus harteni,Animalia,,NONE,,,,2026-10-21
+Stercoranoetus harteni,Animalia,6901224,EXACT,,"Stercoranoetus harteni Mahunka & Mahunka-Papp, 1991",,2026-12-26
 Sternolophus solieri,Animalia,4434159,EXACT,,"Sternolophus solieri Laporte de Castelnau, 1840",,2026-10-21
 Strepterothrips biconus,Animalia,8802657,EXACT,,"Strepterothrips biconus zur Strassen, 1992",,2026-10-21
 Streptopelia turtur,Animalia,2495708,EXACT,,"Streptopelia turtur (Linnaeus, 1758)",,2026-10-21
@@ -874,7 +874,8 @@ Asteriscus daltonii subsp. daltonii,Plantae,6304322,EXACT,,Asteriscus daltonii s
 Asteriscus daltonii subsp. vogelii,Plantae,5705517,EXACT,,Asteriscus daltonii subsp. vogelii (Webb) Greuter,,2026-10-21
 Asteriscus smithii,Plantae,5393672,EXACT,,Asteriscus smithii (Webb) Walp.,,2026-10-21
 Barbula lambarenensis,Plantae,7464191,EXACT,,Barbula lambarenensis P.de la Varde,,2026-10-21
-Brachiaria lata subsp. caboverdiana,Plantae,4132962,EXACT,,Brachiaria lata subsp. caboverdiana Conert & C.Kohler,,2026-12-26
+Brachiaria lata ssp. caboverdeana,Plantae,4132962,FUZZY,,Brachiaria lata subsp. caboverdiana Conert & C.Kohler,,2026-12-26
+Brachiaria lata subsp. caboverdeana,Plantae,4132962,FUZZY,,Brachiaria lata subsp. caboverdiana Conert & C.Kohler,,2026-12-26
 Bryoerythrophyllum campylocarpum,Plantae,2670513,EXACT,,Bryoerythrophyllum campylocarpum (Müll.Hal.) H.A.Crum,,2026-10-21
 Bryoerythrophyllum inaequalifolium,Plantae,2670510,EXACT,,Bryoerythrophyllum inaequalifolium (Taylor) R.H.Zander,,2026-10-21
 Bryum anomodon,Plantae,2676778,EXACT,,Bryum anomodon Mont.,,2026-10-21
