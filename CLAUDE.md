@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+@AGENTS.md
+
+The import above loads the shared safety rules. Edit them in `AGENTS.md`, not here.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Commands
