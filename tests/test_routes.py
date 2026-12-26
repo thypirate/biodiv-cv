@@ -488,7 +488,7 @@ def test_resolve_rejects_a_higher_rank_match(client, monkeypatch):
 
 def test_checklist_higher_rank_match_is_not_linked_as_a_species(client):
     body = client.get(
-        "/v1/checklist", params={"q": "Lotus latifolius", "limit": 10}
+        "/v1/checklist", params={"q": "Pseudamnicola sp.", "limit": 10}
     ).json()
     rows = [row for row in body["results"] if row["gbif_match_type"] == "HIGHERRANK"]
     assert rows

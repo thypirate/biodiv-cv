@@ -167,8 +167,9 @@ def test_local_datasets_are_registered_as_sources(client):
 
 def test_source_detail_exposes_dataset_version_and_changelog(client):
     body = client.get("/v1/sources/decreto-lei-8-2022").json()
-    assert body["version"] == "1.0.1"
-    assert "## 1.0.1" in body["changelog"]
+    assert body["version"] == "1.0.2"
+    assert "## 1.0.2" in body["changelog"]
+    assert "## 1.0.0" in body["changelog"]
     assert "1041 taxa" in body["changelog"]
     assert client.get("/v1/sources/gbif").json()["version"] is None
 

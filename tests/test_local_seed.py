@@ -206,6 +206,37 @@ def test_resolved_keys_never_overwrite_the_verbatim_name(taxa):
             assert taxon.gbif_usage_key, f"{taxon.scientific_name} matched but has no key"
 
 
+def test_corrected_gbif_links_point_to_species(taxa):
+    expected = {
+        ("romeiras-2015", "Lotus latifolius"): 5356922,
+        ("decreto-lei-8-2022", "Tortula fragilis"): 2671326,
+        ("decreto-lei-8-2022", "Asplenium aethiopicum subsp. braithwaitei"): 4258161,
+        ("decreto-lei-8-2022", "Diplotaxis harra subsp. harra"): 5376411,
+        ("decreto-lei-8-2022", "Brachiaria lata subsp. caboverdiana"): 4132962,
+        ("romeiras-2015", "Brachiaria lata subsp. caboverdiana"): 4132962,
+        ("decreto-lei-8-2022", "Toltecia pusilla"): 7889367,
+        ("decreto-lei-8-2022", "Halodromus patellidens"): 6719155,
+        ("decreto-lei-8-2022", "Xysticus pigrides"): 2165203,
+        ("decreto-lei-8-2022", "Aephnidius madagascariensis"): 7453160,
+        ("decreto-lei-8-2022", "Scopula paneliusi subirrorata"): 6119008,
+        ("decreto-lei-8-2022", "Geron priapeus"): 5094029,
+        ("romeiras-2015", "Centaurium tenuiflorum subsp. viridense"): 5596387,
+        ("decreto-lei-8-2022", "Ochrolechia parella f. parella"): 2600212,
+        ("romeiras-2015", "Kickxia elegans subsp. elegans"): 8395522,
+    }
+    by_key = {(taxon.dataset_id, taxon.scientific_name): taxon for taxon in taxa}
+    for key, expected_key in expected.items():
+        taxon = by_key[key]
+        assert taxon.gbif_usage_key == expected_key
+        assert taxon.gbif_match_type in {"EXACT", "FUZZY"}
+
+    assert by_key[("romeiras-2015", "Lotus latifolius")].accepted_name == "Lotus oliveirae A.Chev."
+    assert (
+        by_key[("decreto-lei-8-2022", "Tortula fragilis")].accepted_name
+        == "Syntrichia fragilis (Taylor) Ochyra"
+    )
+
+
 def test_romeiras_matches_the_figures_the_paper_states(taxa):
     """The paper's abstract gives 78% of 92 taxa as threatened: 29.3% CR,
     41.3% EN, 7.6% VU. Two further taxa are already extinct."""

@@ -10,7 +10,7 @@ Acrosternum insularum,Animalia,,NONE,,,,2026-10-21
 Aculus khayae,Animalia,,NONE,,,,2026-10-21
 Aderus gravidicornis,Animalia,6987300,EXACT,,"Aderus gravidicornis (Wollaston, 1867)",,2026-10-21
 Aeoloides grisescens,Animalia,4429046,EXACT,,"Aeoloides grisescens (Germar, 1844)",,2026-10-21
-Aephinidius madagascariensis,Animalia,,NONE,,,,2026-10-21
+Aephnidius madagascariensis,Animalia,7453160,EXACT,,"Aephnidius madagascariensis (Chaudoir, 1850)",,2026-12-26
 Afraranea rufipalpis,Animalia,,NONE,,,,2026-10-21
 Africonus antoniaensis,Animalia,7799811,EXACT,,"Africonus antoniaensis T.Cossignani & Fiadeiro, 2014",,2026-10-21
 Africonus antoniomonteiroi,Animalia,6510884,EXACT,,"Africonus antoniomonteiroi (Rolán, 1990)",,2026-10-21
@@ -307,7 +307,6 @@ Dyschirius samharicus ssp. paneliusi,Animalia,,NONE,,,,2026-10-21
 Dyschirius zanzibaricus,Animalia,7968059,EXACT,,"Dyschirius zanzibaricus Chaudoir, 1878",,2026-10-21
 Dysdera vermicularis,Animalia,2139465,EXACT,,"Dysdera vermicularis Berland, 1936",,2026-10-21
 Dyseryngyothrips vanharteni,Animalia,11129696,EXACT,,"Dyseryngyothrips vanharteni zur Strassen, 1993",,2026-10-21
-Ebo patellidens /Halodromus patellidens,Animalia,,NONE,,,,2026-10-21
 Eilema aistleitneri,Animalia,9110216,EXACT,,"Eilema aistleitneri Černý, 2013",,2026-10-21
 Elaphropus curvimanus,Animalia,8286366,EXACT,,"Elaphropus curvimanus (Wollaston, 1854)",,2026-10-21
 Elaphropus lucasii,Animalia,7718608,EXACT,,"Elaphropus lucasii (Jacquelin du Val, 1852)",,2026-10-21
@@ -352,7 +351,7 @@ Fulcrifera boavistae,Animalia,8886478,EXACT,,"Fulcrifera boavistae Razowski, 201
 Galeorhinus galeus,Animalia,2418259,EXACT,,"Galeorhinus galeus (Linnaeus, 1758)",,2026-10-21
 Gampsocoris pallidipes,Animalia,8811258,EXACT,,"Gampsocoris pallidipes Lindberg, 1958",,2026-10-21
 Geron phallophorus,Animalia,5094043,EXACT,,"Geron phallophorus Bezzi, 1920",,2026-10-21
-Geron priaperus,Animalia,,NONE,,,,2026-10-21
+Geron priapeus,Animalia,5094029,EXACT,,"Geron priapeus Bezzi, 1920",,2026-12-26
 Geronticus eremita,Animalia,2480770,EXACT,,"Geronticus eremita (Linnaeus, 1758)",,2026-10-21
 Glaresis hespericula,Animalia,10580801,EXACT,,"Glaresis hespericula Král & Hrůzová, 2018",,2026-10-21
 Globicephala macrorhynchus,Animalia,2440605,EXACT,,"Globicephala macrorhynchus Gray, 1846",,2026-10-21
@@ -367,6 +366,7 @@ Gymnoscelis daniloi,Animalia,8742850,EXACT,,"Gymnoscelis daniloi Hausmann, 2009"
 Gymnoscelis lindbergi,Animalia,5149883,EXACT,,"Gymnoscelis lindbergi Herbulot, 1957",,2026-10-21
 Halictophagus gioachinlunai,Animalia,6929693,EXACT,,"Halictophagus gioachinlunai Luna de Carvalho, 1990",,2026-10-21
 Hallodapus graminum,Animalia,8328452,EXACT,,"Hallodapus graminum (Lindberg, 1958)",,2026-10-21
+Halodromus patellidens,Animalia,6719155,EXACT,,"Halodromus patellidens (Levy, 1977)",,2026-12-26
 Haplodrassus reginae,Animalia,2133626,EXACT,,"Haplodrassus reginae Schmidt & Krause, 1998",,2026-10-21
 Haplothrips lobini,Animalia,8752956,EXACT,,"Haplothrips lobini zur Strassen, 1982",,2026-10-21
 Harpalus tenebrosus subsp. paivanus,Animalia,9321257,EXACT,,"Harpalus tenebrosus paivanus Wollaston, 1867",,2026-10-21
@@ -658,7 +658,7 @@ Saprinus perinterruptus,Animalia,5995060,EXACT,,"Saprinus perinterruptus Marseul
 Scheloribates bicornis,Animalia,2190270,EXACT,,"Scheloribates bicornis Mahunka, 1991",,2026-10-21
 Scolothrips moundi,Animalia,8565631,EXACT,,"Scolothrips moundi zur Strassen, 1993",,2026-10-21
 Scopula paneliusi ssp. paneliusi,Animalia,7210744,EXACT,,Scopula paneliusi paneliusi,,2026-10-21
-Scopula paneliusissp. subirrorata,Animalia,,NONE,,,,2026-10-21
+Scopula paneliusi subirrorata,Animalia,6119008,EXACT,,"Scopula paneliusi subirrorata Herbulot, 1957",,2026-12-26
 Scotophaeus bifidus,Animalia,2133434,EXACT,,"Scotophaeus bifidus Schmidt & Krause, 1994",,2026-10-21
 Scotophaeus insularis,Animalia,2133476,EXACT,,"Scotophaeus insularis Berland, 1936",,2026-10-21
 Scotophaeus jacksoni,Animalia,2133432,EXACT,,"Scotophaeus jacksoni Berland, 1936",,2026-10-21
@@ -740,7 +740,7 @@ Thyreus aistleitneri,Animalia,9215869,EXACT,,"Thyreus aistleitneri Straka & Enge
 Thyreus batelkai,Animalia,9083148,EXACT,,"Thyreus batelkai Straka & Engel, 2012",,2026-10-21
 Thyreus denolii,Animalia,8841230,EXACT,,"Thyreus denolii Straka & Engel, 2012",,2026-10-21
 Thyreus schwarzi,Animalia,8965098,EXACT,,"Thyreus schwarzi Straka & Engel, 2012",,2026-10-21
-Toltecía pusilla,Animalia,,NONE,,,,2026-10-21
+Toltecia pusilla,Animalia,7889367,EXACT,,"Toltecia pusilla (R.T.Lowe, 1831)",,2026-12-26
 Torymoides lindbergi,Animalia,,NONE,,,,2026-10-21
 Trachyscelis aphodioides,Animalia,4455120,EXACT,,"Trachyscelis aphodioides Latreille, 1809",,2026-10-21
 Trichis maculata,Animalia,6873641,EXACT,,"Trichis maculata Klug, 1832",,2026-10-21
@@ -765,7 +765,7 @@ Xenogloeus politus,Animalia,,NONE,,,,2026-10-21
 Xenonychus tridens,Animalia,4432903,EXACT,,"Xenonychus tridens (Jacquelin du Val, 1853)",,2026-10-21
 Xylocopa modesta,Animalia,1342235,EXACT,,"Xylocopa modesta Smith, 1854",,2026-10-21
 Xylocoris antaoensis,Animalia,,NONE,,,,2026-10-21
-Xysticus blackwalli /Xysticus pigrides,Animalia,,NONE,,,,2026-10-21
+Xysticus pigrides,Animalia,2165203,EXACT,,"Xysticus pigrides Mello-Leitão, 1929",,2026-12-26
 Xystrocera nigrita,Animalia,1128124,EXACT,,"Xystrocera nigrita Audinet-Serville, 1834",,2026-10-21
 Ziphius cavirostris,Animalia,2440369,EXACT,,"Ziphius cavirostris G.Cuvier, 1823",,2026-10-21
 Zolotarewskiella strigicollis,Animalia,,NONE,,,,2026-10-21
@@ -803,7 +803,7 @@ Micarea sp.,Fungi,9611993,HIGHERRANK,,"Micarea Fr., 1825",,2026-10-21
 Nephroma helveticum,Fungi,2601185,EXACT,,Nephroma helveticum Ach.,,2026-10-21
 Nephroma laevigatum,Fungi,7086494,EXACT,,Nephroma laevigatum Ach.,,2026-10-21
 Ochrolechia pallescens,Fungi,2600197,EXACT,,Ochrolechia pallescens (L.) A.Massal.,,2026-10-21
-Ochrolechia parella f. parella,Fungi,,NONE,,,,2026-10-21
+Ochrolechia parella f. parella,Fungi,2600212,FUZZY,,Ochrolechia parella (L.) A.Massal.,,2026-12-26
 Palicella filamentosa,Fungi,8593713,EXACT,,Palicella filamentosa (Stirt.) Rodr.Flakus & Printzen,,2026-10-21
 Parmotrema praesorediosum,Fungi,2606328,EXACT,,Parmotrema praesorediosum (Nyl.) Hale,,2026-10-21
 Peccania synalliza,Fungi,3476789,FUZZY,,"Peccania synaliza (Ach.) Forssell, 1885",,2026-10-21
@@ -866,7 +866,7 @@ Arthrocnemum franzii,Plantae,9274357,EXACT,,Arthrocnemum franzii Sukhor.,,2026-1
 Asparagus scoparius,Plantae,2768841,EXACT,,Asparagus scoparius Lowe,,2026-10-21
 Asparagus squarrosus,Plantae,2768857,EXACT,,Asparagus squarrosus J.A.Schmidt,,2026-10-21
 Asplenium adiantum-nigrum,Plantae,2650594,EXACT,,Asplenium adiantum-nigrum L.,,2026-10-21
-Asplenium aethiopicum ssp. Braithwaitii,Plantae,,NONE,,,,2026-10-21
+Asplenium aethiopicum subsp. braithwaitei,Plantae,4258161,EXACT,,Asplenium aethiopicum subsp. braithwaitei Ormonde,,2026-12-26
 Asplenium hemionitis,Plantae,7310665,EXACT,,Asplenium hemionitis L.,,2026-10-21
 Asplenium trichomanes ssp. quadrivalens,Plantae,7610857,EXACT,,Asplenium trichomanes subsp. quadrivalens D.E.Mey.,,2026-10-21
 Asteriscus daltonii,Plantae,9423604,EXACT,,Asteriscus daltonii (Webb) Walter,,2026-10-21
@@ -874,8 +874,7 @@ Asteriscus daltonii subsp. daltonii,Plantae,6304322,EXACT,,Asteriscus daltonii s
 Asteriscus daltonii subsp. vogelii,Plantae,5705517,EXACT,,Asteriscus daltonii subsp. vogelii (Webb) Greuter,,2026-10-21
 Asteriscus smithii,Plantae,5393672,EXACT,,Asteriscus smithii (Webb) Walp.,,2026-10-21
 Barbula lambarenensis,Plantae,7464191,EXACT,,Barbula lambarenensis P.de la Varde,,2026-10-21
-Brachiaria lata ssp. caboverdeana,Plantae,,NONE,,,,2026-10-21
-Brachiaria lata subsp. caboverdeana,Plantae,,NONE,,,,2026-10-21
+Brachiaria lata subsp. caboverdiana,Plantae,4132962,EXACT,,Brachiaria lata subsp. caboverdiana Conert & C.Kohler,,2026-12-26
 Bryoerythrophyllum campylocarpum,Plantae,2670513,EXACT,,Bryoerythrophyllum campylocarpum (Müll.Hal.) H.A.Crum,,2026-10-21
 Bryoerythrophyllum inaequalifolium,Plantae,2670510,EXACT,,Bryoerythrophyllum inaequalifolium (Taylor) R.H.Zander,,2026-10-21
 Bryum anomodon,Plantae,2676778,EXACT,,Bryum anomodon Mont.,,2026-10-21
@@ -896,7 +895,7 @@ Carex antoniensis,Plantae,2726003,EXACT,,Carex antoniensis A.Chev.,,2026-10-21
 Carex paniculata,Plantae,2723371,EXACT,,Carex paniculata L.,,2026-10-21
 Carex paniculata subsp. hansenii,Plantae,2723387,EXACT,,Carex paniculata subsp. hansenii Lewej. & Lobin,,2026-10-21
 Centaurium tenuiflorum ssp. viridense,Plantae,5596387,EXACT,,"Centaurium tenuiflorum subsp. viridense (Bolle) O.E.Erikss., A.Hansen & Sunding",,2026-10-21
-Centaurium tenuiﬂorum subsp. viridense,Plantae,,NONE,,,,2026-10-21
+Centaurium tenuiflorum subsp. viridense,Plantae,5596387,EXACT,,"Centaurium tenuiflorum subsp. viridense (Bolle) O.E.Erikss., A.Hansen & Sunding",,2026-12-26
 Cheilanthes viridis,Plantae,7173446,EXACT,,Cheilanthes viridis (Forssk.) Sw.,,2026-10-21
 Chenia leptophylla,Plantae,5280189,EXACT,,Chenia leptophylla (Müll.Hal.) R.H.Zander,,2026-10-21
 Cistanche phelipaea,Plantae,7332229,FUZZY,,Cistanche phelypaea (L.) Cout.,,2026-10-21
@@ -926,7 +925,7 @@ Diplotaxis gorgadensis ssp. gorgadensis,Plantae,7068683,EXACT,,Diplotaxis gorgad
 Diplotaxis gorgadensis subsp. brochmannii,Plantae,5376402,EXACT,,Diplotaxis gorgadensis subsp. brochmannii Rustan,,2026-10-21
 Diplotaxis gorgadensis subsp. gorgadensis,Plantae,7068683,EXACT,,Diplotaxis gorgadensis subsp. gorgadensis,,2026-10-21
 Diplotaxis gracilis,Plantae,5376375,EXACT,,Diplotaxis gracilis (Webb) O.E.Schulz,,2026-10-21
-Diplotaxis harra subsp. Harra,Plantae,,NONE,,,,2026-10-21
+Diplotaxis harra subsp. harra,Plantae,5376411,EXACT,,Diplotaxis harra subsp. harra,,2026-12-26
 Diplotaxis hirta,Plantae,5376408,EXACT,,Diplotaxis hirta (A.Chev.) Rustan & L.Borgen,,2026-10-21
 Diplotaxis sundingii,Plantae,5376334,EXACT,,Diplotaxis sundingii Rustan,,2026-10-21
 Diplotaxis varia,Plantae,5376307,EXACT,,Diplotaxis varia Rustan,,2026-10-21
@@ -978,7 +977,7 @@ Hypnum cupressiforme,Plantae,2681972,EXACT,,Hypnum cupressiforme Hedw.,,2026-10-
 Hypodematium crenatum,Plantae,4016824,EXACT,,Hypodematium crenatum (Forssk.) Kuhn,,2026-10-21
 Kickxia elegans,Plantae,8395522,EXACT,,Kickxia elegans (G.Forst.) D.A.Sutton,,2026-10-21
 Kickxia elegans subsp. dichondrifolia,Plantae,8043396,EXACT,,Kickxia elegans subsp. dichondrifolia (Benth.) Rustan & Brochmann,,2026-10-21
-Kickxia elegans subsp. elegans,Plantae,,NONE,,,,2026-10-21
+Kickxia elegans subsp. elegans,Plantae,8395522,FUZZY,,Kickxia elegans (G.Forst.) D.A.Sutton,,2026-12-26
 Kickxia elegans subsp. webbiana,Plantae,7957249,EXACT,,Kickxia elegans subsp. webbiana (Sunding) Rustan & Brochmann,,2026-10-21
 Launaea gorgadensis,Plantae,8859967,EXACT,,Launaea gorgadensis (Bolle) N.Kilian,,2026-10-21
 Launaea picridioides,Plantae,3144768,EXACT,,Launaea picridioides (Webb) B.L.Rob.,,2026-10-21
@@ -1004,7 +1003,7 @@ Lotus alianus,Plantae,8044744,EXACT,,Lotus alianus J.H.Kirkbr.,,2026-10-21
 Lotus arborescens,Plantae,5356991,EXACT,,Lotus arborescens Lowe ex Cout.,,2026-10-21
 Lotus brunneri,Plantae,5356923,EXACT,,Lotus brunneri Webb,,2026-10-21
 Lotus jacobaeus,Plantae,5356916,EXACT,,Lotus jacobaeus L.,,2026-10-21
-Lotus latifolius,Plantae,10220564,HIGHERRANK,,Lotus L.,,2026-10-21
+Lotus latifolius,Plantae,5356922,EXACT,,Lotus oliveirae A.Chev.,,2026-12-26
 Lotus oliveirae,Plantae,5356922,EXACT,,Lotus oliveirae A.Chev.,,2026-10-21
 Lotus purpureus,Plantae,5356837,EXACT,,Lotus purpureus Webb,,2026-10-21
 Marchantia polymorpha,Plantae,2688570,EXACT,,Marchantia polymorpha L.,,2026-10-21
@@ -1062,7 +1061,7 @@ Tornabenea ribeirensis,Plantae,3632187,EXACT,,Tornabenea ribeirensis K.H.Schmidt
 Tornabenea tenuissima,Plantae,7657754,EXACT,,Tornabenea tenuissima (A.Chev.) A.Hansen & Sunding,,2026-10-21
 Tortula atrovirens,Plantae,5280604,EXACT,,Tortula atrovirens (Sm.) Lindb.,,2026-10-21
 Tortula canescens,Plantae,5280635,EXACT,,Tortula canescens Mont.,,2026-10-21
-Tortula fragilis,Plantae,4671,HIGHERRANK,,Pottiaceae,,2026-10-21
+Tortula fragilis,Plantae,2671326,EXACT,,Syntrichia fragilis (Taylor) Ochyra,,2026-12-26
 Tortula subcaroliniana,Plantae,7878371,EXACT,,Tortula subcaroliniana Bizot,,2026-10-21
 Umbilicus schmidtii,Plantae,5689202,EXACT,,Umbilicus schmidtii Bolle,,2026-10-21
 Verbascum capitis-viridis,Plantae,3740849,EXACT,,Verbascum capitis-viridis Hub.-Mor.,,2026-10-21
