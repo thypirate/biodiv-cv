@@ -34,7 +34,9 @@ Three things about this PDF shape the code below.
 Names are written verbatim. `national_status_label` and `endemism_label` keep
 what the decree printed, with the normalised code beside them — the national
 list uses older categories (R, I, LR) that have no modern IUCN equivalent, so
-nothing is mapped onto current codes. GBIF keys are not resolved here; that
+nothing is mapped onto current codes. Malformed category labels (stray
+brackets, OCR digits and typos) are repaired to their clean spelling; readable
+variants the source prints are kept. GBIF keys are not resolved here; that
 happens in scripts/build_local_seed.py.
 
 Usage:  uv run --with pdfplumber scripts/extract_decreto_8_2022.py [--pdf PATH]
@@ -128,6 +130,17 @@ STATUS_CODES = {
     "desaparecido": "PA",
     "extinto": "EX",
     "dados deficientes": "DD",
+    # English spellings appear once or twice in the source.
+    "vulnerable": "VU",
+    "endangered": "EN",
+    "rare": "R",
+}
+# Typographical errors in the category column; the bracketed code is repaired
+# from the parsed code, so only the words themselves need a small fix list.
+STATUS_TYPOS = {
+    "CritIco": "Crítico",
+    "ameaçadada": "ameaçada",
+    "Vulnerable": "Vulnerável",
 }
 ENDEMISM = {
     "endemica": "cabo_verde",
@@ -330,14 +343,24 @@ def _rank(name: str) -> str:
     return "species" if len(name.split()) >= 2 else "genus"
 
 
+def _clean_status_label(label: str, code: str) -> str:
+    """Repair malformed brackets and typo words, keeping readable source variants."""
+    if "(" in label:
+        label = f"{label.split('(', 1)[0].strip()} ({code})"
+    for typo, fixed in STATUS_TYPOS.items():
+        label = label.replace(typo, fixed)
+    return label
+
+
 def _status(text: str) -> tuple[str, str]:
-    """(code, verbatim label) for a category cell, or ("", "") if it is not one.
+    """(code, label) for a category cell, or ("", "") if it is not one.
 
     A bracketed code in the source wins, then the Portuguese label, then a bare
     code printed on its own ("DD"). Anything else is *not* stored: on a handful
     of rows the name column overflows into this one, and serving "ticus
     (Giordani" as a threat category would be worse than serving nothing. The
-    caller reports those rows instead.
+    caller reports those rows instead. The label keeps readable source
+    spellings, but its bracketed code and spacing are rebuilt from the code.
     """
     label = " ".join(text.split())
     if not label:
@@ -345,20 +368,16 @@ def _status(text: str) -> tuple[str, str]:
 
     bracketed = re.search(r"\(([A-Za-z]{1,2})\)", label)
     if bracketed:
-        return bracketed.group(1).upper(), label
+        code = bracketed.group(1).upper()
+    else:
+        folded = fold(re.sub(r"\(.*?\)", "", label))
+        code = next((value for phrase, value in STATUS_CODES.items() if folded.startswith(phrase)), "")
+        if not code and re.fullmatch(r"[A-Z]{1,2}", label):
+            code = label
 
-    folded = fold(re.sub(r"\(.*?\)", "", label))
-    for phrase, code in STATUS_CODES.items():
-        if folded.startswith(phrase):
-            return code, label
-    # English spellings appear once or twice ("Vulnerable (VU)").
-    for phrase, code in (("vulnerable", "VU"), ("endangered", "EN"), ("rare", "R")):
-        if folded.startswith(phrase):
-            return code, label
-
-    if re.fullmatch(r"[A-Z]{1,2}", label):
-        return label, label
-    return "", ""
+    if not code:
+        return "", ""
+    return code, _clean_status_label(label, code)
 
 
 def _assign_headings(tables, headings) -> dict[int, str]:

@@ -7,6 +7,7 @@ controlled vocabulary holds, and ids line up with the reference data.
 """
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -172,6 +173,22 @@ def test_national_status_keeps_the_decrees_own_categories(taxa):
         assert taxon.legal_protection and taxon.legal_protection.startswith("Decreto-Lei 8/2022")
         if taxon.national_status:
             assert taxon.national_status_label, f"{taxon.verbatim_name} lost its printed category"
+
+
+def test_national_status_labels_are_well_formed(taxa):
+    """Malformed printed labels are repaired; readable source variants stay."""
+    for taxon in taxa:
+        label = taxon.national_status_label
+        if not label or not taxon.national_status:
+            continue
+        if "(" in label or ")" in label:
+            assert re.fullmatch(rf"[^()]+ \({taxon.national_status}\)", label), label
+        assert "  " not in label
+
+    labels = {taxon.national_status_label for taxon in taxa if taxon.national_status_label}
+    assert "Indeterminado (I)" in labels
+    assert "Quase ameaçada (NT)" in labels
+    assert not any(bad in label for label in labels for bad in ("CritIco", "amaçadada", "Vulnerable"))
 
 
 def test_verbatim_names_survive_the_ligature_repair(taxa):

@@ -137,9 +137,8 @@ def test_checklist_keeps_the_national_categories_unmapped(client):
 
     # R, I and PA are the decree's own categories, with no IUCN equivalent.
     assert {"R", "I", "PA"} <= set(by_status)
-    # The same category is printed several ways ("Indeterminado",
-    # "Indeterminado (I)", "Indeterminado(I)"); every spelling is kept as
-    # printed rather than normalised, so assert the canonical one is there.
+    # Readable source spellings ("Indeterminado", "Indeterminado (I)") are
+    # kept rather than merged into one label.
     assert "Indeterminado (I)" in by_status["I"]["labels"]
     assert by_status["PA"]["labels"] == ["Desaparecido (PA)"]
     assert by_status["I"]["count"] > by_status["PA"]["count"]
@@ -168,8 +167,8 @@ def test_local_datasets_are_registered_as_sources(client):
 
 def test_source_detail_exposes_dataset_version_and_changelog(client):
     body = client.get("/v1/sources/decreto-lei-8-2022").json()
-    assert body["version"] == "1.0.0"
-    assert "## 1.0.0" in body["changelog"]
+    assert body["version"] == "1.0.1"
+    assert "## 1.0.1" in body["changelog"]
     assert "1041 taxa" in body["changelog"]
     assert client.get("/v1/sources/gbif").json()["version"] is None
 
