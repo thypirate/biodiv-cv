@@ -71,8 +71,8 @@
   "temporal_coverage": "1996/2015",
   "retrieved_at": "2026-10-19",
   "notes": "Table 1, extracted by scripts/extract_romeiras_2015.py: 94 endemic vascular taxa, being the 92 assessed under IUCN criteria plus two already extinct. national_status is the 2015 category and previous_status the 1996 national one (Leyens & Lobin), which the paper prints alongside it. The extraction is checked against the shares the paper states about itself (29.3% CR, 41.3% EN, 7.6% VU of 92) and refuses to write if they disagree. Peer-reviewed and criteria-based, so it is the strongest threat-status source for Cabo Verde plants, but it is ten years old and assesses only endemics. The table's quantitative columns (islands, locations, AOO, EOO) are left in the paper. Only the number of islands per taxon is given there, never which ones, so islands stays empty.",
-  "version": "1.0.1",
-  "changelog": "# Changelog\n\n## 1.0.1 — 2026-12-26\n\n- Normalized ligature glyphs and linked Lotus latifolius, Brachiaria lata subsp. caboverdeana and Kickxia elegans subsp. elegans to GBIF.\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 94 endemic vascular taxa from Table 1, with the 2015 and 1996 categories kept apart."
+  "version": "1.0.2",
+  "changelog": "# Changelog\n\n## 1.0.2 — 2026-12-26\n\n- Corrected taxon spelling Diplotaxis vogelli -> Diplotaxis vogelii and linked it to GBIF.\n\n## 1.0.1 — 2026-12-26\n\n- Normalized ligature glyphs and linked Lotus latifolius, Brachiaria lata subsp. caboverdeana and Kickxia elegans subsp. elegans to GBIF.\n\n## 1.0.0 — 2026-12-25\n\n- Initial bundled release: 94 endemic vascular taxa from Table 1, with the 2015 and 1996 categories kept apart."
  },
  {
   "dataset_id": "taola-lusa-2024",

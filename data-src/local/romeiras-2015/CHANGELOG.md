@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-26
+
+- Corrected taxon spelling Diplotaxis vogelli -> Diplotaxis vogelii and linked it to GBIF.
+
 ## 1.0.1 — 2026-12-26
 
 - Normalized ligature glyphs and linked Lotus latifolius, Brachiaria lata subsp. caboverdeana and Kickxia elegans subsp. elegans to GBIF.

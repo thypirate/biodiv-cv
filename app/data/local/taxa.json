@@ -20512,7 +20512,7 @@
  {
   "dataset_id": "romeiras-2015",
   "verbatim_name": "Diplotaxis vogelli (Webb) Cout.",
-  "scientific_name": "Diplotaxis vogelli",
+  "scientific_name": "Diplotaxis vogelii",
   "authorship": "(Webb) Cout.",
   "rank": "species",
   "kingdom": "Plantae",
@@ -20526,7 +20526,8 @@
   "status_criteria": "B1ab(ii)+2ab(ii)",
   "previous_status": "I",
   "gbif_usage_key": 5376413,
-  "gbif_match_type": "FUZZY",
+  "gbif_match_type": "EXACT",
+  "gbif_confidence": 100,
   "accepted_name": "Diplotaxis vogelii (Webb) Cout.",
   "source_section": "Table 1",
   "source_page": 5

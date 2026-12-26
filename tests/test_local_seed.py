@@ -225,6 +225,7 @@ def test_corrected_gbif_links_point_to_species(taxa):
         ("romeiras-2015", "Centaurium tenuiflorum subsp. viridense"): 5596387,
         ("decreto-lei-8-2022", "Ochrolechia parella f. parella"): 2600212,
         ("romeiras-2015", "Kickxia elegans subsp. elegans"): 8395522,
+        ("romeiras-2015", "Diplotaxis vogelii"): 5376413,
         ("decreto-lei-8-2022", "Wesolowskana marginella"): 2177185,
         ("decreto-lei-8-2022", "Eremina myristica"): 11378016,
         ("decreto-lei-8-2022", "Quickia concisa ssp. wollastoni"): 7968141,
