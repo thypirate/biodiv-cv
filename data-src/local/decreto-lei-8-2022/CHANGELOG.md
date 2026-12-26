@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.6 — 2026-12-26
+
+- Corrected more taxon spellings (Rhytideres, Zolotarewskiella, Melanagromyza) found in the unmatched-name review.
+
+## 1.0.5 — 2026-12-26
+
+- Corrected more taxon spellings and GBIF links found in the unmatched-name review.
+
+## 1.0.4 — 2026-12-26
+
+- Corrected source-checked taxon names and their GBIF links.
+
 ## 1.0.3 — 2026-12-26
 
 - Corrected the spelling of Pellenes vanharteni and Stercoranoetus harteni.

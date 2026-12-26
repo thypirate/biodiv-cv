@@ -225,6 +225,33 @@ def test_corrected_gbif_links_point_to_species(taxa):
         ("romeiras-2015", "Centaurium tenuiflorum subsp. viridense"): 5596387,
         ("decreto-lei-8-2022", "Ochrolechia parella f. parella"): 2600212,
         ("romeiras-2015", "Kickxia elegans subsp. elegans"): 8395522,
+        ("decreto-lei-8-2022", "Wesolowskana marginella"): 2177185,
+        ("decreto-lei-8-2022", "Eremina myristica"): 11378016,
+        ("decreto-lei-8-2022", "Quickia concisa ssp. wollastoni"): 7968141,
+        ("decreto-lei-8-2022", "Cheirodes sardous ssp. denticulatus"): 4724366,
+        ("decreto-lei-8-2022", "Lobularia canariensis ssp. caboverdeana"): 5373341,
+        ("decreto-lei-8-2022", "Toninia toepfferi"): 8703323,
+        ("decreto-lei-8-2022", "Peccania synaliza"): 3476789,
+        ("decreto-lei-8-2022", "Gymnostomiella erosula"): 7681111,
+        ("decreto-lei-8-2022", "Equisetum ramosissimum"): 2687940,
+        ("decreto-lei-8-2022", "Periploca chevalieri"): 7437498,
+        ("decreto-lei-8-2022", "Cistanche phelypaea"): 7332229,
+        ("decreto-lei-8-2022", "Limonium jovibarba"): 4088449,
+        ("decreto-lei-8-2022", "Neoscona rufipalpis"): 2158905,
+        ("decreto-lei-8-2022", "Pellenes marionis"): 2172429,
+        ("decreto-lei-8-2022", "Wesolowskana lymphatica"): 2177190,
+        ("decreto-lei-8-2022", "Paidiscura dromedaria"): 2155832,
+        ("decreto-lei-8-2022", "Zosis geniculata"): 2142547,
+        ("decreto-lei-8-2022", "Cossyphodes wollastonii"): 8480187,
+        ("decreto-lei-8-2022", "Amygdalops trivittatus"): 1587635,
+        ("decreto-lei-8-2022", "Psyttalia lindbergiana"): 1261967,
+        ("decreto-lei-8-2022", "Chioninia vaillantii"): 2464793,
+        ("decreto-lei-8-2022", "Chioninia vaillantii vaillantii"): 8840464,
+        ("decreto-lei-8-2022", "Chioninia vaillantii xanthotis"): 9216748,
+        ("decreto-lei-8-2022", "Ammomanes cinctura"): 7340809,
+        ("decreto-lei-8-2022", "Rhytideres mauritanicus"): 7778604,
+        ("decreto-lei-8-2022", "Zolotarevskyella strigicollis"): 7816759,
+        ("decreto-lei-8-2022", "Melanagromyza lustralis"): 1554273,
     }
     by_key = {(taxon.dataset_id, taxon.scientific_name): taxon for taxon in taxa}
     for key, expected_key in expected.items():
@@ -237,6 +264,24 @@ def test_corrected_gbif_links_point_to_species(taxa):
         by_key[("decreto-lei-8-2022", "Tortula fragilis")].accepted_name
         == "Syntrichia fragilis (Taylor) Ochyra"
     )
+
+
+def test_corrected_decree_formatting_and_authorship(taxa):
+    by_key = {(taxon.dataset_id, taxon.scientific_name): taxon for taxon in taxa}
+
+    assert by_key[("decreto-lei-8-2022", "Campylomma artemisiae ssp. artemisiae")].authorship == "(Lindberg, 1958)"
+    assert by_key[("decreto-lei-8-2022", "Acrosternum insularum")].authorship == "(Lindberg, 1958)"
+    assert by_key[("decreto-lei-8-2022", "Acrosternum insularum")].verbatim_name == "Acrosternum insularum (Lindberg, 1958)"
+    assert by_key[("decreto-lei-8-2022", "Himatismus dubius")].authorship == "Haag-Rutenberg, 1870"
+    assert by_key[("decreto-lei-8-2022", "Phaleria clarkii")].authorship == "Wollaston, 1857"
+    assert by_key[("decreto-lei-8-2022", "Pseudolibrus pallidus")].authorship == "(Wollaston, 1867)"
+    assert by_key[("decreto-lei-8-2022", "Chioninia vaillantii xanthotis")].authorship == "(Miralles et al., 2010)"
+    assert by_key[("decreto-lei-8-2022", "Chioninia vaillantii xanthotis")].verbatim_name == "Chioninia vaillanti xanthotis (Miralles et al., 2010)"
+    assert by_key[("decreto-lei-8-2022", "Dinas angustula ssp. angustula")].rank == "subspecies"
+    assert by_key[("decreto-lei-8-2022", "Ancistrocerus atlanticus ssp. pseudatlanticus")].authorship == "(Giordani Soika, 1966)"
+    assert by_key[("decreto-lei-8-2022", "Ancistrocerus contrarius ssp. contrarius")].authorship == "(Giordani Soika, 1966)"
+    assert by_key[("decreto-lei-8-2022", "Periploca chevalieri")].rank == "species"
+    assert by_key[("decreto-lei-8-2022", "Chioninia vaillantii vaillantii")].rank == "subspecies"
 
 
 def test_romeiras_matches_the_figures_the_paper_states(taxa):

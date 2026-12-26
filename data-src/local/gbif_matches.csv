@@ -2,7 +2,6 @@ scientific_name,kingdom,gbif_usage_key,gbif_match_type,gbif_confidence,accepted_
 Caretta caretta,,8894817,EXACT,,,,2026-10-21
 Chelonia mydas,,2442225,EXACT,,,,2026-10-21
 Acaroceras africanus,Animalia,5175408,EXACT,,"Acaroceras africanus Mahunka, 1991",,2026-10-21
-Achaearanea caboverdensis,Animalia,,NONE,,,,2026-10-21
 Acinopus labiatus,Animalia,7955747,EXACT,,"Acinopus labiatus (Erichson, 1843)",,2026-10-21
 Acritus komai,Animalia,1044956,EXACT,,"Acritus komai Lewis, 1879",,2026-10-21
 Acrocephalus brevipennis,Animalia,5231334,EXACT,,"Acrocephalus brevipennis (Keulemans, 1866)",,2026-10-21
@@ -11,7 +10,6 @@ Aculus khayae,Animalia,,NONE,,,,2026-10-21
 Aderus gravidicornis,Animalia,6987300,EXACT,,"Aderus gravidicornis (Wollaston, 1867)",,2026-10-21
 Aeoloides grisescens,Animalia,4429046,EXACT,,"Aeoloides grisescens (Germar, 1844)",,2026-10-21
 Aephnidius madagascariensis,Animalia,7453160,EXACT,,"Aephnidius madagascariensis (Chaudoir, 1850)",,2026-12-26
-Afraranea rufipalpis,Animalia,,NONE,,,,2026-10-21
 Africonus antoniaensis,Animalia,7799811,EXACT,,"Africonus antoniaensis T.Cossignani & Fiadeiro, 2014",,2026-10-21
 Africonus antoniomonteiroi,Animalia,6510884,EXACT,,"Africonus antoniomonteiroi (Rolán, 1990)",,2026-10-21
 Africonus bellulus,Animalia,6511074,EXACT,,"Africonus bellulus (Rolán, 1990)",,2026-10-21
@@ -72,8 +70,8 @@ Ammidium castaneum,Animalia,,NONE,,,,2026-10-21
 Ammidium ciliatum,Animalia,,NONE,,,,2026-10-21
 Ammidium longepilosum,Animalia,,NONE,,,,2026-10-21
 Ammidium obscurum,Animalia,,NONE,,,,2026-10-21
-Ammomanes cincturus,Animalia,7340809,FUZZY,,"Ammomanes cinctura (Gould, 1839)",,2026-10-21
-Amygdalops trivittata,Animalia,1587635,FUZZY,,"Amygdalops trivittatus Frey, 1958",,2026-10-21
+Ammomanes cinctura,Animalia,7340809,EXACT,,"Ammomanes cinctura (Gould, 1839)",,2026-12-26
+Amygdalops trivittatus,Animalia,1587635,EXACT,,"Amygdalops trivittatus Frey, 1958",,2026-12-26
 Anagrus brevifuniculatus,Animalia,1368325,EXACT,,"Anagrus brevifuniculatus Viggiani & Jesu, 1995",,2026-10-21
 Anagrus proscassellatii,Animalia,1368417,EXACT,,"Anagrus proscassellatii Viggiani & Jesu, 1995",,2026-10-21
 Anagrus prounilinearis,Animalia,1368285,EXACT,,"Anagrus prounilinearis Viggiani & Jesu, 1995",,2026-10-21
@@ -154,7 +152,6 @@ Berlandina nigromaculata,Animalia,2133546,EXACT,,"Berlandina nigromaculata (Blac
 Berlandina piephoi,Animalia,2133530,EXACT,,"Berlandina piephoi Schmidt, 1994",,2026-10-21
 Berosus nigriceps,Animalia,10516626,EXACT,,"Berosus nigriceps (Fabricius, 1801)",,2026-10-21
 Bianor albobimaculatus,Animalia,2176103,EXACT,,"Bianor albobimaculatus (Lucas, 1846)",,2026-10-21
-Bianor marionis,Animalia,,NONE,,,,2026-10-21
 Bianor simplex,Animalia,2176102,EXACT,,"Bianor simplex (Blackwall, 1865)",,2026-10-21
 Bolacidothrips eximius,Animalia,8844308,EXACT,,"Bolacidothrips eximius zur Strassen, 1993",,2026-10-21
 Bolothrips moundi,Animalia,9155250,EXACT,,"Bolothrips moundi zur Strassen, 1992",,2026-10-21
@@ -199,7 +196,7 @@ Charadrius alexandrinus,Animalia,2480311,EXACT,,"Charadrius alexandrinus Linnaeu
 Cheiracanthium halophilum,Animalia,2164168,EXACT,,"Cheiracanthium halophilum Schmidt & Piepho, 1994",,2026-10-21
 Cheirodes brevicollis,Animalia,8229491,EXACT,,"Cheirodes brevicollis (Wollaston, 1864)",,2026-10-21
 Cheirodes granulatus,Animalia,,NONE,,,,2026-10-21
-Cheirodes sardoa dssp. denticulata,Animalia,,NONE,,,,2026-10-21
+Cheirodes sardous ssp. denticulatus,Animalia,4724366,FUZZY,,"Cheirodes sardous Gené, 1839",,2026-12-26
 Chelonia mydas,Animalia,2442225,EXACT,,"Chelonia mydas (Linnaeus, 1758)",,2026-10-21
 Chelonia mydas mydas,Animalia,5220362,EXACT,,Chelonia mydas mydas,,2026-10-21
 Chelonus caboverdensis,Animalia,1267159,EXACT,,"Chelonus caboverdensis Hedqvist, 1965",,2026-10-21
@@ -216,9 +213,9 @@ Chioninia spinalis salensis,Animalia,8952325,EXACT,,"Chioninia spinalis salensis
 Chioninia spinalis santiagoensis,Animalia,8853557,EXACT,,"Chioninia spinalis santiagoensis Miralles, Vasconcelos, Perera, Harris & Carranza, 2010",,2026-10-21
 Chioninia spinalis spinalis,Animalia,9193450,EXACT,,"Chioninia spinalis spinalis (Boulenger, 1906)",,2026-10-21
 Chioninia stangeri,Animalia,2464796,EXACT,,"Chioninia stangeri (Gray, 1845)",,2026-10-21
-Chioninia vaillanti,Animalia,2464793,FUZZY,,"Chioninia vaillantii (Boulenger, 1887)",,2026-10-21
-Chioninia vaillanti vaillanti,Animalia,8840464,FUZZY,,"Chioninia vaillantii vaillantii Boulenger, 1887",,2026-10-21
-Chioninia vaillanti xanthotis,Animalia,9216748,FUZZY,,"Chioninia vaillantii xanthotis Miralles, Vasconcelos, Perera, Harris & Carranza, 2010",,2026-10-21
+Chioninia vaillantii,Animalia,2464793,EXACT,,"Chioninia vaillantii (Boulenger, 1887)",,2026-12-26
+Chioninia vaillantii vaillantii,Animalia,8840464,EXACT,,"Chioninia vaillantii vaillantii Boulenger, 1887",,2026-12-26
+Chioninia vaillantii xanthotis,Animalia,9216748,EXACT,,"Chioninia vaillantii xanthotis Miralles, Vasconcelos, Perera, Harris & Carranza, 2010",,2026-12-26
 Chlaenius assecla,Animalia,7871871,EXACT,,"Chlaenius assecla LaFerté-Sénectère, 1851",,2026-10-21
 Chlaenius boisduvalii,Animalia,7686056,EXACT,,"Chlaenius boisduvalii Dejean, 1831",,2026-10-21
 Chlaenius conformis ssp. uncosignatus,Animalia,,NONE,,,,2026-10-21
@@ -246,7 +243,7 @@ Coptops aedificator,Animalia,1122424,EXACT,,"Coptops aedificator (Fabricius, 179
 Coptoscapus lindbergi,Animalia,9307841,EXACT,,"Coptoscapus lindbergi Roudier, 1957",,2026-10-21
 Corallium rubrum,Animalia,5185014,EXACT,,"Corallium rubrum (Linnaeus, 1758)",,2026-10-21
 Corticaria obliterata,Animalia,,NONE,,,,2026-10-21
-Cossyphodes wollastoni,Animalia,8480187,FUZZY,,"Cossyphodes wollastonii Westwood, 1851",,2026-10-21
+Cossyphodes wollastonii,Animalia,8480187,EXACT,,"Cossyphodes wollastonii Westwood, 1851",,2026-12-26
 Cotesia danaisae,Animalia,1257729,EXACT,,"Cotesia danaisae (Hedqvist, 1965)",,2026-10-21
 Cotesia progahinga,Animalia,1257897,EXACT,,"Cotesia progahinga (Hedqvist, 1965)",,2026-10-21
 Creoleon cecconinus,Animalia,2098575,EXACT,,"Creoleon cecconinus Navás, 1932",,2026-10-21
@@ -286,7 +283,7 @@ Dimorphopterus graminum,Animalia,8985107,EXACT,,"Dimorphopterus graminum (Lindbe
 Dinas (Dinas) strakai,Animalia,8289555,EXACT,,"Dinas strakai Skuhrovec & Batelka, 2014",,2026-10-21
 Dinas (Microspina) afonsoi,Animalia,7695885,EXACT,,"Dinas afonsoi Skuhrovec & Batelka, 2014",,2026-10-21
 Dinas angusticeps,Animalia,,NONE,,,,2026-10-21
-Dinas angustula ssp angustula,Animalia,,NONE,,,,2026-10-21
+Dinas angustula ssp. angustula,Animalia,,NONE,,,,2026-12-26
 Dinas angustula ssp. anomala,Animalia,,NONE,,,,2026-10-21
 Dinas elliptipennis,Animalia,1174039,EXACT,,"Dinas elliptipennis Wollaston, 1867",,2026-10-21
 Dinas heckeli,Animalia,,NONE,,,,2026-10-21
@@ -323,7 +320,7 @@ Enochrus wollastoni,Animalia,10512376,EXACT,,"Enochrus wollastoni (Sharp, 1870)"
 Eotetranychus falcatus,Animalia,2129910,EXACT,,"Eotetranychus falcatus Meyer & Rodrigues, 1966",,2026-10-21
 Eremina a. advena,Animalia,4598538,EXACT,,"Eremina L.Pfeiffer, 1855",,2026-10-21
 Eremina a. advena v. fogoensis,Animalia,4598538,EXACT,,"Eremina L.Pfeiffer, 1855",,2026-10-21
-Eremina advena myristica,Animalia,,NONE,,,,2026-10-21
+Eremina myristica,Animalia,11378016,EXACT,,"Eremina myristica (Shuttleworth, 1852)",,2026-12-26
 Eretes sticticus,Animalia,4989360,EXACT,,"Eretes sticticus (Linnaeus, 1767)",,2026-10-21
 Eretmochelys imbricata,Animalia,8841716,EXACT,,"Eretmochelys imbricata (Linnaeus, 1766)",,2026-10-21
 Erythrocorista echii,Animalia,7569240,EXACT,,"Erythrocorista echii Lindberg, 1958",,2026-10-21
@@ -438,7 +435,6 @@ Lohmannia vanharteni,Animalia,5174712,EXACT,,"Lohmannia vanharteni Mahunka, 1987
 Longitarsus laxicornis,Animalia,,NONE,,,,2026-10-21
 Longitarsus messerschmidtiae,Animalia,8980998,EXACT,,"Longitarsus messerschmidtiae Wollaston, 1860",,2026-10-21
 Loxosceles rufescens,Animalia,5170652,EXACT,,"Loxosceles rufescens (Dufour, 1820)",,2026-10-21
-Luxuria lymphatica,Animalia,,NONE,,,,2026-10-21
 Lygocoris eduardi,Animalia,7419159,EXACT,,"Lygocoris eduardi (Lindberg, 1958)",,2026-10-21
 Lygus lavandulae,Animalia,,NONE,,,,2026-10-21
 Lygus santaluciae,Animalia,,NONE,,,,2026-10-21
@@ -461,7 +457,7 @@ Megaselia orgaoa,Animalia,1548335,EXACT,,"Megaselia orgaoa Disney, 1991",,2026-1
 Megaselia tiagoensis,Animalia,1548315,EXACT,,"Megaselia tiagoensis Disney, 1991",,2026-10-21
 Megaselia verdensis,Animalia,1547947,EXACT,,"Megaselia verdensis Disney, 1991",,2026-10-21
 Melanagromyza insolita,Animalia,1554356,EXACT,,"Melanagromyza insolita Spencer, 1959",,2026-10-21
-Melanagromyza lustratis,Animalia,,NONE,,,,2026-10-21
+Melanagromyza lustralis,Animalia,1554273,EXACT,96,"Melanagromyza lustralis Spencer, 1959",,2026-12-26
 Melanagromyza nicolaudis,Animalia,1554542,EXACT,,"Melanagromyza nicolaudis Spencer, 1959",,2026-10-21
 Melanagromyza verdata,Animalia,1554499,EXACT,,"Melanagromyza verdata Spencer, 1961",,2026-10-21
 Melanagromyza volubilis,Animalia,1554454,EXACT,,"Melanagromyza volubilis Spencer, 1965",,2026-10-21
@@ -496,7 +492,7 @@ Mobula birostris,Animalia,9548142,EXACT,,"Mobula birostris (Walbaum, 1792)",,202
 Mobula mobular,Animalia,2419188,EXACT,,"Mobula mobular (Bonnaterre, 1788)",,2026-10-21
 Mobula tarapacana,Animalia,2419179,EXACT,,"Mobula tarapacana (Philippi, 1892)",,2026-10-21
 Mobula thurstoni,Animalia,2419218,EXACT,,"Mobula thurstoni (Lloyd, 1908)",,2026-10-21
-Monachina stilifera,Animalia,,NONE,,,,2026-10-21
+Monachina stilifera ssp. irishi,Animalia,,NONE,,,,2026-12-26
 Monomorium boltoni,Animalia,1314573,EXACT,,"Monomorium boltoni Espadaler & Agosti, 1987",,2026-10-21
 Monotoma spinicollis,Animalia,5748810,EXACT,,"Monotoma spinicollis Aubé, 1837",,2026-10-21
 Myospila lindbergi,Animalia,1531128,EXACT,,"Myospila lindbergi (Emden, 1958)",,2026-10-21
@@ -511,6 +507,7 @@ Neoaliturus (Circulifer) obscurinervis,Animalia,2048859,EXACT,,"Neoaliturus obsc
 Neon caboverdensis,Animalia,2168513,EXACT,,"Neon caboverdensis Schmidt & Krause, 1998",,2026-10-21
 Neophron percnopterus,Animalia,2480696,EXACT,,"Neophron percnopterus (Linnaeus, 1758)",,2026-10-21
 Neoscona moreli,Animalia,2158914,EXACT,,"Neoscona moreli (Vinson, 1863)",,2026-10-21
+Neoscona rufipalpis,Animalia,2158905,EXACT,,"Neoscona rufipalpis (Lucas, 1858)",,2026-12-26
 Neoscona subfusca,Animalia,2158854,EXACT,,"Neoscona subfusca (C.L.Koch, 1837)",,2026-10-21
 Neoscona triangula,Animalia,2158863,EXACT,,"Neoscona triangula (Keyserling, 1864)",,2026-10-21
 Nephila senegalensis,Animalia,2149482,EXACT,,"Nephila senegalensis (Walckenaer, 1841)",,2026-10-21
@@ -570,6 +567,7 @@ Oxyopes caboverdensis,Animalia,2178700,EXACT,,"Oxyopes caboverdensis Schmidt & K
 Oxyopes crassus,Animalia,2178821,EXACT,,"Oxyopes crassus Schmidt & Krause, 1995",,2026-10-21
 Oxyopes heterophthalmus,Animalia,2178930,EXACT,,"Oxyopes heterophthalmus (Latreille, 1804)",,2026-10-21
 Oxytelus depauperatus,Animalia,7880481,EXACT,,"Oxytelus depauperatus Wollaston, 1867",,2026-10-21
+Paidiscura dromedaria,Animalia,2155832,EXACT,,"Paidiscura dromedaria (Simon, 1880)",,2026-12-26
 Palaminus decussatus,Animalia,10434670,EXACT,,"Palaminus decussatus Wollaston, 1867",,2026-10-21
 Palorus ficicola,Animalia,8844496,EXACT,,"Palorus ficicola (Wollaston, 1867)",,2026-10-21
 Pandion haliaetus,Animalia,2480726,EXACT,,"Pandion haliaetus (Linnaeus, 1758)",,2026-10-21
@@ -588,6 +586,7 @@ Passer iagoensis,Animalia,5231194,EXACT,,"Passer iagoensis (Gould, 1838)",,2026-
 Pediasia strenua,Animalia,1888821,EXACT,,"Pediasia strenua Bassi, 1992",,2026-10-21
 Pelagodroma marina,Animalia,2481991,EXACT,,"Pelagodroma marina (Latham, 1790)",,2026-10-21
 Pelecanus onocrotalus,Animalia,2480350,EXACT,,"Pelecanus onocrotalus Linnaeus, 1758",,2026-10-21
+Pellenes marionis,Animalia,2172429,EXACT,,"Pellenes marionis (Schmidt & Krause, 1994)",,2026-12-26
 Pellenes vanharteni,Animalia,2172428,EXACT,,"Pellenes vanharteni Wesołowska, 1998",,2026-12-26
 Pentagonica hexagona,Animalia,7368513,EXACT,,"Pentagonica hexagona (Wollaston, 1867)",,2026-10-21
 Pentatemnus affinis,Animalia,1219518,EXACT,,"Pentatemnus affinis T.V.Wollaston, 1867",,2026-10-21
@@ -621,7 +620,6 @@ Placonotus politissimus,Animalia,1042863,EXACT,,"Placonotus politissimus (Wollas
 Platyprocnemis granulosus,Animalia,,NONE,,,,2026-10-21
 Platytarus faminii,Animalia,4480131,EXACT,,"Platytarus faminii (Dejean, 1826)",,2026-10-21
 Platytarus tessellatus,Animalia,7840638,EXACT,,"Platytarus tessellatus (Dejean, 1831)",,2026-10-21
-Plexippus lepidus,Animalia,,NONE,,,,2026-10-21
 Poecilus wollastoni,Animalia,8265350,EXACT,,"Poecilus wollastoni (Wollaston, 1854)",,2026-10-21
 Pogonus gilvipes,Animalia,5756367,EXACT,,"Pogonus gilvipes Dejean, 1828",,2026-10-21
 Pristis pectinata,Animalia,5216292,EXACT,,"Pristis pectinata Latham, 1794",,2026-10-21
@@ -637,7 +635,7 @@ Pseudomallada niger,Animalia,7498862,EXACT,,"Pseudomallada niger (McLachlan, 186
 Pseudomallada teiresias,Animalia,7365253,EXACT,,"Pseudomallada teiresias (Hölzel & Ohm, 1982)",,2026-10-21
 Pseudonapomyza lucentis,Animalia,1553926,EXACT,,"Pseudonapomyza lucentis Spencer, 1959",,2026-10-21
 Psyttalia kolomani,Animalia,1261913,EXACT,,"Psyttalia kolomani Fischer, 1996",,2026-10-21
-Psyttalia lindbergianus,Animalia,1261967,FUZZY,,"Psyttalia lindbergiana (Fischer, 1971)",,2026-10-21
+Psyttalia lindbergiana,Animalia,1261967,EXACT,,"Psyttalia lindbergiana (Fischer, 1971)",,2026-12-26
 Psyttalia sequentator,Animalia,1261926,EXACT,,"Psyttalia sequentator (Fischer, 1963)",,2026-10-21
 Pterodroma feae,Animalia,2481473,EXACT,,"Pterodroma feae (Salvadori, 1900)",,2026-10-21
 Ptycta caboverdensis,Animalia,4399244,EXACT,,"Ptycta caboverdensis Meinander, 1966",,2026-10-21
@@ -645,12 +643,12 @@ Puffinus lherminieri boydi,Animalia,10597277,EXACT,,"Puffinus lherminieri boydi 
 Puffinus mauretanicus,Animalia,5229360,EXACT,,"Puffinus mauretanicus Lowe, 1921",,2026-10-21
 Pupilla fontana,Animalia,8729819,EXACT,,"Pupilla fontana (Krauss, 1848)",,2026-10-21
 Pupoides gemmula,Animalia,12294079,EXACT,,"Pupoides gemmula (W.H.Benson, 1856)",,2026-10-21
-Quickia wollastoni,Animalia,,NONE,,,,2026-10-21
+Quickia concisa ssp. wollastoni,Animalia,7968141,FUZZY,,"Quickia concisa (Morelet, 1848)",,2026-12-26
 Rhaconotus concinnus,Animalia,5024582,EXACT,,"Rhaconotus concinnus (Enderlein, 1912)",,2026-10-21
 Rhincodon typus,Animalia,2417522,EXACT,,"Rhincodon typus Smith, 1828",,2026-10-21
 Rhysipolis longulus,Animalia,1261876,EXACT,,"Rhysipolis longulus Papp, 1996",,2026-10-21
 Rhyssemus granosus,Animalia,1066544,EXACT,,"Rhyssemus granosus (Klug & Erichson, 1842)",,2026-10-21
-Rhytideres mauretanicus,Animalia,,NONE,,,,2026-10-21
+Rhytideres mauritanicus,Animalia,7778604,EXACT,96,"Rhytideres mauritanicus Marshall, 1951",,2026-12-26
 Ripiphorus caboverdianus,Animalia,8399221,EXACT,,Ripiphorus caboverdianus,,2026-10-21
 Saprinus caerulescens,Animalia,4432969,EXACT,,"Saprinus caerulescens (Hoffmann, 1803)",,2026-10-21
 Saprinus ornatus,Animalia,4432964,EXACT,,"Saprinus ornatus Erichson, 1834",,2026-10-21
@@ -755,12 +753,13 @@ Tuponia viridisparsa,Animalia,8120159,EXACT,,"Tuponia viridisparsa Lindberg, 195
 Tursiops truncatus,Animalia,2440447,EXACT,,"Tursiops truncatus (Montagu, 1821)",,2026-10-21
 Typhaea stercorea,Animalia,1045506,EXACT,,"Typhaea stercorea (Linnaeus, 1758)",,2026-10-21
 Uloborus gnavus,Animalia,7350812,EXACT,,"Uloborus gnavus (Blackwall, 1865)",,2026-10-21
-Uloborus luteolus,Animalia,,NONE,,,,2026-10-21
 Uloborus rufus,Animalia,2142468,EXACT,,"Uloborus rufus Schmidt & Krause, 1995",,2026-10-21
 Uscana terebrator,Animalia,1398641,EXACT,,"Uscana terebrator Viggiani, 1996",,2026-10-21
 Villa bravae,Animalia,1671398,EXACT,,"Villa bravae Bezzi, 1920",,2026-10-21
 Villa phaeotaenia,Animalia,1671606,EXACT,,"Villa phaeotaenia Bezzi, 1920",,2026-10-21
 Viridipromontoxius vanharteni,Animalia,5976276,EXACT,,"Viridipromontoxius vanharteni Luna de Carvalho, 1985",,2026-10-21
+Wesolowskana lymphatica,Animalia,2177190,EXACT,,"Wesolowskana lymphatica (Wesołowska, 1989)",,2026-12-26
+Wesolowskana marginella,Animalia,2177185,EXACT,,"Wesolowskana marginella (Simon, 1883)",,2026-12-26
 Xenogloeus politus,Animalia,,NONE,,,,2026-10-21
 Xenonychus tridens,Animalia,4432903,EXACT,,"Xenonychus tridens (Jacquelin du Val, 1853)",,2026-10-21
 Xylocopa modesta,Animalia,1342235,EXACT,,"Xylocopa modesta Smith, 1854",,2026-10-21
@@ -768,10 +767,11 @@ Xylocoris antaoensis,Animalia,,NONE,,,,2026-10-21
 Xysticus pigrides,Animalia,2165203,EXACT,,"Xysticus pigrides Mello-Leitão, 1929",,2026-12-26
 Xystrocera nigrita,Animalia,1128124,EXACT,,"Xystrocera nigrita Audinet-Serville, 1834",,2026-10-21
 Ziphius cavirostris,Animalia,2440369,EXACT,,"Ziphius cavirostris G.Cuvier, 1823",,2026-10-21
-Zolotarewskiella strigicollis,Animalia,,NONE,,,,2026-10-21
+Zolotarevskyella strigicollis,Animalia,7816759,EXACT,96,"Zolotarevskyella strigicollis (Wollaston, 1867)",,2026-12-26
 Zonitis fogoensis,Animalia,,NONE,,,,2026-10-21
 Zootecus insularis,Animalia,8718771,EXACT,,"Zootecus insularis (Ehrenberg, 1831)",,2026-10-21
 Zophobas atratus ssp. concolor,Animalia,,NONE,,,,2026-10-21
+Zosis geniculata,Animalia,2142547,EXACT,,"Zosis geniculata (Olivier, 1789)",,2026-12-26
 Acrocordia sp.,Fungi,2598805,HIGHERRANK,,Acrocordia A.Massal.,,2026-10-21
 Anisomeridium sp.,Fungi,2598818,HIGHERRANK,,Anisomeridium (Müll.Arg.) M.Choisy,,2026-10-21
 Bactrospora carneopallida,Fungi,3545942,EXACT,,Bactrospora carneopallida Egea & Torrente,,2026-10-21
@@ -806,7 +806,7 @@ Ochrolechia pallescens,Fungi,2600197,EXACT,,Ochrolechia pallescens (L.) A.Massal
 Ochrolechia parella f. parella,Fungi,2600212,FUZZY,,Ochrolechia parella (L.) A.Massal.,,2026-12-26
 Palicella filamentosa,Fungi,8593713,EXACT,,Palicella filamentosa (Stirt.) Rodr.Flakus & Printzen,,2026-10-21
 Parmotrema praesorediosum,Fungi,2606328,EXACT,,Parmotrema praesorediosum (Nyl.) Hale,,2026-10-21
-Peccania synalliza,Fungi,3476789,FUZZY,,"Peccania synaliza (Ach.) Forssell, 1885",,2026-10-21
+Peccania synaliza,Fungi,3476789,EXACT,,"Peccania synaliza (Ach.) Forssell, 1885",,2026-12-26
 Pectenia atlantica,Fungi,8673408,EXACT,,"Pectenia atlantica (Degel.) P.M.Jørg., L.Lindblom, Wedin & S.Ekman",,2026-10-21
 Pectenia plumbea,Fungi,8073311,EXACT,,"Pectenia plumbea (Lightf.) P.M.Jørg., L.Lindblom, Wedin & S.Ekman",,2026-10-21
 Peltigera lactucifolia,Fungi,3423895,EXACT,,Peltigera lactucifolia (With.) J.R.Laundon,,2026-10-21
@@ -851,7 +851,7 @@ Sticta fuliginosa,Fungi,8695592,EXACT,,Sticta fuliginosa (With.) Ach.,,2026-10-2
 Sticta limbata,Fungi,5260683,EXACT,,Sticta limbata (Sm.) Ach.,,2026-10-21
 Thelopsis isiaca,Fungi,2603157,EXACT,,Thelopsis isiaca Stizenb.,,2026-10-21
 Tomasellia diffusa,Fungi,2618850,EXACT,,Tomasellia diffusa (Leight.) J.Lahm,,2026-10-21
-Toninia toepferi,Fungi,8703323,FUZZY,,Toninia toepfferi (Stein) Navas,,2026-10-21
+Toninia toepfferi,Fungi,8703323,EXACT,,Toninia toepfferi (Stein) Navas,,2026-12-26
 Xanthoparmelia tinctina,Fungi,2604737,EXACT,,Xanthoparmelia tinctina (Maheu & A.Gillet) Hale,,2026-10-21
 Actiniopteris radiata,Plantae,4205838,EXACT,,Actiniopteris radiata (J.Koenig ex Sw.) Link,,2026-10-21
 Adiantum philippense,Plantae,3750161,EXACT,,Adiantum philippense L.,,2026-10-21
@@ -899,7 +899,7 @@ Centaurium tenuiflorum ssp. viridense,Plantae,5596387,EXACT,,"Centaurium tenuifl
 Centaurium tenuiflorum subsp. viridense,Plantae,5596387,EXACT,,"Centaurium tenuiflorum subsp. viridense (Bolle) O.E.Erikss., A.Hansen & Sunding",,2026-12-26
 Cheilanthes viridis,Plantae,7173446,EXACT,,Cheilanthes viridis (Forssk.) Sw.,,2026-10-21
 Chenia leptophylla,Plantae,5280189,EXACT,,Chenia leptophylla (Müll.Hal.) R.H.Zander,,2026-10-21
-Cistanche phelipaea,Plantae,7332229,FUZZY,,Cistanche phelypaea (L.) Cout.,,2026-10-21
+Cistanche phelypaea,Plantae,7332229,EXACT,,Cistanche phelypaea (L.) Cout.,,2026-12-26
 Cocculus pendulus,Plantae,3830806,EXACT,,Cocculus pendulus (J.R.Forst. & G.Forst.) Diels,,2026-10-21
 Conyza feae,Plantae,5398014,EXACT,,Conyza feae (Bég.) Wild,,2026-10-21
 Conyza pannosa,Plantae,5398099,EXACT,,Conyza pannosa Webb,,2026-10-21
@@ -944,7 +944,7 @@ Echium vulcanorum,Plantae,4067400,EXACT,,Echium vulcanorum A.Chev.,,2026-10-21
 Eleocharis atropurpurea,Plantae,2717771,EXACT,,Eleocharis atropurpurea (Retz.) J.Presl & C.Presl,,2026-10-21
 Eleocharis geniculata,Plantae,2716850,EXACT,,Eleocharis geniculata (L.) Roem. & Schult.,,2026-10-21
 Entodon pseudoseductrix,Plantae,5283892,EXACT,,Entodon pseudoseductrix (Müll.Hal.) A.Jaeger,,2026-10-21
-Equisetum ramossisimum,Plantae,2687940,FUZZY,,Equisetum ramosissimum Desf.,,2026-10-21
+Equisetum ramosissimum,Plantae,2687940,EXACT,,Equisetum ramosissimum Desf.,,2026-12-26
 Eragrostis conertii,Plantae,4107302,EXACT,,Eragrostis conertii Lobin,,2026-10-21
 Erpodium perrottetii,Plantae,2671878,EXACT,,Erpodium perrottetii (Mont.) A.Jaeger,,2026-10-21
 Erysimum caboverdeanum,Plantae,3048276,EXACT,,Erysimum caboverdeanum (Chev.) Sunding,,2026-10-21
@@ -968,7 +968,7 @@ Frankenia ericifolia subsp. montana,Plantae,3873624,EXACT,,"Frankenia ericifolia
 Funaria chevalieri,Plantae,5281575,EXACT,,Funaria chevalieri P.de la Varde,,2026-10-21
 Funaria hygrometrica,Plantae,5281229,EXACT,,Funaria hygrometrica Hedw.,,2026-10-21
 Globularia amygdalifolia,Plantae,5578465,EXACT,,Globularia amygdalifolia Webb,,2026-10-21
-Gymnostomiella erosulum,Plantae,7681111,FUZZY,,Gymnostomiella erosula (Müll.Hal. ex Dusén) Arts,,2026-10-21
+Gymnostomiella erosula,Plantae,7681111,EXACT,,Gymnostomiella erosula (Müll.Hal. ex Dusén) Arts,,2026-12-26
 Habenaria petromedusa,Plantae,2829245,EXACT,,Habenaria petromedusa Webb,,2026-10-21
 Helianthemum gorgoneum,Plantae,3595304,EXACT,,Helianthemum gorgoneum Webb,,2026-10-21
 Helichrysum nicolai,Plantae,9046203,EXACT,,"Helichrysum nicolai N.Kilian, Galbany & Oberpr.",,2026-10-21
@@ -991,11 +991,10 @@ Lejeunea lamacerina,Plantae,4276778,EXACT,,Lejeunea lamacerina (Steph.) Schiffn.
 Leptodon smithii,Plantae,5282898,EXACT,,Leptodon smithii (Dicks. ex Hedw.) F.Weber & D.Mohr,,2026-10-21
 Limonium braunii,Plantae,4089812,EXACT,,Limonium braunii (Bolle) A.Chev.,,2026-10-21
 Limonium brunneri,Plantae,4089669,EXACT,,Limonium brunneri (Webb ex Boiss.) Kuntze,,2026-10-21
-Limonium jovi-barba,Plantae,4088449,FUZZY,,Limonium jovibarba (Webb ex Boiss.) Kuntze,,2026-10-21
 Limonium jovibarba,Plantae,4088449,EXACT,,Limonium jovibarba (Webb ex Boiss.) Kuntze,,2026-10-21
 Limonium lobinii,Plantae,4090435,EXACT,,Limonium lobinii N.Kilian & Leyens,,2026-10-21
 Limonium sundingii,Plantae,4089352,EXACT,,"Limonium sundingii Leyens, Lobin, N.Kilian & Erben",,2026-10-21
-Lobularia canariensis ssp. caboverdeana(Schmidt),Plantae,,NONE,,,,2026-10-21
+Lobularia canariensis ssp. caboverdeana,Plantae,5373341,FUZZY,,Lobularia canariensis (DC.) L.Borgen,,2026-12-26
 Lobularia canariensis subsp. fruticosa,Plantae,5373349,EXACT,,Lobularia canariensis subsp. fruticosa (Webb ex Christ) L.Borgen,,2026-10-21
 Lobularia canariensis subsp. spathulata,Plantae,5373342,EXACT,,Lobularia canariensis subsp. spathulata (J.A.Schmidt) L.Borgen,,2026-10-21
 Lolium canariense,Plantae,4133347,EXACT,,Lolium canariense Steud.,,2026-10-21
@@ -1025,7 +1024,6 @@ Papaver gorgoneum subsp. theresias,Plantae,3601646,EXACT,,Papaver gorgoneum subs
 Paragymnopteris marantae subsp. subcordata,Plantae,7721911,EXACT,,Paragymnopteris marantae subsp. subcordata (Cav.) B.Bock & Boudrie,,2026-10-21
 Paronychia illecebroides,Plantae,5528906,EXACT,,Paronychia illecebroides Webb,,2026-10-21
 Periploca chevalieri,Plantae,7437498,EXACT,,Periploca chevalieri Browicz,,2026-10-21
-Periploca laevigata ssp. chevalieri,Plantae,,NONE,,,,2026-10-21
 Perssonia sanguinea,Plantae,2677192,EXACT,,Perssonia sanguinea Bizot,,2026-10-21
 Phagnalon melanoleucum,Plantae,3150034,EXACT,,Phagnalon melanoleucum Webb,,2026-10-21
 Philonotis nanothecioidea,Plantae,2676233,EXACT,,Philonotis nanothecioidea Paris & Broth.,,2026-10-21

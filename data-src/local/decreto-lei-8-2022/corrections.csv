@@ -1,11 +1,13 @@
 source_page,scientific_name,field,value,note
 32,Ochthebius (Cobalius) gorg,verbatim_name,"Ochthebius (Cobalius) gorgadensis Villastrigo,, I. (2020",name overflows the column rule in the PDF so its tail lands in the category column; rejoined as printed. GBIF matches Ochthebius gorgadensis (11887069)
 32,Ochthebius (Cobalius) gorg,scientific_name,Ochthebius (Cobalius) gorgadensis,same row; the name was cut at the column boundary
-39,Ancistrocerus atlanticus ssp. pseudatlan,verbatim_name,Ancistrocerus atlanticus ssp. pseudatlanticus (Giordani Soika, 1966),rejoined from the category column; GBIF matches the subspecies (5037514)
+39,Ancistrocerus atlanticus ssp. pseudatlan,verbatim_name,"Ancistrocerus atlanticus ssp. pseudatlanticus (Giordani Soika, 1966)",rejoined from the category column; GBIF matches the subspecies (5037514)
 39,Ancistrocerus atlanticus ssp. pseudatlan,scientific_name,Ancistrocerus atlanticus ssp. pseudatlanticus,same row
-39,Ancistrocerus contrarius ssp. contrar,verbatim_name,Ancistrocerus contrarius ssp. contrarius (Giordani Soika, 1966),rejoined from the category column; GBIF matches the subspecies (7218009)
+39,Ancistrocerus atlanticus ssp. pseudatlan,authorship,"(Giordani Soika, 1966)",same row; author was split at the second surname
+39,Ancistrocerus contrarius ssp. contrar,verbatim_name,"Ancistrocerus contrarius ssp. contrarius (Giordani Soika, 1966)",rejoined from the category column; GBIF matches the subspecies (7218009)
 39,Ancistrocerus contrarius ssp. contrar,scientific_name,Ancistrocerus contrarius ssp. contrarius,same row
-40,Ancistrocerus contrarius ssp. alboqua,verbatim_name,Ancistrocerus contrarius ssp. alboquadrimaculatus (Giordani Soika, 1966),rejoined from the category column; GBIF matches the subspecies (5037337)
+39,Ancistrocerus contrarius ssp. contrar,authorship,"(Giordani Soika, 1966)",same row; author was split at the second surname
+40,Ancistrocerus contrarius ssp. alboqua,verbatim_name,"Ancistrocerus contrarius ssp. alboquadrimaculatus (Giordani Soika, 1966)",rejoined from the category column; GBIF matches the subspecies (5037337)
 40,Ancistrocerus contrarius ssp. alboqua,scientific_name,Ancistrocerus contrarius ssp. alboquadrimaculatus,same row
 40,Nomioides (Nomioides) deceptor capverd y,verbatim_name,"Nomioides (Nomioides) deceptor capverdensis (Pesenko y Pauly, 2005)",rejoined from the category column. GBIF does not hold this subspecies so it stays unmatched
 40,Nomioides (Nomioides) deceptor capverd y,scientific_name,Nomioides (Nomioides) deceptor capverdensis,same row
@@ -20,3 +22,62 @@ source_page,scientific_name,field,value,note
 37,Geron priaperus,scientific_name,Geron priapeus,misspelling in the decree; GBIF matches Geron priapeus (5094029)
 22,Stercoraoetus harteni,scientific_name,Stercoranoetus harteni,genus spelling in the decree; GBIF matches Stercoranoetus harteni (6901224)
 24,Pellenes vanhartei,scientific_name,Pellenes vanharteni,missing n in the decree; GBIF matches Pellenes vanharteni (2172428)
+16,Lobularia canariensis ssp. caboverdeana(Schmidt),scientific_name,Lobularia canariensis ssp. caboverdeana,no space before the authorship bracket in the decree; authorship moved out of the name
+16,Lobularia canariensis ssp. caboverdeana(Schmidt),authorship,(Schmidt) L. Borgen,same row
+19,Eremina advena myristica,scientific_name,Eremina myristica,decree prints it under advena; GBIF accepts Eremina myristica (11378016) and the decree spells Shuttleworth as Shuttieworth
+19,Eremina advena myristica,authorship,"(Shuttleworth, 1852)",same row; authorship spelling corrected
+19,Quickia wollastoni,scientific_name,Quickia concisa ssp. wollastoni,decree prints the old name and the current combination; GBIF accepts Quickia concisa (7968141) and the Cape Verde subspecies is wollastoni
+19,Quickia wollastoni,authorship,"(Dohrn, 1869)",same row
+19,Quickia wollastoni,rank,subspecies,same row
+24,Plexippus lepidus,verbatim_name,"Plexippus lepidus (Blackwall)/Wesolowskana marginella (Simon, 1883)",two names on two printed lines; restored reading order
+24,Plexippus lepidus,scientific_name,Wesolowskana marginella,decree prints Plexippus lepidus (Blackwall)/Wesolowskana marginella; GBIF accepts Wesolowskana marginella (2177185)
+24,Plexippus lepidus,authorship,"(Simon, 1883)",same row
+25,Monachina stilifera,scientific_name,Monachina stilifera ssp. irishi,species author comes before the rank marker; the subspecies is irishi Mendes 1992
+25,Monachina stilifera,authorship,"Mendes, 1992",same row
+25,Monachina stilifera,rank,subspecies,same row
+34,Cheirodes sardoa dssp. denticulata,scientific_name,Cheirodes sardous ssp. denticulatus,dssp. is a typo for ssp.; GBIF accepts Cheirodes sardous (4724366) but not the Cape Verde subspecies
+34,Cheirodes sardoa dssp. denticulata,rank,subspecies,same row
+10,Toninia toepferi,scientific_name,Toninia toepfferi,spelling in the decree; GBIF accepts Toninia toepfferi (8703323)
+11,Peccania synalliza,scientific_name,Peccania synaliza,one l in the decree; GBIF accepts Peccania synaliza (3476789)
+13,Gymnostomiella erosulum,scientific_name,Gymnostomiella erosula,gender ending in the decree; GBIF accepts Gymnostomiella erosula (7681111)
+14,Equisetum ramossisimum,scientific_name,Equisetum ramosissimum,extra s in the decree; GBIF accepts Equisetum ramosissimum (2687940)
+17,Periploca laevigata ssp. chevalieri,scientific_name,Periploca chevalieri,decree prints the Cape Verde endemic as a subspecies; GBIF and POWO accept Periploca chevalieri (7437498)
+17,Periploca laevigata ssp. chevalieri,authorship,Browicz,same row
+17,Periploca laevigata ssp. chevalieri,rank,species,same row
+17,Cistanche phelipaea,scientific_name,Cistanche phelypaea,spelling in the decree; GBIF accepts Cistanche phelypaea (7332229)
+17,Limonium jovi-barba,scientific_name,Limonium jovibarba,hyphen in the decree; GBIF accepts Limonium jovibarba (4088449)
+23,Afraranea rufipalpis,scientific_name,Neoscona rufipalpis,decree prints two names; GBIF accepts Neoscona rufipalpis (2158905)
+23,Afraranea rufipalpis,authorship,"(Lucas, 1858)",same row
+24,Bianor marionis,scientific_name,Pellenes marionis,decree prints two names; GBIF accepts Pellenes marionis (2172429)
+24,Bianor marionis,authorship,"(Schmidt & Krause, 1994)",same row
+24,Luxuria lymphatica,scientific_name,Wesolowskana lymphatica,decree prints two names; GBIF accepts Wesolowskana lymphatica (2177190)
+24,Luxuria lymphatica,authorship,"(Wesolowska, 1989)",same row
+24,Achaearanea caboverdensis,scientific_name,Paidiscura dromedaria,decree prints two names; GBIF accepts Paidiscura dromedaria (2155832)
+24,Achaearanea caboverdensis,authorship,"(Simon, 1880)",same row
+24,Uloborus luteolus,scientific_name,Zosis geniculata,decree prints two names; GBIF accepts Zosis geniculata (2142547)
+24,Uloborus luteolus,authorship,"(Olivier, 1789)",same row
+26,Campylomma artemisiae ssp. artemisiae,verbatim_name,"Campylomma artemisiae ssp. artemisiae (Lindberg, 1958)",author wrapped as Lind- berg across two lines in the decree
+26,Campylomma artemisiae ssp. artemisiae,authorship,"(Lindberg, 1958)",same row
+27,Campylomma artemisiae ssp. fogoensis,verbatim_name,"Campylomma artemisiae ssp. fogoensis (Lindberg, 1958)",author wrapped as Lind- berg across two lines in the decree
+27,Campylomma artemisiae ssp. fogoensis,authorship,"(Lindberg, 1958)",same row
+27,Acrosternum insularum,verbatim_name,"Acrosternum insularum (Lindberg, 1958)",stray space after the opening bracket in extraction
+27,Acrosternum insularum,authorship,"(Lindberg, 1958)",same row
+31,Dinas angustula ssp angustula,scientific_name,Dinas angustula ssp. angustula,missing full stop after ssp. in the decree
+33,Pseudolibrus pallidus,authorship,"(Wollaston, 1867)",stray comma after the author in the decree
+34,Cossyphodes wollastoni,scientific_name,Cossyphodes wollastonii,missing i in the decree; GBIF accepts Cossyphodes wollastonii (8480187)
+34,Himatismus dubius,verbatim_name,"Himatismus dubius Haag-Rutenberg, 1870",surname wrapped as Haag- Rutenberg across two lines in the decree
+34,Himatismus dubius,authorship,"Haag-Rutenberg, 1870",same row
+35,Phaleria clarkii,authorship,"Wollaston, 1857","NS is a printed note after the author, not part of the name"
+37,Amygdalops trivittata,scientific_name,Amygdalops trivittatus,gender ending in the decree; GBIF accepts Amygdalops trivittatus (1587635)
+39,Psyttalia lindbergianus,scientific_name,Psyttalia lindbergiana,gender ending in the decree; GBIF accepts Psyttalia lindbergiana (1261967)
+41,Chioninia vaillanti,scientific_name,Chioninia vaillantii,missing i in the decree; GBIF accepts Chioninia vaillantii (2464793)
+41,Chioninia vaillanti vaillanti,scientific_name,Chioninia vaillantii vaillantii,missing i in the decree; GBIF accepts Chioninia vaillantii vaillantii (8840464)
+41,Chioninia vaillanti vaillanti,rank,subspecies,same row
+41,Chioninia vaillanti xanthotis,scientific_name,Chioninia vaillantii xanthotis,missing i in the decree; GBIF accepts Chioninia vaillantii xanthotis (9216748)
+41,Chioninia vaillanti xanthotis,authorship,"(Miralles et al., 2010)",same row; stray space in the extracted author
+41,Chioninia vaillanti xanthotis,verbatim_name,"Chioninia vaillanti xanthotis (Miralles et al., 2010)",same row; stray space in the extracted author
+41,Chioninia vaillanti xanthotis,rank,subspecies,same row
+42,Ammomanes cincturus,scientific_name,Ammomanes cinctura,gender ending in the decree; GBIF accepts Ammomanes cinctura (7340809)
+31,Rhytideres mauretanicus,scientific_name,Rhytideres mauritanicus,misspelling in the decree; GBIF matches Rhytideres mauritanicus (7778604)
+29,Zolotarewskiella strigicollis,scientific_name,Zolotarevskyella strigicollis,misspelling in the decree; GBIF matches Zolotarevskyella strigicollis (7816759)
+37,Melanagromyza lustratis,scientific_name,Melanagromyza lustralis,misspelling in the decree; GBIF matches Melanagromyza lustralis (1554273)
