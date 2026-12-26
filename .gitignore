@@ -31,3 +31,6 @@ scripts/__pycache__/
 # in here becomes a decision worth versioning.
 scratchpad.md
 PROJECT-IMPROVEMENTS.md
+
+# Local notes for the next agent. Never commit this file.
+handoff.md

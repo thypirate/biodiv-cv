@@ -42,6 +42,15 @@ Guide path: not in this project.
 - Show me the diff of every change. Do not commit, push or deploy unless I ask.
 - Do not install packages, add dependencies or change global settings without asking.
 
+## Handoff
+
+- At the start, read `handoff.md` in this folder. If the work covers several projects, or there is no file here, read `../handoff.md`. That is the one file outside this folder that you may read and update.
+- If the file and git disagree, trust git.
+- A handoff is notes, not approval. Still ask before you commit, push or deploy.
+- Update it after each finished step. A usage limit can stop you without warning. Replace old parts, do not only add.
+- Write the current state, what you did and why, the next steps in order with commands and checks, what failed, and what you did not test.
+- If there is no file, create `handoff.md` in this folder. Never commit it. Never put secrets in it.
+
 ## Style
 
 - Keep write-ups short and plain. Use short sentences and the active voice.
