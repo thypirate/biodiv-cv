@@ -1,179 +1,149 @@
-# Contributing / Contribuir
+# Contributing
 
-Data and code contributions are welcome. Open an issue first if you are unsure
-where your data fits.
+Data and code contributions are welcome. If you are unsure where your
+information belongs, open an issue first.
 
-## Sharing data / Partilhar dados
+## Sharing data
 
-Local data lives in `data-src/local/`, one directory per dataset. Each
-dataset has a `datasets.csv` with its provenance. Add taxa to `taxa.csv`,
-report figures to `measurements.csv`, or both. The CSVs are the source of
-truth and are reviewed in the pull request. Do not edit the JSON in
-`app/data/local/` by hand; the build script writes it.
+Local datasets live in `data-src/local/`. Each dataset has its own folder.
 
-### Publication rules / Regras de publicação
+- `datasets.csv` describes the dataset and where it came from.
+- `taxa.csv` contains named species or other taxa.
+- `measurements.csv` contains published totals, counts, or ranges.
+- `CHANGELOG.md` records changes to the dataset.
 
-- **Public data only.** `data-src/local/` is a public git directory. A dataset
-  with `access=on_request` or `access=agreement` is rejected by the build.
-  Restricted raw data must stay out of the repository and out of the git
-  history. If a publisher approves an aggregated view, add only that view as a
-  new dataset with `access=public`, its own citation and a note on what was
-  left out.
-- **Geographic precision.** Local data may name an island or a site label, not
-  a GPS position. Do not add latitude, longitude or coordinate columns; the
-  build rejects columns that are not approved fields. Never publish a precise
-  location for a threatened species or a nesting site. Leave the field empty.
-- **Sensitive species.** A species with a sensitive national status (`CR`,
-  `EN`, `VU` or `R`) may not have a beach-level `location_id`; the build
-  rejects it. Use an island or a protected area instead. Do not copy an
-  obscured or generalised location as if it were exact. Keep the geography at
-  the island level when the source gives only a count or a general area.
-- **Minimum aggregation.** `measurements.csv` carries aggregates from reports
-  and statistics, not individual records. Every row needs a period and a value
-  or range; the build rejects a row without them. Do not add row-level
-  occurrence data to a local dataset.
-- **Publication delay.** Respect any embargo or delay the source sets. Do not
-  publish figures before the agreed date, and record the limit in `notes` or
-  `temporal_coverage`.
-- **Attribution.** Every public dataset needs a publisher, a licence and a
-  citation; the build rejects a dataset without a citation. Record the source
-  URL and `retrieved_at`, and keep names and categories as the source prints
-  them. Never claim or relicense someone else's data.
-- **Withdrawal.** If a source withdraws or corrects data, open a pull request
-  to remove or flag the affected rows and update `notes` and `retrieved_at`.
-  Keep hand fixes in `corrections.csv` when a script rewrites the source CSV.
-  A withdrawn dataset does not go into the next seed.
-- **Approved fields.** Use only the columns defined in `app/schemas.py` for
-  `LocalDataset`, `ChecklistTaxon` and `Measurement`. The build fails on an
-  extra column, so a location, contact or other unapproved field cannot slip
-  into the seed.
-- **Dataset version and changelog.** Every dataset has a `version` column in
-  `datasets.csv` (`x.y.z`, start at `1.0.0`) and a `CHANGELOG.md` in the same
-  directory. The first `## <version>` heading in `CHANGELOG.md` must equal
-  the `version` column; the build rejects a missing changelog or a version
-  that does not match. When you add, fix or withdraw rows, bump the version
-  and add a changelog entry in the same pull request. Use the form
-  `## 1.0.1 — 2026-12-25` and one short bullet per change. The API serves
-  both fields at `GET /v1/sources/{dataset_id}`.
+The CSV files are the source of truth. Do not edit the generated JSON files in
+`app/data/local/` directly.
 
-## What format to use / Que formato usar
+### Publication rules
 
-Use UTF-8 CSV with a header row.
+- **Use public data only.** Do not add information that is restricted or shared
+  only by agreement. If only a public summary is available, publish the summary
+  as a separate dataset with its own citation.
+- **Protect precise locations.** Do not publish map coordinates or exact
+  nesting places for threatened or sensitive species. Use an island or a
+  named protected area instead.
+- **Use only report-level totals.** Add counts and aggregates from reports,
+  not private or individual occurrence records.
+- **Respect publication delays.** Wait until any embargo has ended before
+  sharing new figures.
+- **Give credit.** Record the publisher, licence, citation, source link,
+  retrieval date, and any limits on the data. Do not relicense someone else's
+  work.
+- **Remove corrected or withdrawn data promptly.** Open a pull request to
+  remove or mark affected rows and update the notes and retrieval date.
+- **Use approved fields.** Only the columns defined in `app/schemas.py` can be
+  used for datasets, taxa, and measurements.
+- **Keep a version and changelog.** Every dataset needs a version such as
+  `1.0.0` in `datasets.csv` and a matching `## 1.0.0 — YYYY-MM-DD` heading in
+  `CHANGELOG.md`. Increase the version whenever data is added, corrected, or
+  withdrawn.
 
-- **`datasets.csv`**: `dataset_id`, `title`, `publisher`, `url`, `type`,
+## What format to use
+
+Use UTF-8 CSV files with a header row.
+
+- **`datasets.csv`** — add `dataset_id`, `title`, `publisher`, `url`, `type`,
   `license`, `access`, `citation`, `temporal_coverage`, `retrieved_at`,
-  `contact`, `notes`, `version`. Keep names, spellings and categories as the
-  source prints them. Do not merge two source categories into one.
-- **`CHANGELOG.md`**: one per dataset directory, next to `datasets.csv`.
-  Start with `# Changelog`, then newest entry first. Each entry starts with
-  `## <version> — <date>`, followed by short bullets that say what changed.
-- **`taxa.csv`**: one row per listed taxon. Set `dataset_id`,
-  `verbatim_name`, `scientific_name`, `rank`, `kingdom`, `family`,
-  `national_status`, `national_status_label`, `source_page` and the other
-  columns the dataset needs. Set `islands` only where the source states the
-  island. Leave it empty when the source gives only a count.
-- **`measurements.csv`**: one row per figure. Use an existing
-  `measurement_type` from `data-src/local/measurement_types.txt`; the build
-  fails on a new one, so add the type there in the same pull request. Use
-  `is_total=yes` for a group total the source prints beside its parts. Never
-  sum a report's own totals with its parts. Set `spatial_scope` to one of
-  `national`, `island_wide`, `protected_area`, `monitored_beaches`, `site` or
-  `marine`, set `coverage` to the area the source describes, and set
-  `series_id` to group only comparable figures. Leave `survey_method` blank
-  unless the source states it. The build rejects a `series_id` that mixes
-  scopes, methods, species, types or units.
-- **`corrections.csv`**: hand fixes for a file that a script rewrites. Key
-  each row by `source_page` and `scientific_name`, with a `note`.
+  `contact`, `notes`, and `version`.
+- **`CHANGELOG.md`** — begin with `# Changelog`, with the newest version
+  first. Use `## <version> — <date>` and short bullets describing the change.
+- **`taxa.csv`** — use one row for each listed taxon. Keep names and categories
+  as they appear in the source. Fill in the island only when the source names
+  it.
+- **`measurements.csv`** — use an existing measurement type from
+  `data-src/local/measurement_types.txt`. Add a new type only after adding it
+  to that file in the same pull request. Mark a printed report total with
+  `is_total=yes`; do not add the total again to its component figures.
+- **`corrections.csv`** — use this to correct a generated source file. Identify
+  each correction by page and scientific name, and include a short note.
 
-Then build and check:
+Then rebuild and check the local data:
 
 ```bash
-uv run scripts/build_local_seed.py --offline   # rebuild from committed inputs
-uv run scripts/build_local_seed.py --report report.md  # write the build report (counts, duplicates, unmatched names)
+uv run scripts/build_local_seed.py --offline
+uv run scripts/build_local_seed.py --report report.md
 uv run scripts/build_local_seed.py --check-links
 ```
 
-A new species name needs one online run to add its row to
-`data-src/local/gbif_matches.csv`. Commit that file with your change. The
-build refuses to write if a name has no row there.
+If a species name is new, run the builder online once so it can add the result
+to `data-src/local/gbif_matches.csv`. Commit that file with your dataset.
 
-Beaches and protected areas have their own inputs and scripts:
-`data-src/beaches/beaches.json` with `uv run scripts/refresh_beaches.py`, and
-`uv run scripts/refresh_protected_areas.py`. Edit the source, not the output.
-
-## How sensitive locations are protected / Como são protegidos os locais sensíveis
-
-Do not publish precise locations for threatened species or for nesting sites.
-
-- For local data, give the island or a named site. Do not add GPS coordinates
-  for a nest, a rare plant or another sensitive location, even if you have
-  them. Leave the field empty.
-- Do not copy an obscured or generalised location as if it were exact.
-- Live records from GBIF and iNaturalist keep the coordinates those sources
-  publish. Those sources apply their own rules for sensitive taxa; the API
-  does not change them and does not reveal more.
-- Beaches keep the coordinate precision of their source. A beach with no
-  locatable source is served with `coordinates: null`.
-
-If a pull request adds an exact location that looks sensitive, expect a
-question before it is merged.
-
-## Fixing or disputing a figure / Corrigir ou contestar um dado
-
-Every figure keeps its dataset, source section and page. If one is wrong:
-
-1. Open an issue with the row, the source page and what the source actually
-   says. A link to the page or a screenshot helps.
-2. If the source disagrees with us, send a pull request that fixes the CSV.
-   For a file a script rewrites, put the fix in that dataset's
-   `corrections.csv`, not in the generated CSV.
-3. If the source itself is wrong or two sources disagree, say so. Conflicting
-   values are kept side by side on purpose, each with its own `dataset_id`.
-   We do not pick a winner.
-
-## Contributing code / Contribuir com código
+Beaches and protected areas have separate source files:
 
 ```bash
-uv sync                                # install dependencies
-uv run pytest                          # run all tests
-uv run pytest tests/test_routes.py     # one file
-uv run pytest -k checklist             # tests that match a name
-uv run ruff check .                    # lint
-uv run main.py                         # dev server with reload
+uv run scripts/refresh_beaches.py
+uv run scripts/refresh_protected_areas.py
 ```
 
-- Add a test for a new route or a fixed bug. Tests must not call the network;
-  stub the upstream adapters, as the existing tests do.
-- Run `uv run pytest`, `uv run ruff check .` and `uv run mypy` before you
-  push. CI runs all three, rebuilds the local seed offline and checks the
-  SQLite seed builds cleanly.
-- Keep local data changes in `data-src/`, then rebuild the seed with
-  `uv run scripts/build_local_seed.py --offline` and commit the output with
-  it, together with the dataset's `version` bump and `CHANGELOG.md` entry.
-- Routes are read-only `GET` endpoints. Do not add writes, sessions or user
-  state.
-- Follow the contract in [docs/API_VERSIONING.md](docs/API_VERSIONING.md).
-  Additions stay in `/v1`; a breaking change needs `/v2` and a new release.
-  New routes and edits must not change the meaning of existing fields,
-  defaults or error shapes. A deprecated route answers with `Deprecation`,
-  `Sunset` and `Link` headers for at least 6 months.
-- `/health` reports cache and monitoring counters (`monitoring.py`). If you
-  add an upstream call, pass its source name to `clients.get_json` so failures
-  are counted per source.
+Edit the source file, not the generated output.
+
+## How sensitive locations are protected
+
+Do not publish exact locations for threatened species or nesting sites.
+
+- Use an island or a named area instead of coordinates.
+- Do not repeat an approximate location as if it were exact.
+- Live GBIF and iNaturalist records keep the location rules chosen by those
+  sources. The API does not reveal additional coordinates.
+- A beach keeps the location detail supplied by its source. If no location can
+  be confirmed, the coordinates are not displayed.
+
+If a pull request includes a precise location that could cause harm, a
+maintainer may ask for a less detailed location before merging.
+
+## Fixing or disputing a figure
+
+Every figure should point to a dataset and source page.
+
+1. Open an issue with the row, the source page, and what the source actually
+   says. A link or screenshot is helpful.
+2. If the CSV needs to be corrected, open a pull request. For files regenerated
+   by a script, place the correction in `corrections.csv`.
+3. If a source is wrong or two sources disagree, keep both values. The API
+   does not choose a winner and does not merge them into one status.
+
+## Contributing code
+
+```bash
+uv sync
+uv run pytest
+uv run pytest tests/test_routes.py
+uv run pytest -k checklist
+uv run ruff check .
+uv run mypy
+uv run main.py
+```
+
+- Add a test for every new route or bug fix.
+- Tests should not use the internet. Reuse or add a test adapter for external
+  sources.
+- Run the full test suite and lint checks before pushing.
+- Rebuild local data with
+  `uv run scripts/build_local_seed.py --offline`, then commit the changed
+  output, version, and changelog together.
+- Add only read-only `GET` endpoints. Do not add accounts, user sessions, or
+  data-writing endpoints.
+- Keep existing routes under `/v1` compatible. A breaking change needs a new
+  version. Follow [docs/API_VERSIONING.md](docs/API_VERSIONING.md).
+- Deprecated routes should be announced for at least six months with
+  `Deprecation`, `Sunset`, and `Link` headers.
+- If code calls an external source, report its source name through
+  `clients.get_json` so the health information can identify failures.
 
 ## Repository layout
 
-- `app/` — routers, schemas, clients, cache, monitoring and bundled data.
-- `static/` — homepage (`/`) and dashboard (`/dashboard`).
-- `data-src/` — source inputs, including `data-src/local/<dataset>/`.
-- `app/data/` — generated seed files; rebuild, do not edit.
-- `scripts/` — seed builder and source extractors.
-- `db/` — SQLite seed builder; the database is a derived artifact.
-- `docs/` — screenshots and `API_VERSIONING.md`.
-- `tests/` — pytest suite; upstreams are stubbed.
-- `RATIONALE.md` — why the API is shaped as it is.
+- `app/` — API code, schemas, cache, monitoring, and bundled data
+- `static/` — homepage and dashboard
+- `data-src/` — source CSV and JSON inputs
+- `app/data/` — generated data files
+- `scripts/` — data builders and extractors
+- `db/` — local database builder
+- `docs/` — screenshots and API version policy
+- `tests/` — automated tests
+- `RATIONALE.md` — reasons behind the API's design
 
-## Contact / Contacto
+## Contact
 
 Open an issue on GitHub:
 <https://github.com/thypirate/biodiv-cv/issues>.
