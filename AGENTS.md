@@ -49,7 +49,7 @@ Each agent has a role. Use this order for any change that needs a plan.
 1. **Claude plans.** It checks the code first, then writes the steps, checks and stop points in the handoff.
 2. **Codex refines the plan.** It tests the claims against the code and corrects the plan. It does not change project code.
 3. **I approve the plan.**
-4. **Freebuff implements it.** Claude implements instead when I ask, or when the code or data must not go to Freebuff (see "Models and data").
+4. **One agent implements it: Claude, Freebuff, Gemini or OpenCode.** The plan suggests one, and I confirm it in step 3. If the code or data must not go to Freebuff (see "Models and data"), use Claude, unless I have checked the data terms of another agent and name it.
 5. **Codex reviews the diff** against the plan and runs the checks. It reports problems and does not fix them.
 6. **The agent that implemented fixes the problems.** Codex checks again. If a problem is still open after two rounds, stop and ask me.
 7. **I approve the commit.**
