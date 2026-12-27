@@ -6,6 +6,8 @@ The import above loads the shared safety rules. Edit them in `AGENTS.md`, not he
 
 Read `handoff.md` first and keep it updated. The rules are under "Handoff" in `AGENTS.md`.
 
+Your role is to plan, and to implement when asked. Codex refines and reviews, and Freebuff implements. The steps are under "Workflow" in `AGENTS.md`.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Commands

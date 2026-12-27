@@ -42,6 +42,25 @@ Guide path: not in this project.
 - Show me the diff of every change. Do not commit, push or deploy unless I ask.
 - Do not install packages, add dependencies or change global settings without asking.
 
+## Workflow
+
+Each agent has a role. Use this order for any change that needs a plan.
+
+1. **Claude plans.** It checks the code first, then writes the steps, checks and stop points in the handoff.
+2. **Codex refines the plan.** It tests the claims against the code and corrects the plan. It does not change project code.
+3. **I approve the plan.**
+4. **Freebuff implements it.** Claude implements instead when I ask, or when the code or data must not go to Freebuff (see "Models and data").
+5. **Codex reviews the diff** against the plan and runs the checks. It reports problems and does not fix them.
+6. **The agent that implemented fixes the problems.** Codex checks again. If a problem is still open after two rounds, stop and ask me.
+7. **I approve the commit.**
+
+- One agent implements a task at a time. Name it in the handoff before work starts.
+- An agent never gives the final review of its own work.
+- If the plan turns out to be wrong, stop and send it back to step 1. Do not change the plan on the fly.
+- Skip steps 1 to 3 for a small fix: one clear change, with no new dependency, data change or deploy setting. The review still applies.
+- Start each handoff section with this line: `Stage: plan | refine | approve | implement | review | fix | done · Agent: <name> · Next: <name>`.
+- If I ask you directly for work outside your role, do it, and note it in the handoff.
+
 ## Handoff
 
 - At the start, read `handoff.md` in this folder. If the work covers several projects, or there is no file here, read `../handoff.md`. That is the one file outside this folder that you may read and update.
