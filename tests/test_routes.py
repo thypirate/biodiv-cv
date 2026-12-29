@@ -46,7 +46,7 @@ def test_api_contract_version_is_published(client):
     response = client.get("/v1/islands")
     assert response.headers["X-API-Version"] == "v1"
     schema = client.get("/openapi.json").json()
-    assert schema["info"]["version"] == "1.0.0"
+    assert schema["info"]["version"] == "1.0.1"
     assert "docs/API_VERSIONING.md" in schema["info"]["description"]
     assert client.get("/health").headers["X-API-Version"] == "v1"
 

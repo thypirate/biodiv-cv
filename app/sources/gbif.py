@@ -17,6 +17,8 @@ from app.schemas import (
 
 BASE = settings.gbif_base
 CV = settings.country_code
+# The API reports detections, not survey absences.
+PRESENT_IN_CV = {"country": CV, "occurrenceStatus": "PRESENT"}
 
 SPECIES_RANKS = {"SPECIES", "SUBSPECIES", "VARIETY", "FORM", "INFRASPECIFIC_NAME"}
 
@@ -214,7 +216,7 @@ async def search_occurrences(
     return await get_json(
         f"{BASE}/occurrence/search",
         params={
-            "country": CV,
+            **PRESENT_IN_CV,
             "taxonKey": taxon_key,
             "q": q,
             "year": year,
@@ -232,7 +234,7 @@ async def search_occurrences(
 async def occurrence_count(taxon_key: int | None = None, *, island: str | None = None) -> int:
     data = await get_json(
         f"{BASE}/occurrence/search",
-        params={"country": CV, "taxonKey": taxon_key, "island": island, "limit": 0},
+        params={**PRESENT_IN_CV, "taxonKey": taxon_key, "island": island, "limit": 0},
         source="GBIF",
     )
     return int(data.get("count", 0))
@@ -242,7 +244,7 @@ async def occurrence_count(taxon_key: int | None = None, *, island: str | None =
 async def facets(fields: list[str], *, facet_limit: int = 12) -> dict[str, list[dict[str, Any]]]:
     data = await get_json(
         f"{BASE}/occurrence/search",
-        params={"country": CV, "limit": 0, "facetLimit": facet_limit, "facet": list(fields)},
+        params={**PRESENT_IN_CV, "limit": 0, "facetLimit": facet_limit, "facet": list(fields)},
         source="GBIF",
     )
     out: dict[str, list[dict[str, Any]]] = {}
@@ -258,7 +260,7 @@ async def top_species(limit: int = 20, *, island: str | None = None) -> list[dic
     data = await get_json(
         f"{BASE}/occurrence/search",
         params={
-            "country": CV,
+            **PRESENT_IN_CV,
             "island": island,
             "limit": 0,
             "facetLimit": limit,

@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="CVBIO_", extra="ignore")
 
     app_name: str = "Cape Verde Biodiversity Open Data API"
-    version: str = "1.0.0"
+    version: str = "1.0.1"
     api_version: str = "v1"
     country_code: str = "CV"
     repo_url: str = "https://github.com/thypirate/biodiv-cv"
@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     # HTTP behaviour
     http_timeout: float = 20.0
     http_retries: int = 2
-    user_agent: str = "cv-biodiv-open-data-api/1.0.0 (+https://github.com/)"
+    user_agent: str = "cv-biodiv-open-data-api/1.0.1 (+https://github.com/)"
 
     # How long a cached value counts as fresh and is served without asking the
     # upstream at all.

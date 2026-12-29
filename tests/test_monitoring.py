@@ -19,7 +19,7 @@ def _health(client) -> dict:
 def test_health_reports_monitoring_and_api_version(client):
     body = _health(client)
     assert body["status"] == "ok"
-    assert body["version"] == settings.version == "1.0.0"
+    assert body["version"] == settings.version == "1.0.1"
     assert body["api_version"] == settings.api_version == "v1"
 
     stats = body["monitoring"]

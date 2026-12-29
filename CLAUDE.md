@@ -69,6 +69,7 @@ A read-only FastAPI service that aggregates public biodiversity data for Cape Ve
 ## Conventions
 
 - All source/client code is `async`; use `await clients.get_json(...)`, not `httpx` directly.
+- Every GBIF occurrence query uses the shared `PRESENT_IN_CV` parameters to exclude survey absences.
 - New upstream integration = a new module in `app/sources/` whose fetch functions are wrapped in `@cached_redis` and pass a `source=` label to `get_json` (used in error messages).
 - Response shapes are pydantic models in `app/schemas.py`; `Page[T]` is the generic paginated envelope.
 - Deployment is Docker (`Dockerfile`) on Railway (`railway.toml`), one process per replica.

@@ -155,6 +155,10 @@ with `CVBIO_` are read from the environment.
 | `GET /v1/analytics/conservation` | Summarises published conservation categories |
 | `GET /v1/analytics/seasonality` | Shows the months covered by reported surveys |
 
+**2026-12-29 — Version 1.0.1:** GBIF totals are about 10% lower nationally.
+They no longer count survey absences, which are entries saying a species was
+looked for but not found. The change varies by species and filter.
+
 Open <https://nosbiodiv.cv/docs> to try the endpoints and see parameters,
 example responses, and downloadable API descriptions.
 
