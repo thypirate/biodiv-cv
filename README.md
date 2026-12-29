@@ -33,6 +33,17 @@ one place and clearly identifies where each piece of information came from.
 
 Local data contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+### Example of use
+
+[Atlas da Biosfera](https://atlas-cv-jade.vercel.app/) is a demo of what can be
+built with this API. It is an interactive atlas in Portuguese and
+[English](https://atlas-cv-jade.vercel.app/en) that uses the API for national
+record totals and species profiles.
+
+**Credits:** Atlas da Biosfera is designed and built by
+[Atum Fresku](https://atumfresku.cv), a software studio in Cabo Verde. It is an
+independent project and is not maintained here.
+
 ## Quick start
 
 You will need [uv](https://docs.astral.sh/uv/) and a Redis server. Redis lets
