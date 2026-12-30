@@ -41,9 +41,7 @@ built with this API. It is an interactive atlas in Portuguese and
 record totals and species profiles.
 
 **Credits:** Atlas da Biosfera is designed and built by
-[Atum Fresku](https://atumfresku.cv), a software studio in Cabo Verde. It is an
-independent project and is not maintained here.
-
+[Atum Fresku](https://atumfresku.cv).
 ## Quick start
 
 You will need [uv](https://docs.astral.sh/uv/) and a Redis server. Redis lets
