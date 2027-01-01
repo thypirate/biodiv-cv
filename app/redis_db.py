@@ -59,7 +59,7 @@ async def _quietly_close(client: Redis) -> None:
     try:
         await client.aclose()
     except (RedisError, OSError) as exc:
-        log.warning("Error closing Redis: %s", exc)
+        log.warning("Error closing Redis: %s", type(exc).__name__)
 
 
 def is_available() -> bool:
@@ -73,7 +73,7 @@ async def get_cache(key: str) -> str | None:
         value = await redis.get(key)
         return value.decode() if isinstance(value, bytes) else value
     except RedisError as exc:
-        log.warning("Redis GET %s failed: %s", key, exc)
+        log.warning("Redis GET %s failed: %s", key, type(exc).__name__)
         return None
 
 
@@ -84,7 +84,7 @@ async def set_cache(key: str, value: str, ttl: int | None = 300) -> bool:
         await redis.set(key, value, ex=ttl)   # ex=None => no expiry
         return True
     except RedisError as exc:
-        log.warning("Redis SET %s failed: %s", key, exc)
+        log.warning("Redis SET %s failed: %s", key, type(exc).__name__)
         return False
 
 
@@ -99,7 +99,7 @@ async def acquire_lock(key: str, token: str, ttl: int) -> bool:
     try:
         return bool(await redis.set(key, token, nx=True, ex=ttl))
     except RedisError as exc:
-        log.warning("Redis lock %s failed: %s", key, exc)
+        log.warning("Redis lock %s failed: %s", key, type(exc).__name__)
         return True
 
 
@@ -118,5 +118,5 @@ async def release_lock(key: str, token: str) -> None:
     try:
         await redis.eval(_RELEASE_LOCK, 1, key, token)
     except RedisError as exc:
-        log.warning("Redis unlock %s failed: %s", key, exc)
+        log.warning("Redis unlock %s failed: %s", key, type(exc).__name__)
 

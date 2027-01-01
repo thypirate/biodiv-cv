@@ -50,6 +50,8 @@ A read-only FastAPI service that aggregates public biodiversity data for Cape Ve
 
 **Tracing** (`app/telemetry.py`, the only module that imports `opentelemetry`): off unless `OTEL_EXPORTER_OTLP_ENDPOINT` is a real environment variable, and always off in test mode. Our own spans cover the request (`monitor_and_version`, not `/health`), each `cached_redis` call and each `get_json` call. Do not add the automatic instrumentation packages: they record URLs and client details. **Never record** query strings, raw paths, IP addresses, user agents, cache keys, function arguments, exception messages or stack traces. `tests/test_telemetry.py` pins the exact attributes. Always pass `source=` to `get_json`, because it names the span.
 
+**Logs** (`app/log_privacy.py`): what a visitor typed must not reach the logs at the default log level. The API writes its own request line with the route template, for example `GET /v1/marine/species/{name} 200`, in place of uvicorn's access log. Exceptions are logged with their traceback and class but without their message. Never log a path, a query string, an upstream URL or an exception message. Do not run uvicorn with `--log-level trace`: it logs whole requests.
+
 **Config** (`app/config.py`): pydantic-settings, env prefix `CVBIO_`, reads `.env`. A single `settings` singleton is imported everywhere. `cors_origins` accepts either a JSON list or a plain comma-separated string.
 
 ## Project Boundaries

@@ -13,7 +13,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
-from app import clients, database, monitoring, telemetry
+from app import clients, database, log_privacy, monitoring, telemetry
 from app.config import settings
 from app.rate_limiter import limiter
 from app.redis_db import close_redis, init_redis
@@ -31,6 +31,7 @@ from app.routers import (
 )
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
+log_privacy.setup()
 
 DESCRIPTION = """
 Open API aggregating biodiversity data for **Cape Verde**.
@@ -97,10 +98,21 @@ app.add_middleware(GZipMiddleware, minimum_size=1000)
 _HTTP_METHODS = {"GET", "HEAD", "POST", "PUT", "DELETE", "CONNECT", "OPTIONS", "TRACE", "PATCH"}
 
 
+# FastAPI does not set a route for its own pages, nor for a CORS preflight. These
+# paths are constants, so they hold nothing that a visitor typed.
+_FIXED_PATHS = {"/health", "/docs", "/docs/oauth2-redirect", "/redoc", "/openapi.json"}
+
+
 def _record_response(request: Request, method: str, status: int) -> None:
-    """Describe the response on the server span. The route is known only after
-    routing, and the path of an unknown one is not recorded."""
-    route = getattr(request.scope.get("route"), "path", None) or "unmatched"
+    """Log the response and describe it on the server span. The route is known
+    only after routing, and the path of an unknown one is not recorded."""
+    path = request.scope["path"]
+    route = getattr(request.scope.get("route"), "path", None)
+    if route is None:
+        route = path if path in _FIXED_PATHS else "unmatched"
+    log_privacy.log_request(method, route, status)
+    if path == "/health":
+        return  # it has no span
     telemetry.rename(f"{method} {route}")
     telemetry.set_attribute("http.route", route)
     telemetry.set_attribute("http.response.status_code", status)
@@ -108,10 +120,17 @@ def _record_response(request: Request, method: str, status: int) -> None:
 
 @app.middleware("http")
 async def monitor_and_version(request: Request, call_next):
-    """Trace each non-health request; `_monitor_and_version` does the rest."""
-    if request.url.path == "/health":
-        return await _monitor_and_version(request, call_next)
+    """Log each request and trace it, except for the span of a health check;
+    `_monitor_and_version` does the rest."""
     method = request.method if request.method in _HTTP_METHODS else "_OTHER"
+    if request.scope["path"] == "/health":
+        try:
+            response = await _monitor_and_version(request, call_next)
+        except Exception:
+            _record_response(request, method, 500)
+            raise
+        _record_response(request, method, response.status_code)
+        return response
     with telemetry.span(method, "server", headers=request.headers):
         telemetry.set_attribute("http.request.method", method)
         try:
@@ -131,7 +150,7 @@ async def _monitor_and_version(request: Request, call_next):
     An unhandled exception is counted as a 5xx before it is re-raised, so the
     error rate includes failures that never become a normal response.
     """
-    counted = request.url.path != "/health"
+    counted = request.scope["path"] != "/health"
     try:
         response = await call_next(request)
     except Exception:

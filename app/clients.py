@@ -128,7 +128,8 @@ async def _get_json(
         if attempt < attempts - 1:
             await asyncio.sleep(0.4 * (2**attempt))
 
-    log.warning("%s unreachable: %s", source, last_exc)
+    # The class only: the message can hold the URL, with the search in it.
+    log.warning("%s unreachable: %s", source, type(last_exc).__name__)
     monitoring.record_upstream_failure(source)
     raise HTTPException(status_code=504, detail=f"{source} did not respond in time")
 
