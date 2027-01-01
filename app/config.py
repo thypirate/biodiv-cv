@@ -76,6 +76,20 @@ class Settings(BaseSettings):
             return value
         return [item.strip() for item in value.split(",") if item.strip()]
 
+    # Header in which the trusted proxy puts the real client address. Needed
+    # when another proxy, such as Cloudflare, sits in front of it. Set it only
+    # if the proxy overwrites the header on every request; otherwise a client
+    # can forge it. On Railway, set CVBIO_CLIENT_IP_HEADER="X-Real-IP".
+    client_ip_header: str | None = None
+
+    @field_validator("client_ip_header")
+    @classmethod
+    def _check_client_ip_header(cls, value: str | None) -> str | None:
+        name = (value or "").strip()
+        if name.casefold() == "cf-connecting-ip":
+            raise ValueError("CF-Connecting-IP can be forged by clients that skip Cloudflare; use X-Real-IP")
+        return name or None
+
     redis_host: str = "localhost"
     redis_port: int = 6379
     redis_username: str | None = None

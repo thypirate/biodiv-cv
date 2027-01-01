@@ -43,5 +43,6 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
 # unable to tell a real address from a claimed one. app/rate_limiter.py reads
 # the header itself and only believes it when the connection came from a peer
 # in CVBIO_TRUSTED_PROXIES (set that to "*" on Railway, where the container is
-# reachable only through Railway's edge).
+# reachable only through Railway's edge). Cloudflare sits in front of Railway, so
+# the real client address comes from X-Real-IP: set CVBIO_CLIENT_IP_HEADER to it.
 CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

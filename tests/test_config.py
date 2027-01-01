@@ -30,3 +30,21 @@ def test_cors_origins_defaults_to_wildcard(monkeypatch):
 def test_protected_planet_token_is_optional(monkeypatch):
     monkeypatch.delenv("CVBIO_PROTECTED_PLANET_TOKEN", raising=False)
     assert Settings().protected_planet_token is None
+
+
+@pytest.mark.parametrize("value, expected", [
+    ("X-Real-IP", "X-Real-IP"),
+    (" X-Real-IP ", "X-Real-IP"),
+    ("", None),
+    ("  ", None),
+])
+def test_client_ip_header_ignores_stray_spaces(monkeypatch, value, expected):
+    monkeypatch.setenv("CVBIO_CLIENT_IP_HEADER", value)
+    assert Settings().client_ip_header == expected
+
+
+@pytest.mark.parametrize("value", ["CF-Connecting-IP", "cf-connecting-ip", " CF-Connecting-IP "])
+def test_client_ip_header_refuses_the_forgeable_cloudflare_header(monkeypatch, value):
+    monkeypatch.setenv("CVBIO_CLIENT_IP_HEADER", value)
+    with pytest.raises(ValueError, match="can be forged"):
+        Settings()

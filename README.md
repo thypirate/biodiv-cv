@@ -104,6 +104,7 @@ with `CVBIO_` are read from the environment.
 | `CVBIO_SQLITE_PATH` | `db/cvbio.sqlite3` | Local reference-data database |
 | `CVBIO_TESTING` | `false` | Use local test settings without Redis |
 | `CVBIO_TRUSTED_PROXIES` | empty | Trusted network addresses in front of the API |
+| `CVBIO_CLIENT_IP_HEADER` | unset | Header with the visitor's real address, set by a trusted proxy |
 | `CVBIO_CORS_ORIGINS` | `*` | Website addresses allowed to call the API |
 | `CVBIO_PROTECTED_PLANET_TOKEN` | unset | Key for live protected-area data |
 | `PORT` | `8000` | Port used by the web server |

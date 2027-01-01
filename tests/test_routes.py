@@ -843,6 +843,54 @@ def test_rate_limit_ignores_forwarded_headers_from_untrusted_peers(monkeypatch):
     assert client_ip(spoofed) == "10.0.0.1"
 
 
+@pytest.mark.parametrize("trusted, header, real_ip, expected", [
+    (["*"], "X-Real-IP", "203.0.113.5", "203.0.113.5"),
+    (["*"], "X-Real-IP", "2001:DB8:0::1", "2001:db8::1"),
+    # Without a usable address, the last X-Forwarded-For entry still counts.
+    (["*"], "X-Real-IP", "not-an-address", "9.9.9.9"),
+    (["*"], "X-Real-IP", "", "9.9.9.9"),
+    (["*"], "X-Real-IP", None, "9.9.9.9"),
+    (["*"], None, "203.0.113.5", "9.9.9.9"),
+    # An untrusted peer can write any header, so none of them counts.
+    ([], "X-Real-IP", "203.0.113.5", "10.0.0.1"),
+])
+def test_client_ip_header_is_used_only_when_set_trusted_and_valid(
+    monkeypatch, trusted, header, real_ip, expected
+):
+    from starlette.datastructures import Headers
+    from starlette.requests import Request
+
+    from app.config import settings
+    from app.rate_limiter import client_ip
+
+    headers = {"x-forwarded-for": "1.2.3.4, 9.9.9.9", "cf-connecting-ip": "198.51.100.7"}
+    if real_ip is not None:
+        headers["x-real-ip"] = real_ip
+    request = Request({"type": "http", "headers": Headers(headers).raw, "client": ("10.0.0.1", 0)})
+    monkeypatch.setattr(settings, "trusted_proxies", trusted)
+    monkeypatch.setattr(settings, "client_ip_header", header)
+
+    assert client_ip(request) == expected
+
+
+def test_visitors_behind_the_same_proxies_get_separate_limits(client, monkeypatch):
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "trusted_proxies", ["*"])
+    monkeypatch.setattr(settings, "client_ip_header", "X-Real-IP")
+
+    def get(visitor, proxy):
+        headers = {"X-Real-IP": visitor, "X-Forwarded-For": proxy}
+        return client.get("/v1/islands", headers=headers).status_code
+
+    # One visitor has one limit, whichever proxy address the request used.
+    codes = [get("203.0.113.5", f"172.16.0.{i % 2}") for i in range(121)]
+    assert 429 not in codes[:120]
+    assert codes[120] == 429
+    # Another visitor arriving through the same proxies is not blocked.
+    assert get("203.0.113.6", "172.16.0.0") == 200
+
+
 @pytest.mark.parametrize("offset, expected, pages", [
     (0, ["0", "1", "2"], [1]),
     (2, ["2", "3", "4"], [1, 2]),

@@ -19,33 +19,32 @@ def _limiter_storage_uri() -> str:
 def client_ip(request: Request) -> str:
     """The address to count requests against.
 
-    `X-Forwarded-For` is a list that grows left to right, and **the client
-    controls everything it sends**: anything already in the header when the
-    request reaches our proxy was either added by a trusted hop or made up.
-    Only the *last* entry is appended by the proxy in front of us, from the
-    socket it actually accepted, so only the last entry cannot be forged.
+    Forwarding headers are read **only** when the connection came from a peer
+    listed in `CVBIO_TRUSTED_PROXIES`. Reached directly, every header is
+    client-supplied, so the socket address is used instead.
 
-    uvicorn runs with `--forwarded-allow-ips='*'`, which makes
-    `request.client.host` the *first* entry — convenient for logs, useless as a
-    limit key, because one header turns one client into unlimited ones. This
-    was not hypothetical: sending a different `X-Forwarded-For` reset the limit
-    every time.
+    Behind a trusted peer there are two sources, in this order:
 
-    The last entry is only trustworthy if a proxy we trust put it there, so
-    the header is read **only** when the connection came from a peer listed in
-    `CVBIO_TRUSTED_PROXIES`. Reached directly, every entry is attacker-supplied
-    and the socket address is used instead. Trusting the last hop without
-    checking the peer is no protection at all: a client talking straight to
-    the service simply sends one entry and that entry *is* the last one.
-
-    This rests on exactly one trusted proxy sitting in front, which is how it
-    deploys on Railway (`CVBIO_TRUSTED_PROXIES="*"`, since the container is
-    reachable only through Railway's edge). Behind two, the last entry is the
-    inner proxy and everyone shares a bucket — correct but blunt.
+    1. The header named in `CVBIO_CLIENT_IP_HEADER`, if it holds a valid
+       address. The live site needs it, because two proxies sit in front:
+       Cloudflare, then Railway's edge. Railway overwrites `X-Real-IP` on every
+       public request and fills it with the real client. Do not use
+       `CF-Connecting-IP`: Railway passes it through unchanged, so a client
+       that skips Cloudflare can forge it.
+    2. The *last* `X-Forwarded-For` entry. The list grows left to right and the
+       client controls what it sends, so only the entry added by the proxy in
+       front of us cannot be forged. This is the client only when exactly one
+       proxy is in front. Behind two, it is a proxy address, and clients who
+       arrive through the same proxy share one limit.
     """
     peer = get_remote_address(request)
     if not _peer_is_trusted(peer):
         return peer
+
+    if settings.client_ip_header:
+        address = _valid_ip(request.headers.get(settings.client_ip_header))
+        if address:
+            return address
 
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
@@ -53,6 +52,14 @@ def client_ip(request: Request) -> str:
         if last_hop:
             return last_hop
     return peer
+
+
+def _valid_ip(value: str | None) -> str | None:
+    """The address in its standard form, or None when it is not an address."""
+    try:
+        return str(ipaddress.ip_address((value or "").strip()))
+    except ValueError:
+        return None
 
 
 def _peer_is_trusted(peer: str) -> bool:
