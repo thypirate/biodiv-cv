@@ -19,16 +19,11 @@ class Settings(BaseSettings):
     gbif_base: str = "https://api.gbif.org/v1"
     inat_base: str = "https://api.inaturalist.org/v1"
     wikipedia_base: str = "https://en.wikipedia.org/api/rest_v1"
-    protected_planet_base: str = "https://api.protectedplanet.net/v3"
     obis_base: str = "https://api.obis.org/v3"
     worms_base: str = "https://www.marinespecies.org/rest"
 
     # iNaturalist place id for Cape Verde (admin_level 0). Override if it ever changes.
     inat_place_id: int = 9445
-
-    # Optional: unlocks live WDPA protected-area data. Without it the API serves
-    # the bundled seed list and says so in the payload.
-    protected_planet_token: str | None = None
 
     # HTTP behaviour
     http_timeout: float = 20.0

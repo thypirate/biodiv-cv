@@ -5,7 +5,6 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from app import database
-from app.clients import optional
 from app.data.reference import INGT_NOTE, INGT_SOURCE
 from app.links import place_species_links
 from app.rate_limiter import limiter
@@ -16,21 +15,14 @@ from app.schemas import (
     ProtectedArea,
     ProtectedAreaSpecies,
 )
-from app.sources import protectedplanet
 
 router = APIRouter(prefix="/v1/protected-areas", tags=["protected areas"])
 
 
-async def _load(request: Request, *, with_geometry: bool = False) -> tuple[list[ProtectedArea], bool]:
-    """Official INGT data by default; WDPA instead when a token is configured."""
-    if with_geometry:
-        live = await optional(protectedplanet.list_areas(limit=100, with_geometry=True))
-    else:
-        live = await optional(protectedplanet.list_areas(limit=100))
-    if live:
-        return live, True
+async def _load(request: Request) -> list[ProtectedArea]:
+    """The official INGT areas."""
     rows = await database.protected_areas(request.app.state.database)
-    return [ProtectedArea.model_validate(row) for row in rows], False
+    return [ProtectedArea.model_validate(row) for row in rows]
 
 
 def _filter_areas(
@@ -59,9 +51,11 @@ async def list_areas(
     designation: str | None = Query(
         None, description="Filter by legal category, e.g. 'Parque Natural'"
     ),
-    marine: bool | None = Query(None, description="WDPA only; INGT does not classify these"),
+    marine: bool | None = Query(
+        None, description="Matches nothing at present: INGT does not classify areas as marine"
+    ),
 ) -> dict[str, Any]:
-    areas, from_wdpa = await _load(request)
+    areas = await _load(request)
     areas = _filter_areas(
         areas, island=island, designation=designation, marine=marine
     )
@@ -70,16 +64,16 @@ async def list_areas(
         "total": len(areas),
         "total_area_km2": round(sum(a.reported_area_km2 or 0 for a in areas), 1),
         "results": areas,
-        "sources": ["protected-planet"] if from_wdpa else ["ingt"],
-        "source": None if from_wdpa else INGT_SOURCE,
-        "note": None if from_wdpa else INGT_NOTE,
+        "sources": ["ingt"],
+        "source": INGT_SOURCE,
+        "note": INGT_NOTE,
     }
 
 
 @router.get("/designations", summary="Legal categories, with counts")
 @limiter.limit("120/minute")
 async def designations(request: Request) -> list[dict[str, Any]]:
-    areas, _ = await _load(request)
+    areas = await _load(request)
     counts: dict[str, dict[str, Any]] = {}
     for area in areas:
         if not area.designation:
@@ -110,9 +104,11 @@ async def areas_geojson(
     designation: str | None = Query(
         None, description="Filter by legal category, e.g. 'Parque Natural'"
     ),
-    marine: bool | None = Query(None, description="WDPA only; INGT does not classify these"),
+    marine: bool | None = Query(
+        None, description="Matches nothing at present: INGT does not classify areas as marine"
+    ),
 ) -> GeoJSONFeatureCollection:
-    areas, from_wdpa = await _load(request, with_geometry=True)
+    areas = await _load(request)
     areas = _filter_areas(
         areas, island=island, designation=designation, marine=marine
     )
@@ -167,7 +163,7 @@ async def areas_geojson(
     return GeoJSONFeatureCollection(
         features=features,
         total=len(features),
-        sources=["protected-planet"] if from_wdpa else ["ingt"],
+        sources=["ingt"],
     )
 
 
@@ -184,20 +180,8 @@ async def areas_geojson(
 @limiter.limit("20/minute")
 async def area_species(request: Request, area_id: str) -> ProtectedAreaSpecies:
     connection = request.app.state.database
-    # Local measurements link to bundled INGT area ids, so resolve those first.
-    # The live WDPA list may use other ids and must not hide them.
-    bundled = await database.protected_areas(connection)
-    area = next(
-        (
-            ProtectedArea.model_validate(row)
-            for row in bundled
-            if row["id"] == area_id
-        ),
-        None,
-    )
-    if area is None:
-        areas, _ = await _load(request)
-        area = next((item for item in areas if item.id == area_id), None)
+    areas = await _load(request)
+    area = next((item for item in areas if item.id == area_id), None)
     if area is None:
         raise HTTPException(status_code=404, detail=f"Protected area '{area_id}' not found")
     rows = await database.place_species(connection, location_id=area_id)
@@ -223,7 +207,7 @@ async def area_species(request: Request, area_id: str) -> ProtectedAreaSpecies:
 @router.get("/{area_id}", response_model=ProtectedArea, summary="A single protected area")
 @limiter.limit("120/minute")
 async def get_area(request: Request, area_id: str) -> ProtectedArea:
-    areas, _ = await _load(request)
+    areas = await _load(request)
     for area in areas:
         if area.id == area_id:
             return area

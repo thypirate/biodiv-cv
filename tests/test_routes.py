@@ -8,6 +8,7 @@ import pytest
 from fastapi import HTTPException
 from pydantic import TypeAdapter
 
+from app import database
 from app.schemas import (
     ChecklistTaxon,
     Occurrence,
@@ -17,7 +18,7 @@ from app.schemas import (
     SpeciesRanking,
     SpeciesTop,
 )
-from app.sources import gbif, inaturalist, protectedplanet
+from app.sources import gbif, inaturalist
 from tests.test_normalizers import GBIF_OCCURRENCE, GBIF_SPECIES
 
 
@@ -210,11 +211,7 @@ def test_unknown_island_species_and_stats_404(client):
     assert client.get("/v1/islands/nope/stats").status_code == 404
 
 
-def test_protected_area_species_lists_linked_local_measurements(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+def test_protected_area_species_lists_linked_local_measurements(client):
     body = client.get(
         "/v1/protected-areas/pa-reserva-natural-boa-esperanca/species"
     ).json()
@@ -230,45 +227,16 @@ def test_protected_area_species_lists_linked_local_measurements(client, monkeypa
     assert client.get("/v1/protected-areas/nope/species").status_code == 404
 
 
-def test_protected_area_species_finds_bundled_area_with_wdpa_enabled(client, monkeypatch):
-    from app.schemas import ProtectedArea
-
-    async def live(*, limit, with_geometry=False):
-        return [
-            ProtectedArea(
-                id="wdpa-only",
-                name="Live only",
-                island="Sal",
-                data_quality="wdpa",
-            )
-        ]
-
-    monkeypatch.setattr(protectedplanet, "list_areas", live)
-    bundled = client.get(
-        "/v1/protected-areas/pa-reserva-natural-boa-esperanca/species"
-    )
-
-    assert bundled.status_code == 200
-    assert bundled.json()["total"] == 1
-    assert bundled.json()["results"][0]["scientific_name"] == "Caretta caretta"
-    # A live-only area still resolves, with no bundled measurements to show.
-    live_only = client.get("/v1/protected-areas/wdpa-only/species")
-    assert live_only.status_code == 200
-    assert live_only.json()["total"] == 0
-    assert client.get("/v1/protected-areas/nope/species").status_code == 404
-
-
 def test_sources_lists_licences(client):
     sources = {s["key"]: s for s in client.get("/v1/sources").json()}
     assert sources["gbif"]["enabled"] is True
-    assert sources["protected-planet"]["requires_token"] is True
+    assert sources["ingt"]["enabled"] is True
+    # Removed: it needed a token that the service never had.
+    assert "protected-planet" not in sources
+    assert client.get("/v1/sources/protected-planet").status_code == 404
 
 
-def test_protected_areas_serve_the_official_ingt_dataset(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+def test_protected_areas_serve_the_official_ingt_dataset(client):
     body = client.get("/v1/protected-areas").json()
 
     assert body["sources"] == ["ingt"]
@@ -279,11 +247,7 @@ def test_protected_areas_serve_the_official_ingt_dataset(client, monkeypatch):
     assert round(body["total_area_km2"]) == 2078
 
 
-def test_protected_areas_filter_by_island_and_designation(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+def test_protected_areas_filter_by_island_and_designation(client):
 
     sal = client.get("/v1/protected-areas?island=Sal").json()
     assert sal["total"] == 11
@@ -297,11 +261,7 @@ def test_protected_areas_filter_by_island_and_designation(client, monkeypatch):
     assert combined["total"] == 4
 
 
-def test_protected_area_records_carry_real_attributes(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+def test_protected_area_records_carry_real_attributes(client):
     area = client.get("/v1/protected-areas/pa-parque-natural-do-fogo").json()
 
     assert area["name"] == "Parque Natural do Fogo"
@@ -319,10 +279,6 @@ def test_protected_area_records_carry_real_attributes(client, monkeypatch):
 
 
 def test_every_protected_area_centroid_is_inside_cape_verde(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
     for area in client.get("/v1/protected-areas").json()["results"]:
         lat = area["coordinates"]["latitude"]
         lon = area["coordinates"]["longitude"]
@@ -330,21 +286,13 @@ def test_every_protected_area_centroid_is_inside_cape_verde(client, monkeypatch)
         assert -26.0 < lon < -22.0, area["name"]
 
 
-def test_protected_area_islands_match_the_islands_endpoint(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+def test_protected_area_islands_match_the_islands_endpoint(client):
     known = {i["name"] for i in client.get("/v1/islands").json()}
     used = {a["island"] for a in client.get("/v1/protected-areas").json()["results"]}
     assert used <= known, used - known
 
 
 def test_designations_summary(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
     rows = client.get("/v1/protected-areas/designations").json()
     assert {r["designation"] for r in rows} == {
         "Parque Natural",
@@ -357,11 +305,7 @@ def test_designations_summary(client, monkeypatch):
     assert rows[0]["count"] >= rows[-1]["count"]  # sorted by count, descending
 
 
-def test_protected_area_not_found(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+def test_protected_area_not_found(client):
     assert client.get("/v1/protected-areas/nope").status_code == 404
 
 
@@ -595,11 +539,7 @@ def test_occurrence_clusters_group_nearby_points(client, monkeypatch):
     assert body["features"][1]["geometry"]["coordinates"] == [-23.6, 15.1]
 
 
-def test_protected_areas_geojson_uses_bbox_when_no_polygon(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
+def test_protected_areas_geojson_uses_bbox_when_no_polygon(client):
     body = client.get("/v1/protected-areas/geojson?island=Sal").json()
 
     assert body["type"] == "FeatureCollection"
@@ -614,30 +554,18 @@ def test_protected_areas_geojson_uses_bbox_when_no_polygon(client, monkeypatch):
 
 
 def test_protected_areas_geojson_uses_source_polygon(client, monkeypatch):
-    from app.schemas import ProtectedArea
-
     geometry = {
         "type": "Polygon",
         "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]],
     }
 
-    async def live(*, limit, with_geometry=False):
-        assert limit == 100
-        assert with_geometry is True
-        return [
-            ProtectedArea(
-                id="pa-test",
-                name="Test area",
-                bbox=[0, 0, 1, 1],
-                geometry=geometry,
-                data_quality="wdpa",
-            )
-        ]
+    async def rows(connection):
+        return [{"id": "pa-test", "name": "Test area", "bbox": [0, 0, 1, 1], "geometry": geometry}]
 
-    monkeypatch.setattr(protectedplanet, "list_areas", live)
+    monkeypatch.setattr(database, "protected_areas", rows)
     body = client.get("/v1/protected-areas/geojson").json()
 
-    assert body["sources"] == ["protected-planet"]
+    assert body["sources"] == ["ingt"]
     assert body["features"][0]["geometry"] == geometry
     assert body["features"][0]["properties"]["geometry_source"] == "polygon"
 
@@ -721,10 +649,6 @@ def test_observation_without_gbif_key_links_to_resolve(client, monkeypatch):
 
 
 def test_reference_endpoints_have_no_links(client, monkeypatch):
-    async def no_token(**_):
-        return None
-
-    monkeypatch.setattr(protectedplanet, "list_areas", no_token)
     assert "_links" not in client.get("/v1/protected-areas").json()
     assert all("_links" not in i for i in client.get("/v1/islands").json())
 

@@ -209,7 +209,7 @@ class ProtectedArea(BaseModel):
     island: str | None = None
     iucn_category: str | None = None
     marine: bool | None = Field(
-        None, description="Only populated from WDPA; INGT does not classify marine areas"
+        None, description="Always null at present: INGT does not classify areas as marine"
     )
     area_ha: float | None = None
     reported_area_km2: float | None = None

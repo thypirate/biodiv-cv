@@ -20,7 +20,7 @@ from app.schemas import (
     SourceDetail,
     SourceInfo,
 )
-from app.sources import gbif, protectedplanet
+from app.sources import gbif
 
 router = APIRouter(tags=["meta"])
 
@@ -348,16 +348,6 @@ def _upstream_sources() -> list[SourceDetail]:
                 "It does not replace the GBIF backbone match."
             ),
             used_for=["marine name checks", "taxonomy"],
-        ),
-        SourceDetail(
-            key="protected-planet",
-            name="Protected Planet (WDPA)",
-            url="https://www.protectedplanet.net",
-            license="WDPA Terms of Use (non-commercial)",
-            publisher="UNEP-WCMC and IUCN",
-            requires_token=True,
-            enabled=protectedplanet.enabled(),
-            used_for=["protected areas (overrides INGT when enabled)"],
         ),
     ]
 

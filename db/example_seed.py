@@ -74,8 +74,6 @@ from app.data.reference import (
 # what lets a deployment point this at a mounted volume without a code change.
 DEFAULT_DB = Path(os.environ.get("CVBIO_SQLITE_PATH") or ROOT / "db" / "cvbio.sqlite3")
 BEACHES = ROOT / "app" / "data" / "beaches.json"
-# Written by scripts/enrich_wdpa.py; optional, and absent by default.
-CROSSWALK = ROOT / "app" / "data" / "wdpa_crosswalk.json"
 
 SCHEMA = """
 CREATE TABLE islands (
@@ -91,7 +89,7 @@ CREATE TABLE islands (
 );
 
 CREATE TABLE sources (
-    id          TEXT PRIMARY KEY,                     -- 'wdpa' or 'ingt'
+    id          TEXT PRIMARY KEY,                     -- e.g. 'gbif' or 'ingt'
     name        TEXT NOT NULL,                        -- 'World Database on Protected Areas'
     description TEXT,
     url         TEXT,
@@ -109,14 +107,14 @@ CREATE TABLE sites (
     kind        TEXT,                                 -- 'protected_area' | 'beach'
     latitude    REAL,
     longitude   REAL,
-    wdpa_id     INTEGER,                              -- set only for WDPA-sourced rows
+    wdpa_id     INTEGER,                              -- NULL: INGT does not state it
     legal_instrument     TEXT,                        -- establishing/regulating decree
     legal_instrument_url TEXT,
     url         TEXT,
     data_quality TEXT NOT NULL DEFAULT 'ingt'
                  CHECK (data_quality IN ('ingt', 'wdpa')),
     iucn_category        TEXT,
-    marine               INTEGER CHECK (marine IN (0, 1)),   -- WDPA only; NULL for INGT rows
+    marine               INTEGER CHECK (marine IN (0, 1)),   -- NULL: INGT does not state it
     area_ha              REAL,
     reported_area_km2    REAL,
     year_established     INTEGER,
@@ -225,16 +223,7 @@ UPSTREAM_SOURCES = [
     ("ingt", "Rede de Áreas Protegidas de Cabo Verde (INGT)", "The 47 official protected areas",
      "https://metadados-ingt.gov.cv/geonetwork/srv/api/records/09bc0aac-3569-4095-85fe-e2516c2e00a4",
      "public", "CC-BY-4.0", "protected_areas"),
-    ("protected-planet", "Protected Planet (WDPA)", "Protected areas; overrides INGT when a token is set",
-     "https://www.protectedplanet.net", "token required", "WDPA Terms of Use (non-commercial)",
-     "protected_areas"),
 ]
-
-
-def _crosswalk() -> dict:
-    if CROSSWALK.exists():
-        return json.loads(CROSSWALK.read_text(encoding="utf-8"))
-    return {}
 
 
 def _seed(connection: sqlite3.Connection) -> dict[str, int]:
@@ -256,7 +245,6 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
         UPSTREAM_SOURCES,
     )
 
-    crosswalk = _crosswalk()
     areas = protected_areas()
     connection.executemany(
         "INSERT INTO sites (id, island_id, name, description, kind, latitude, longitude, wdpa_id,"
@@ -271,12 +259,12 @@ def _seed(connection: sqlite3.Connection) -> dict[str, int]:
                 area.designation,
                 area.coordinates.latitude if area.coordinates else None,
                 area.coordinates.longitude if area.coordinates else None,
-                (crosswalk.get(area.id) or {}).get("wdpa_id"),
+                None,
                 area.legal_instrument,
                 area.legal_instrument_url,
                 area.data_quality,
-                (crosswalk.get(area.id) or {}).get("iucn_category"),
-                _as_bool((crosswalk.get(area.id) or {}).get("marine")),
+                None,
+                None,
                 area.area_ha,
                 area.reported_area_km2,
                 getattr(area, "year_established", None),
@@ -371,10 +359,6 @@ _ISLAND_BY_NAME = {island.name: island.id for island in ISLANDS}
 def _island_id(name: str | None) -> str | None:
     """Island names arrive spelled as each source spells them; ids are the join key."""
     return _ISLAND_BY_NAME.get(name) if name else None
-
-
-def _as_bool(value) -> int | None:
-    return None if value is None else int(bool(value))
 
 
 def _verify(connection: sqlite3.Connection) -> list[str]:

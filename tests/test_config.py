@@ -27,11 +27,6 @@ def test_cors_origins_defaults_to_wildcard(monkeypatch):
     assert Settings().cors_origins == ["*"]
 
 
-def test_protected_planet_token_is_optional(monkeypatch):
-    monkeypatch.delenv("CVBIO_PROTECTED_PLANET_TOKEN", raising=False)
-    assert Settings().protected_planet_token is None
-
-
 @pytest.mark.parametrize("value, expected", [
     ("X-Real-IP", "X-Real-IP"),
     (" X-Real-IP ", "X-Real-IP"),

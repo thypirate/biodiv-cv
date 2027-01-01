@@ -583,3 +583,37 @@ It calls two existing routes that need no new backend code:
 the MapLibre asset URLs, the two API calls, the named regions and live status
 lines, `textContent` use, the failure messages and retry buttons, and the
 stats fields read by the panel.
+
+## 16. Protected Planet removed
+
+**Problem.** The [Protected Planet terms](https://www.protectedplanet.net/en/legal),
+read on 2027-01-01, do not fit a public API. This is a plain reading, not legal
+advice:
+
+- No redistribution of the data, in whole or in part, including through web
+  services. The JSON and GeoJSON endpoints would do that.
+- No sub-licensing, also inside derivative works, so the data could not be
+  passed on to API users under open terms.
+- No commercial use, and a public API cannot control who calls it.
+
+Setting one token would have made the public endpoints serve that data. The
+service never had a token, so the code never ran in production and removing it
+loses nothing. It was also the only upstream that took a secret in the URL.
+
+**Change.** The source module, its settings, the WDPA crosswalk script and the
+`protected-planet` entry in `/v1/sources` are gone. Protected areas come only
+from the bundled INGT dataset, as they already did on the live site. Sections
+9 and 11 describe the earlier behaviour.
+
+**Why it is safe.** Protected-area responses are unchanged. `wdpa_id`,
+`iucn_category`, `marine`, `geometry` and the `marine` filter stay, because
+removing them would break the `v1` contract. `/v1/sources/protected-planet`
+now answers 404.
+
+**Way back.** The code is in git history. Restore it only with written
+permission from UNEP-WCMC; a token alone is not enough. Linking to Protected
+Planet pages is still fine.
+
+**Test.** `test_sources_lists_licences` checks that the source is gone.
+`test_protected_areas_geojson_uses_source_polygon` keeps the polygon branch
+covered with a patched row.
