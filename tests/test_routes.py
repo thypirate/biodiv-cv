@@ -979,6 +979,31 @@ def test_homepage_serves_search_page(client):
     assert "edwardsiis" not in html
 
 
+def test_homepage_shows_a_species_card(client):
+    html = client.get("/").text
+    assert '<section id="profile" aria-label="Species profile"></section>' in html
+    assert "/v1/species/resolve?name=${encodeURIComponent(query)}" in html
+    assert "/v1/species/${encodeURIComponent(row.gbif_usage_key)}" in html
+    assert "/dashboard?q=${encodeURIComponent(name)}" in html
+    assert "No species profile found." in html
+    assert "The species profile could not be loaded." in html
+
+
+def test_homepage_card_credits_wikipedia_and_commons(client):
+    """The licence of an image is not the licence of the article text."""
+    html = client.get("/").text
+    assert "https://commons.wikimedia.org/wiki/File:${match[1]}" in html
+    assert "Photo credit and licence" in html
+    assert "https://creativecommons.org/licenses/by-sa/4.0/" in html
+
+
+def test_homepage_card_writes_upstream_values_as_text(client):
+    html = client.get("/").text
+    card = html[html.index("function element("):html.index("function updateUrl(")]
+    assert "innerHTML" not in card
+    assert "if (text) node.textContent = text;" in card
+
+
 def test_homepage_syncs_the_query_with_the_url(client):
     """The page reads ?q= on load, writes it on each search, and listens to
     popstate so the Back button restores the previous search."""

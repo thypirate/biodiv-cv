@@ -54,7 +54,41 @@
       button:hover { background: var(--teal-dark); }
       :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
       .status { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; }
+      .status:empty { min-height: 0; margin: 0; }
       .species { margin-bottom: 32px; }
+      .species h2 button {
+        padding: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        text-decoration: underline;
+        text-decoration-color: var(--rule);
+      }
+      .species h2 button:hover { background: none; color: var(--teal-dark); }
+      .profile {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 32px;
+        padding: 20px;
+        background: #fffdf7;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+      }
+      .profile figure { flex: 1 1 200px; max-width: 260px; margin: 0; }
+      .profile img { display: block; width: 100%; height: auto; border-radius: 6px; }
+      .profile figcaption, .profile .credit { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+      .profile-body { flex: 2 1 300px; min-width: 0; }
+      .profile h2 { font-size: 1.5rem; font-style: italic; margin: 0; line-height: 1.25; }
+      .profile .common { margin: 2px 0 0; font-size: 1.05rem; }
+      .profile .note { margin: 0 0 6px; font-size: 0.85rem; color: var(--muted); }
+      .profile dl { margin: 14px 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+      .profile dt { color: var(--muted); font-size: 0.9rem; }
+      .profile dd { margin: 0; }
+      .profile dd div + div { margin-top: 4px; }
+      .profile a { color: var(--teal-dark); }
+      .profile .links a { margin-right: 16px; }
       .species h2 {
         font-style: italic;
         font-weight: 600;
@@ -120,6 +154,8 @@
 
       <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
       <button type="button" id="retry" hidden>Try again</button>
+      <p class="status" id="profile-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <section id="profile" aria-label="Species profile"></section>
       <section id="results" aria-label="Species records"></section>
 
       <details>
@@ -156,6 +192,8 @@
       const results = document.getElementById("results");
       const status = document.getElementById("status");
       const retry = document.getElementById("retry");
+      const profile = document.getElementById("profile");
+      const profileStatus = document.getElementById("profile-status");
       const dev = document.getElementById("dev");
       const viewJson = document.getElementById("view-json");
       const copyButton = document.getElementById("copy-request");
@@ -219,10 +257,153 @@
             </li>`;
           }).join("");
           return `<article class="species">
-            <h2>${escapeHtml(name)}</h2>
+            <h2><button type="button" data-name="${escapeHtml(name)}">${escapeHtml(name)}</button></h2>
             <ul class="records">${items}</ul>
           </article>`;
         }).join("");
+      }
+
+      function element(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      }
+
+      function externalLink(url, text) {
+        if (!/^https:\/\//.test(url || "")) return null;
+        const link = element("a", text);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        return link;
+      }
+
+      // The licence of an image is not the licence of the article, so the image
+      // links to its own page on Commons. A file from elsewhere may not be free.
+      function commonsPage(thumbnail) {
+        let url;
+        try { url = new URL(thumbnail); } catch (_) { return null; }
+        const match = url.pathname.match(/^\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+        if (url.protocol !== "https:" || !url.hostname.endsWith(".wikimedia.org") || !match) return null;
+        return `https://commons.wikimedia.org/wiki/File:${match[1]}`;
+      }
+
+      function otherNames(species, common) {
+        const seen = new Set([(common || "").toLowerCase()]);
+        return (species.vernacular_names || []).filter(name => {
+          const key = name.toLowerCase().replaceAll("-", " ");
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        }).slice(0, 3);
+      }
+
+      function nationalStatus(listing) {
+        const where = listing.legal_protection
+          || sourcesByKey[listing.dataset_id]?.name || listing.dataset_id || "source not stated";
+        return `${listing.status_label || listing.status}, ${where}`;
+      }
+
+      function renderProfile(species, note) {
+        const name = species.canonical_name || species.scientific_name;
+        const summary = species.summary || {};
+        const common = summary.title && summary.title !== name ? summary.title : "";
+        const card = element("article", "", "profile");
+
+        const filePage = commonsPage(summary.thumbnail);
+        if (filePage) {
+          const figure = element("figure");
+          const image = element("img");
+          image.src = summary.thumbnail;
+          image.alt = `${name}, photo from Wikipedia`;
+          image.addEventListener("error", () => figure.remove());
+          const caption = element("figcaption");
+          caption.append(externalLink(filePage, "Photo credit and licence"));
+          figure.append(image, caption);
+          card.append(figure);
+        }
+
+        const body = element("div", "", "profile-body");
+        if (note) body.append(element("p", note, "note"));
+        body.append(element("h2", name));
+        if (common) body.append(element("p", common, "common"));
+
+        const facts = element("dl");
+        const addFact = (label, values) => {
+          const lines = values.filter(Boolean);
+          if (!lines.length) return;
+          const cell = element("dd");
+          cell.append(...lines.map(line => element("div", line)));
+          facts.append(element("dt", label), cell);
+        };
+        addFact("Other names", [otherNames(species, common).join(", ")]);
+        addFact("Family", [species.taxonomy?.family]);
+        const iucn = species.conservation;
+        addFact("Global status", [iucn?.category
+          && `${iucn.category.replaceAll("_", " ").toLowerCase()}${iucn.code ? ` (${iucn.code})` : ""}, IUCN`]);
+        addFact("National status",
+          (species.national_protection || []).filter(row => row.status || row.status_label).map(nationalStatus));
+        if (typeof species.occurrence_count_cv === "number") {
+          addFact("Records here", [`${species.occurrence_count_cv.toLocaleString("en")} in GBIF`]);
+        }
+        body.append(facts);
+
+        if (summary.extract) {
+          body.append(element("p", summary.extract));
+          const credit = element("p", "Text: ", "credit");
+          credit.append(externalLink(summary.url, "Wikipedia") || "Wikipedia", ", ",
+            externalLink("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0"));
+          body.append(credit);
+        }
+
+        const links = element("p", "", "links");
+        const map = element("a", "Map, records and photos");
+        map.href = `/dashboard?q=${encodeURIComponent(name)}`;
+        links.append(map);
+        const gbif = externalLink(species.gbif_url, "GBIF");
+        if (gbif) links.append(gbif);
+        body.append(links);
+        card.append(body);
+        profile.replaceChildren(card);
+      }
+
+      async function getProfile(url) {
+        const response = await fetch(url);
+        if (response.status === 404) return null;
+        if (!response.ok) throw new Error();
+        return response.json();
+      }
+
+      // GBIF knows scientific names only. For a genus or a Portuguese name, use
+      // the first species that the local lists return.
+      async function loadProfile(query, token, localRows) {
+        profileStatus.textContent = "Loading the species profile…";
+        try {
+          let note = "";
+          let species = query.length < 3
+            ? null
+            : await getProfile(`/v1/species/resolve?name=${encodeURIComponent(query)}`);
+          if (species?.name_match?.match_type === "FUZZY") note = `Closest name to “${query}”`;
+          if (!species) {
+            const row = (await localRows).find(item => item.gbif_usage_key);
+            if (row) {
+              species = await getProfile(`/v1/species/${encodeURIComponent(row.gbif_usage_key)}`);
+              note = `Closest local match for “${query}”`;
+            }
+          }
+          if (token === searchToken) {
+            if (species) renderProfile(species, note);
+            profileStatus.textContent = species
+              ? ""
+              : "No species profile found. Try the full scientific name, for example Caretta caretta.";
+          }
+        } catch (_) {
+          if (token === searchToken) {
+            profileStatus.textContent = "The species profile could not be loaded.";
+            retry.hidden = false;
+          }
+        }
       }
 
       function updateUrl(query, push) {
@@ -238,6 +419,8 @@
         const token = ++searchToken;
         const query = input.value.trim();
         retry.hidden = true;
+        profile.replaceChildren();
+        profileStatus.textContent = "";
         updateUrl(query, push);
         if (!query) {
           lastUrl = "";
@@ -255,13 +438,17 @@
         results.innerHTML = "";
         results.setAttribute("aria-busy", "true");
         dev.hidden = true;
+        let shareRows;
+        loadProfile(query, token, new Promise(resolve => { shareRows = resolve; }));
         try {
           const response = await fetch(lastUrl);
           if (!response.ok) throw new Error();
           const body = await response.json();
+          shareRows(body.results || []);
           if (token !== searchToken) return;
           render(body);
         } catch (_) {
+          shareRows([]);
           if (token !== searchToken) return;
           results.removeAttribute("aria-busy");
           status.textContent = "The search failed. Please try again.";
@@ -272,6 +459,15 @@
       form.addEventListener("submit", event => {
         event.preventDefault();
         search(true);
+      });
+
+      results.addEventListener("click", event => {
+        const button = event.target.closest("button[data-name]");
+        if (!button) return;
+        input.value = button.dataset.name;
+        search(true);
+        input.focus();
+        window.scrollTo({ top: 0 });
       });
 
       retry.addEventListener("click", () => {
