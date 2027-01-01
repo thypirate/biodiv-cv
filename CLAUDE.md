@@ -72,5 +72,5 @@ A read-only FastAPI service that aggregates public biodiversity data for Cape Ve
 - Every GBIF occurrence query uses the shared `PRESENT_IN_CV` parameters to exclude survey absences.
 - New upstream integration = a new module in `app/sources/` whose fetch functions are wrapped in `@cached_redis` and pass a `source=` label to `get_json` (used in error messages).
 - Response shapes are pydantic models in `app/schemas.py`; `Page[T]` is the generic paginated envelope.
-- Deployment is Docker (`Dockerfile`) on Railway (`railway.toml`), one process per replica.
+- Deployment is Docker (`Dockerfile`) on Railway, one process per replica. Deploy settings live in the Railway dashboard: health check `/health` with a 60 s timeout, restart on failure (10 tries), 1 replica.
 - `db/example_seed.py` builds the SQLite runtime database from bundled inputs and verifies it before replacing the output. The Dockerfile generates it at image-build time at `/app/db/cvbio.sqlite3`; `app/database.py` opens it read-only and validates its schema version during startup. For the standard Railway deployment, leave `CVBIO_SQLITE_PATH` unset and do not mount a volume. Set that variable only when the database is actually packaged or mounted at the custom path. Redis is a separate required production service for upstream caching and rate-limit storage.
