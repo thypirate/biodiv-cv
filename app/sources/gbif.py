@@ -101,7 +101,10 @@ def to_species(raw: dict[str, Any]) -> Species:
         authorship=(raw.get("authorship") or None),
         rank=raw.get("rank"),
         taxonomic_status=raw.get("taxonomicStatus"),
-        synonym=bool(raw.get("synonym")),
+        # GBIF leaves `synonym` out of some answers, but still states the status.
+        synonym=bool(raw.get("synonym")) or "SYNONYM" in (raw.get("taxonomicStatus") or ""),
+        accepted_key=raw.get("acceptedKey"),
+        accepted_name=raw.get("accepted"),
         vernacular_names=list(dict.fromkeys(vernacular))[:8],
         taxonomy=_taxonomy(raw),
         links=species_links(key, raw.get("canonicalName")),

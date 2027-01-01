@@ -54,6 +54,12 @@ class  Species(Linked):
     rank: str | None = None
     taxonomic_status: str | None = None
     synonym: bool = False
+    accepted_key: int | None = Field(
+        None, description="GBIF key of the accepted name, when this name is a synonym"
+    )
+    accepted_name: str | None = Field(
+        None, description="The accepted name, with its authorship, when this name is a synonym"
+    )
     vernacular_names: list[str] = Field(default_factory=list)
     taxonomy: Taxonomy = Field(default_factory=Taxonomy)
 

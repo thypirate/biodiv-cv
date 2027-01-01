@@ -131,6 +131,28 @@ def test_gbif_species_prefers_portuguese_then_english():
     assert species.taxonomy.class_ == "Aves"
 
 
+def test_gbif_synonym_states_its_accepted_name():
+    """GBIF answers `synonym: null` here, with the status SYNONYM."""
+    species = gbif.to_species(
+        {
+            "key": 8327411,
+            "scientificName": "Puffinus edwardsii Oustalet, 1883",
+            "taxonomicStatus": "SYNONYM",
+            "acceptedKey": 2481518,
+            "accepted": "Calonectris edwardsii (Oustalet, 1883)",
+        }
+    )
+    assert species.synonym is True
+    assert species.accepted_key == 2481518
+    assert species.accepted_name == "Calonectris edwardsii (Oustalet, 1883)"
+
+
+def test_gbif_accepted_species_has_no_accepted_key():
+    species = gbif.to_species(GBIF_SPECIES)
+    assert species.synonym is False
+    assert species.accepted_key is None
+
+
 def test_gbif_name_match_exposes_confidence_and_rank():
     exact = gbif.to_name_match(
         "Caretta caretta",

@@ -658,6 +658,11 @@ article that it illustrates. The card links a Wikipedia image to its page on
 Commons and leaves out files from elsewhere, which may not be free. The
 dashboard leaves out photos with no author or no Creative Commons licence.
 
+**Synonyms.** GBIF counts records under the accepted name, so an old name such as
+Testudo caretta found none. Species now carry `accepted_key` and `accepted_name`,
+and both pages move to the accepted species and say so. Local rows that are only
+a genus are never offered as the closest match.
+
 **Limits.** The dashboard loads 1,200 records by itself and more on request,
 because the route allows 20 requests a minute. Photos load from their own sites,
 which see the address of the visitor.

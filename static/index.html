@@ -386,10 +386,18 @@
             : await getProfile(`/v1/species/resolve?name=${encodeURIComponent(query)}`);
           if (species?.name_match?.match_type === "FUZZY") note = `Closest name to “${query}”`;
           if (!species) {
-            const row = (await localRows).find(item => item.gbif_usage_key);
+            const row = (await localRows).find(item => item.gbif_usage_key && item.rank !== "genus");
             if (row) {
               species = await getProfile(`/v1/species/${encodeURIComponent(row.gbif_usage_key)}`);
               note = `Closest local match for “${query}”`;
+            }
+          }
+          // A synonym has few records or none. They are under the accepted name.
+          if (species?.accepted_key) {
+            const accepted = await getProfile(`/v1/species/${encodeURIComponent(species.accepted_key)}`);
+            if (accepted) {
+              note = `${species.canonical_name || query} is a synonym of this species`;
+              species = accepted;
             }
           }
           if (token === searchToken) {

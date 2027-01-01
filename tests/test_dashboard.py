@@ -107,6 +107,27 @@ def test_dashboard_shows_only_photos_that_it_can_credit(client):
     assert 'image.loading = "lazy";' in html
 
 
+def test_dashboard_follows_synonyms_and_skips_genus_rows(client):
+    for path in ("/dashboard", "/"):
+        html = client.get(path).text
+        assert 'item.gbif_usage_key && item.rank !== "genus"' in html
+        assert ".accepted_key)}`" in html
+        assert "is a synonym of" in html
+
+
+def test_dashboard_loads_one_page_at_a_time(client):
+    """A double click on the button used to skip 300 records."""
+    html = client.get("/dashboard").text
+    assert "if (species.loading) return;" in html
+    assert "if (current.loading) return;" in html
+
+
+def test_dashboard_lists_records_without_the_map(client):
+    html = client.get("/dashboard").text
+    assert "This browser could not start the map." in html
+    assert "await drawPoints(species.features" not in html[html.index("async function loadRecords"):]
+
+
 def test_dashboard_adds_the_map_layer_once(client):
     """Waiting for `load` on each search left the map on the old records."""
     html = client.get("/dashboard").text

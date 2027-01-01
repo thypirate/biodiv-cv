@@ -273,6 +273,7 @@
 
       let map = null;
       let mapReady = null;
+      let mapFailed = false; // for example, no WebGL
       let searchToken = 0;
       let current = null; // the species on screen, with its records
 
@@ -357,14 +358,20 @@
       // The source and layer are added once. Later searches only replace the data.
       function prepareMap() {
         if (mapReady) return mapReady;
-        map = new maplibregl.Map({
-          container: "map",
-          style: MAP_STYLE,
-          center: [-23.9, 15.9],
-          zoom: 6,
-          minZoom: 4,
-          maxZoom: 12,
-        });
+        try {
+          map = new maplibregl.Map({
+            container: "map",
+            style: MAP_STYLE,
+            center: [-23.9, 15.9],
+            zoom: 6,
+            minZoom: 4,
+            maxZoom: 12,
+          });
+        } catch (error) {
+          mapFailed = true;
+          map = null;
+          throw error;
+        }
         map.addControl(new maplibregl.NavigationControl(), "top-right");
         map.on("click", "occurrences", event => {
           const feature = event.features && event.features[0];
@@ -418,6 +425,10 @@
           mapStatus.textContent = "The map library could not load. The country statistics still work.";
           return false;
         }
+        if (mapFailed) {
+          mapStatus.textContent = "This browser could not start the map. The rest of the page still works.";
+          return false;
+        }
         return true;
       }
 
@@ -440,9 +451,21 @@
             `Showing ${formatNumber(features.length)}${of} records. Records without coordinates are not mapped.`;
           mapStatus.textContent = "";
         } catch (_) {
-          if (token !== searchToken) return;
+          if (token !== searchToken || !mapAvailable()) return;
           mapStatus.textContent = "The map records could not be loaded.";
           mapRetry.hidden = false;
+        }
+      }
+
+      // The list and the photos do not wait for the map, and work without it.
+      async function mapRecords(species, token) {
+        if (!mapAvailable()) return;
+        const fit = !species.fitted;
+        try {
+          await drawPoints(species.features, token);
+          if (fit && token === searchToken) fitMap(species.features);
+        } catch (_) {
+          mapAvailable();
         }
       }
 
@@ -461,13 +484,25 @@
       // the first species that the local lists return.
       async function findSpecies(query) {
         const encoded = encodeURIComponent(query);
-        const match = query.length < 3 ? null : await getJson(`/v1/species/resolve?name=${encoded}`);
-        if (match) {
-          return { key: match.gbif_key, name: match.canonical_name || match.scientific_name };
+        let profile = query.length < 3 ? null : await getJson(`/v1/species/resolve?name=${encoded}`);
+        let note = "";
+        if (!profile) {
+          const local = await getJson(`/v1/checklist?q=${encoded}&limit=50`);
+          const row = (local?.results || []).find(item => item.gbif_usage_key && item.rank !== "genus");
+          if (!row) return null;
+          profile = await getJson(`/v1/species/${encodeURIComponent(row.gbif_usage_key)}`);
+          if (!profile) return null;
+          note = "Closest local match: ";
         }
-        const local = await getJson(`/v1/checklist?q=${encoded}&limit=50`);
-        const row = (local?.results || []).find(item => item.gbif_usage_key);
-        return row ? { key: row.gbif_usage_key, name: row.scientific_name, closest: true } : null;
+        // A synonym has few records or none. They are under the accepted name.
+        if (profile.accepted_key) {
+          const accepted = await getJson(`/v1/species/${encodeURIComponent(profile.accepted_key)}`);
+          if (accepted) {
+            note = `${profile.canonical_name || query} is a synonym of `;
+            profile = accepted;
+          }
+        }
+        return { key: profile.gbif_key, name: profile.canonical_name || profile.scientific_name, note };
       }
 
       function toFeature(record) {
@@ -504,11 +539,11 @@
           /^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/([a-z-]+)\/(\d\.\d)/
         );
         if (!match) return null;
-        const [address, kind, code, version] = match;
+        const [, kind, code, version] = match;
         const name = kind === "licenses"
           ? `CC ${code.toUpperCase()} ${version}`
           : code === "zero" ? `CC0 ${version}` : "Public domain";
-        return { name, url: `${address.replace(/^http:/, "https:")}/` };
+        return { name, url: license.replace(/^http:/, "https:") };
       }
 
       // Only photos that can be credited: https, a named author, an open licence.
@@ -581,19 +616,19 @@
           `Listing ${formatNumber(current.shownRows)} of ${formatNumber(records.length)} loaded records. ` +
           `GBIF has ${formatNumber(total)}.`;
         photosNote.textContent = photos.length
-          ? `${formatNumber(photos.length)} ${photos.length === 1 ? "photo" : "photos"} in the loaded records. Each keeps its own licence.`
+          ? `${formatNumber(photos.length)} ${photos.length === 1 ? "photo" : "photos"} in the loaded records, at most 5 for each record. Each keeps its own licence.`
           : "No photo with an author and an open licence in the loaded records.";
       }
 
       async function loadRecords() {
         const token = searchToken;
         const species = current;
-        const target = species.records.length + species.batch;
-        searchRetry.hidden = true;
+        if (species.loading) return; // a double click would skip a page
         species.loading = true;
-        const withMap = mapAvailable();
+        searchRetry.hidden = true;
+        loadMore.hidden = true;
         try {
-          while (!species.done && species.records.length < target) {
+          while (!species.done && species.records.length < species.target) {
             searchStatus.textContent =
               `Loading records of ${species.name}… ${formatNumber(species.records.length)} so far.`;
             const page = await getJson(
@@ -611,15 +646,11 @@
             species.offset += PAGE_SIZE;
             species.done = !page || page.end_of_records || !page.results.length;
             renderLists();
-            if (withMap) {
-              await drawPoints(species.features, token);
-              if (token !== searchToken) return;
-              if (!species.fitted) fitMap(species.features);
-            }
+            mapRecords(species, token);
           }
           species.fitted = true;
           searchStatus.textContent =
-            `${species.closest ? "Closest local match: " : ""}${species.name}. ` +
+            `${species.note}${species.name}. ` +
             (species.total
               ? `${formatNumber(species.records.length)} of ${formatNumber(species.total)} records loaded.`
               : "GBIF has no records of it in Cape Verde.");
@@ -686,7 +717,8 @@
             features: [],
             total: 0,
             offset: 0,
-            batch: AUTO_LOAD,
+            loading: false,
+            target: AUTO_LOAD,
             done: false,
             fitted: false,
             shownRows: 0,
@@ -726,7 +758,8 @@
         renderLists();
       });
       loadMore.addEventListener("click", () => {
-        current.batch = PAGE_SIZE;
+        if (current.loading) return;
+        current.target = current.records.length + PAGE_SIZE;
         loadRecords();
       });
       window.addEventListener("popstate", () => {
