@@ -1,7 +1,7 @@
 """Tests for the public dashboard page served at /dashboard.
 
-The page is one static file. It reads two existing API routes: the occurrence
-GeoJSON for the map and the country stats panel. Like the homepage, it uses
+The page is one static file. It reads the occurrence GeoJSON for the map, the
+country stats, and, for a search, the records of one species. Like the homepage, it uses
 textContent and DOM nodes for upstream values so a species name cannot inject
 markup.
 """
@@ -32,7 +32,7 @@ def test_dashboard_has_named_regions_and_live_status(client):
     assert 'id="map" role="region" aria-label="Map of occurrence records in Cape Verde"' in html
     assert '<section class="panel" aria-labelledby="stats-heading">' in html
     assert '<nav aria-label="Site">' in html
-    assert html.count('role="status" aria-live="polite" aria-atomic="true"') == 2
+    assert html.count('role="status" aria-live="polite" aria-atomic="true"') == 3
     assert ":focus-visible { outline:" in html
 
 
@@ -73,7 +73,42 @@ def test_dashboard_stats_panel_reads_the_given_fields(client):
     assert '"Unavailable"' in html
 
 
-def test_dashboard_does_not_call_other_endpoints(client):
+def test_dashboard_search_reads_existing_routes(client):
     html = client.get("/dashboard").text
-    assert "/v1/occurrences?" not in html
-    assert "/dashboard" in client.get("/").text
+    assert '<form id="search-form" role="search">' in html
+    assert '<label for="q">' in html
+    assert "/v1/species/resolve?name=${encoded}" in html
+    assert "/v1/checklist?q=${encoded}&limit=50" in html
+    assert "/v1/occurrences?taxon_key=${species.key}&limit=${PAGE_SIZE}&offset=${species.offset}" in html
+    assert 'new URLSearchParams(location.search).get("q")' in html
+    assert 'addEventListener("popstate"' in html
+
+
+def test_dashboard_limits_how_much_it_loads_by_itself(client):
+    """The records route allows 20 requests a minute."""
+    html = client.get("/dashboard").text
+    assert "const PAGE_SIZE = 300;" in html
+    assert "const AUTO_LOAD = 1200;" in html
+    assert 'id="load-more"' in html
+
+
+def test_dashboard_explains_a_search_that_finds_nothing_or_fails(client):
+    html = client.get("/dashboard").text
+    assert "No species found." in html
+    assert "Too many requests. Wait a minute, then try again." in html
+    assert "could not all be loaded." in html
+    assert "A search does not change these numbers." in html
+
+
+def test_dashboard_shows_only_photos_that_it_can_credit(client):
+    html = client.get("/dashboard").text
+    assert "if (!license || !photo.creator || !/^https:\\/\\//.test(photo.url)) return [];" in html
+    assert "caption.append(`${photo.creator}, `, httpsLink(photo.license.url, photo.license.name));" in html
+    assert 'image.loading = "lazy";' in html
+
+
+def test_dashboard_adds_the_map_layer_once(client):
+    """Waiting for `load` on each search left the map on the old records."""
+    html = client.get("/dashboard").text
+    assert "map.loaded()" not in html
+    assert html.count("map.addLayer(") == 1

@@ -639,3 +639,31 @@ spans, because the library alone can take 30.
 **Test.** `tests/test_telemetry.py` checks the exact attributes, that a marker
 sent in the query, user agent or an exception never reaches a span, the
 parent links, each cache result and the shutdown limit.
+
+## 18. Species card and dashboard search
+
+**Problem.** A homepage search listed local records but said nothing about the
+species. The dashboard showed 300 records of any species, with no way to choose
+one.
+
+**Change.** The homepage shows a card from `/v1/species/resolve` above the local
+records. The dashboard has a search that loads the records of one species from
+`/v1/occurrences` and uses them for the map, a list and a photo grid. Both pages
+fall back to the first species in `/v1/checklist`, because GBIF knows scientific
+names only. Occurrence records have a new `photos` field with the author and
+licence of each photo. `media` is unchanged.
+
+**Credits.** A photo is not always under the licence of its record, or of the
+article that it illustrates. The card links a Wikipedia image to its page on
+Commons and leaves out files from elsewhere, which may not be free. The
+dashboard leaves out photos with no author or no Creative Commons licence.
+
+**Limits.** The dashboard loads 1,200 records by itself and more on request,
+because the route allows 20 requests a minute. Photos load from their own sites,
+which see the address of the visitor.
+
+**Map fix.** The page waited for the `load` event again when the map was busy,
+and that event fires once. The layer is now added once and only its data changes.
+
+**Test.** `tests/test_dashboard.py`, the homepage tests in `tests/test_routes.py`
+and the photo tests in `tests/test_normalizers.py`.

@@ -14,6 +14,10 @@ conservation sources. For example, search for *Asparagus squarrosus* on the
 The [dashboard](/dashboard) shows a map of species records and summary totals
 for Cabo Verde's biodiversity.
 
+Search for a species on the homepage to see its photo, names, conservation status
+and a short description. Search on the dashboard to map its records, list them and
+see their photos. Use the scientific name; some Portuguese names also work.
+
 ## Cabo Verde Biodiversidade Data API
 
 This is an open website and API for biodiversity information about **Cabo

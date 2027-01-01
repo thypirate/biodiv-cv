@@ -31,6 +31,7 @@
         display: grid;
         grid-template-columns: 320px minmax(0, 1fr);
         gap: 24px;
+        align-items: start;
         padding-bottom: 64px;
       }
       .panel {
@@ -97,8 +98,47 @@
         margin-top: 4px;
       }
       .dev a { color: var(--teal-dark); font-size: 0.9rem; }
+      [hidden] { display: none !important; }
+      .stack { display: grid; gap: 24px; align-content: start; min-width: 0; }
+      .panel a { color: var(--teal-dark); }
+      form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+      form label { flex: 1 1 100%; font-size: 0.85rem; color: var(--muted); }
+      input[type="search"] {
+        flex: 1 1 220px;
+        min-width: 0;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 1rem;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--ink);
+      }
+      .status:empty { min-height: 0; margin: 0; }
+      button.plain { background: none; color: var(--teal-dark); border: 1px solid var(--rule); }
+      button.plain:hover { background: var(--paper); }
+      .records { list-style: none; margin: 10px 0; padding: 0; }
+      .records li { padding: 8px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+      .records .meta { font-size: 0.9rem; color: var(--muted); }
+      .photos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 14px;
+        margin: 10px 0;
+      }
+      .photos figure { margin: 0; min-width: 0; }
+      .photos img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 6px;
+        background: var(--paper);
+      }
+      .photos figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
       @media (max-width: 820px) {
-        main { grid-template-columns: 1fr; }
+        main { grid-template-columns: minmax(0, 1fr); }
+        .stack { order: -1; }
         #map { height: 420px; }
       }
     </style>
@@ -119,6 +159,7 @@
     <main>
       <section class="panel" aria-labelledby="stats-heading">
         <h2 id="stats-heading">Country statistics</h2>
+        <p class="note">All species in Cape Verde. A search does not change these numbers.</p>
         <p class="status" id="stats-status" role="status" aria-live="polite" aria-atomic="true"></p>
         <button type="button" id="stats-retry" hidden>Try again</button>
 
@@ -146,8 +187,17 @@
         <p class="dev"><a href="/v1/occurrences/stats" target="_blank" rel="noopener">View JSON</a></p>
       </section>
 
+      <div class="stack">
       <section class="panel map-panel" aria-labelledby="map-heading">
         <h2 id="map-heading">Map of occurrence records</h2>
+        <form id="search-form" role="search">
+          <label for="q">Show one species (scientific name)</label>
+          <input id="q" name="q" type="search" placeholder="Caretta caretta" autocomplete="off" />
+          <button type="submit">Search</button>
+          <button type="button" class="plain" id="clear" hidden>Show all species</button>
+        </form>
+        <p class="status" id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" id="search-retry" hidden>Try again</button>
         <p class="note" id="map-note">
           Points are occurrence records with coordinates. Select a point for
           its name, year and source record.
@@ -162,6 +212,22 @@
           <a href="/v1/sources">the source list</a>.
         </p>
       </section>
+
+      <section class="panel" id="photos-panel" aria-labelledby="photos-heading" hidden>
+        <h2 id="photos-heading">Photos</h2>
+        <p class="note" id="photos-note"></p>
+        <div class="photos" id="photos"></div>
+        <button type="button" class="plain" id="photos-more" hidden>Show more photos</button>
+      </section>
+
+      <section class="panel" id="records-panel" aria-labelledby="records-heading" hidden>
+        <h2 id="records-heading">Records</h2>
+        <p class="note" id="records-note"></p>
+        <ol class="records" id="records"></ol>
+        <button type="button" class="plain" id="records-more" hidden>Show more records</button>
+        <button type="button" id="load-more" hidden>Load 300 more from GBIF</button>
+      </section>
+      </div>
     </main>
 
     <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
@@ -185,7 +251,30 @@
         layers: [{ id: "osm", type: "raster", source: "osm" }],
       };
 
+      const PAGE_SIZE = 300; // the most that the API returns at once
+      const AUTO_LOAD = 1200; // the route allows 20 requests a minute
+      const ROWS_STEP = 50;
+      const PHOTOS_STEP = 24;
+
+      const searchForm = document.getElementById("search-form");
+      const input = document.getElementById("q");
+      const clearButton = document.getElementById("clear");
+      const searchStatus = document.getElementById("search-status");
+      const searchRetry = document.getElementById("search-retry");
+      const photosPanel = document.getElementById("photos-panel");
+      const photosNote = document.getElementById("photos-note");
+      const photosGrid = document.getElementById("photos");
+      const photosMore = document.getElementById("photos-more");
+      const recordsPanel = document.getElementById("records-panel");
+      const recordsNote = document.getElementById("records-note");
+      const recordsList = document.getElementById("records");
+      const recordsMore = document.getElementById("records-more");
+      const loadMore = document.getElementById("load-more");
+
       let map = null;
+      let mapReady = null;
+      let searchToken = 0;
+      let current = null; // the species on screen, with its records
 
       function formatNumber(value) {
         return typeof value === "number" ? value.toLocaleString("en") : "–";
@@ -265,19 +354,34 @@
         return root;
       }
 
-      function showRecords(geojson) {
-        const features = geojson.features || [];
-        const total = geojson.total;
-        mapNote.textContent =
-          typeof total === "number"
-            ? `Showing ${features.length.toLocaleString("en")} of ${total.toLocaleString("en")} records. Records without coordinates are not mapped.`
-            : `Showing ${features.length.toLocaleString("en")} records. Records without coordinates are not mapped.`;
-
-        if (map.loaded()) {
-          map.getSource("occurrences").setData(geojson);
-        } else {
-          map.once("load", () => {
-            map.addSource("occurrences", { type: "geojson", data: geojson });
+      // The source and layer are added once. Later searches only replace the data.
+      function prepareMap() {
+        if (mapReady) return mapReady;
+        map = new maplibregl.Map({
+          container: "map",
+          style: MAP_STYLE,
+          center: [-23.9, 15.9],
+          zoom: 6,
+          minZoom: 4,
+          maxZoom: 12,
+        });
+        map.addControl(new maplibregl.NavigationControl(), "top-right");
+        map.on("click", "occurrences", event => {
+          const feature = event.features && event.features[0];
+          if (!feature) return;
+          new maplibregl.Popup()
+            .setLngLat(feature.geometry.coordinates)
+            .setDOMContent(popupContent(feature.properties || {}))
+            .addTo(map);
+        });
+        map.on("mouseenter", "occurrences", () => { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", "occurrences", () => { map.getCanvas().style.cursor = ""; });
+        mapReady = new Promise(resolve => {
+          map.once("style.load", () => {
+            map.addSource("occurrences", {
+              type: "geojson",
+              data: { type: "FeatureCollection", features: [] },
+            });
             map.addLayer({
               id: "occurrences",
               type: "circle",
@@ -290,59 +394,352 @@
                 "circle-stroke-color": "#fffdf7",
               },
             });
-            map.on("click", "occurrences", event => {
-              const feature = event.features && event.features[0];
-              if (!feature) return;
-              new maplibregl.Popup()
-                .setLngLat(feature.geometry.coordinates)
-                .setDOMContent(popupContent(feature.properties || {}))
-                .addTo(map);
-            });
-            map.on("mouseenter", "occurrences", () => {
-              map.getCanvas().style.cursor = "pointer";
-            });
-            map.on("mouseleave", "occurrences", () => {
-              map.getCanvas().style.cursor = "";
-            });
+            resolve();
           });
-        }
+        });
+        return mapReady;
       }
 
-      async function loadMap() {
-        mapRetry.hidden = true;
+      async function drawPoints(features, token) {
+        await prepareMap();
+        if (token !== searchToken) return;
+        map.getSource("occurrences").setData({ type: "FeatureCollection", features });
+      }
+
+      function fitMap(features) {
+        if (!map || !features.length) return;
+        const bounds = new maplibregl.LngLatBounds();
+        for (const feature of features) bounds.extend(feature.geometry.coordinates);
+        map.fitBounds(bounds, { padding: 40, maxZoom: 10, duration: 0 });
+      }
+
+      function mapAvailable() {
         if (typeof maplibregl === "undefined") {
           mapStatus.textContent = "The map library could not load. The country statistics still work.";
-          return;
+          return false;
         }
+        return true;
+      }
+
+      // The view without a search: the first 300 records of any species.
+      async function loadMap() {
+        const token = searchToken;
+        mapRetry.hidden = true;
+        if (!mapAvailable()) return;
         mapStatus.textContent = "Loading map records…";
         try {
           const response = await fetch("/v1/occurrences/geojson?limit=300");
           if (!response.ok) throw new Error();
           const geojson = await response.json();
-          if (!map) {
-            map = new maplibregl.Map({
-              container: "map",
-              style: MAP_STYLE,
-              center: [-23.9, 15.9],
-              zoom: 6,
-              minZoom: 4,
-              maxZoom: 12,
-            });
-            map.addControl(new maplibregl.NavigationControl(), "top-right");
-          }
-          showRecords(geojson);
+          if (token !== searchToken) return;
+          const features = geojson.features || [];
+          await drawPoints(features, token);
+          if (token !== searchToken) return;
+          const of = typeof geojson.total === "number" ? ` of ${formatNumber(geojson.total)}` : "";
+          mapNote.textContent =
+            `Showing ${formatNumber(features.length)}${of} records. Records without coordinates are not mapped.`;
           mapStatus.textContent = "";
         } catch (_) {
+          if (token !== searchToken) return;
           mapStatus.textContent = "The map records could not be loaded.";
           mapRetry.hidden = false;
         }
       }
 
+      async function getJson(url) {
+        const response = await fetch(url);
+        if (response.status === 404) return null;
+        if (!response.ok) {
+          const error = new Error();
+          error.status = response.status;
+          throw error;
+        }
+        return response.json();
+      }
+
+      // GBIF knows scientific names only. For a genus or a Portuguese name, use
+      // the first species that the local lists return.
+      async function findSpecies(query) {
+        const encoded = encodeURIComponent(query);
+        const match = query.length < 3 ? null : await getJson(`/v1/species/resolve?name=${encoded}`);
+        if (match) {
+          return { key: match.gbif_key, name: match.canonical_name || match.scientific_name };
+        }
+        const local = await getJson(`/v1/checklist?q=${encoded}&limit=50`);
+        const row = (local?.results || []).find(item => item.gbif_usage_key);
+        return row ? { key: row.gbif_usage_key, name: row.scientific_name, closest: true } : null;
+      }
+
+      function toFeature(record) {
+        return {
+          type: "Feature",
+          geometry: {
+            type: "Point",
+            coordinates: [record.coordinates.longitude, record.coordinates.latitude],
+          },
+          properties: {
+            scientific_name: record.scientific_name,
+            year: record.year,
+            locality: record.locality,
+            basis_of_record: record.basis_of_record,
+            gbif_species_key: record.gbif_species_key,
+            url: record.url,
+          },
+        };
+      }
+
+      function httpsLink(url, text) {
+        if (!/^https:\/\//.test(url || "")) return null;
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = text;
+        link.target = "_blank";
+        link.rel = "noopener";
+        return link;
+      }
+
+      // A short name for a Creative Commons address, or null for anything else.
+      function creativeCommons(license) {
+        const match = (license || "").match(
+          /^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/([a-z-]+)\/(\d\.\d)/
+        );
+        if (!match) return null;
+        const [address, kind, code, version] = match;
+        const name = kind === "licenses"
+          ? `CC ${code.toUpperCase()} ${version}`
+          : code === "zero" ? `CC0 ${version}` : "Public domain";
+        return { name, url: `${address.replace(/^http:/, "https:")}/` };
+      }
+
+      // Only photos that can be credited: https, a named author, an open licence.
+      function creditedPhotos(record) {
+        return (record.photos || []).flatMap(photo => {
+          const license = creativeCommons(photo.license);
+          if (!license || !photo.creator || !/^https:\/\//.test(photo.url)) return [];
+          return [{ ...photo, license, record }];
+        });
+      }
+
+      function photoFigure(photo) {
+        const figure = document.createElement("figure");
+        const image = document.createElement("img");
+        image.loading = "lazy";
+        // iNaturalist gives the address of the full-size file.
+        image.src = photo.url.startsWith("https://inaturalist-open-data.s3.amazonaws.com/")
+          ? photo.url.replace("/original.", "/medium.")
+          : photo.url;
+        image.alt = [photo.record.scientific_name || "Record", photo.record.year].filter(Boolean).join(", ");
+        image.addEventListener("error", () => figure.remove());
+        const caption = document.createElement("figcaption");
+        caption.append(`${photo.creator}, `, httpsLink(photo.license.url, photo.license.name));
+        const source = httpsLink(photo.record.url, "record");
+        if (source) caption.append(", ", source);
+        figure.append(image, caption);
+        return figure;
+      }
+
+      function formatDate(record) {
+        const date = (record.event_date || "").split("/").map(part => part.slice(0, 10)).join(" to ");
+        return date || (record.year ? String(record.year) : "Date not stated");
+      }
+
+      function recordRow(record) {
+        const row = document.createElement("li");
+        const title = document.createElement("strong");
+        title.textContent = formatDate(record);
+        row.append(title);
+        if (record.locality) row.append(` · ${record.locality}`);
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const facts = [
+          record.basis_of_record && record.basis_of_record.replaceAll("_", " ").toLowerCase(),
+          record.recorded_by && `recorded by ${record.recorded_by}`,
+          !record.coordinates && "not on the map",
+        ].filter(Boolean);
+        meta.textContent = facts.join(" · ");
+        const source = httpsLink(record.url, "Source record");
+        if (source) meta.append(facts.length ? " · " : "", source);
+        row.append(meta);
+        return row;
+      }
+
+      // Add only what is new, so the page does not jump while more records load.
+      function renderLists() {
+        const { records, photos, total } = current;
+        for (; current.shownRows < Math.min(current.rowLimit, records.length); current.shownRows++) {
+          recordsList.append(recordRow(records[current.shownRows]));
+        }
+        for (; current.shownPhotos < Math.min(current.photoLimit, photos.length); current.shownPhotos++) {
+          photosGrid.append(photoFigure(photos[current.shownPhotos]));
+        }
+        recordsPanel.hidden = !records.length;
+        photosPanel.hidden = !records.length;
+        recordsMore.hidden = current.shownRows >= records.length;
+        photosMore.hidden = current.shownPhotos >= photos.length;
+        loadMore.hidden = current.done || current.loading;
+        recordsNote.textContent =
+          `Listing ${formatNumber(current.shownRows)} of ${formatNumber(records.length)} loaded records. ` +
+          `GBIF has ${formatNumber(total)}.`;
+        photosNote.textContent = photos.length
+          ? `${formatNumber(photos.length)} ${photos.length === 1 ? "photo" : "photos"} in the loaded records. Each keeps its own licence.`
+          : "No photo with an author and an open licence in the loaded records.";
+      }
+
+      async function loadRecords() {
+        const token = searchToken;
+        const species = current;
+        const target = species.records.length + species.batch;
+        searchRetry.hidden = true;
+        species.loading = true;
+        const withMap = mapAvailable();
+        try {
+          while (!species.done && species.records.length < target) {
+            searchStatus.textContent =
+              `Loading records of ${species.name}… ${formatNumber(species.records.length)} so far.`;
+            const page = await getJson(
+              `/v1/occurrences?taxon_key=${species.key}&limit=${PAGE_SIZE}&offset=${species.offset}`
+            );
+            if (token !== searchToken) return;
+            const fresh = (page?.results || []).filter(record => !species.ids.has(record.id));
+            for (const record of fresh) {
+              species.ids.add(record.id);
+              species.records.push(record);
+              species.photos.push(...creditedPhotos(record));
+              if (record.coordinates) species.features.push(toFeature(record));
+            }
+            species.total = page?.total ?? species.records.length;
+            species.offset += PAGE_SIZE;
+            species.done = !page || page.end_of_records || !page.results.length;
+            renderLists();
+            if (withMap) {
+              await drawPoints(species.features, token);
+              if (token !== searchToken) return;
+              if (!species.fitted) fitMap(species.features);
+            }
+          }
+          species.fitted = true;
+          searchStatus.textContent =
+            `${species.closest ? "Closest local match: " : ""}${species.name}. ` +
+            (species.total
+              ? `${formatNumber(species.records.length)} of ${formatNumber(species.total)} records loaded.`
+              : "GBIF has no records of it in Cape Verde.");
+          mapNote.textContent =
+            `Showing ${formatNumber(species.features.length)} records of ${species.name}. ` +
+            "Records without coordinates are not mapped.";
+        } catch (error) {
+          if (token !== searchToken) return;
+          searchStatus.textContent = error.status === 429
+            ? "Too many requests. Wait a minute, then try again."
+            : `The records of ${species.name} could not all be loaded.`;
+          searchRetry.hidden = false;
+        } finally {
+          species.loading = false;
+          if (token === searchToken) renderLists();
+        }
+      }
+
+      function updateUrl(query, push) {
+        const next = query ? `${location.pathname}?q=${encodeURIComponent(query)}` : location.pathname;
+        if (next === location.pathname + location.search) return;
+        if (push) history.pushState(null, "", next);
+        else history.replaceState(null, "", next);
+      }
+
+      async function search(push = true) {
+        const token = ++searchToken;
+        const query = input.value.trim();
+        updateUrl(query, push);
+        current = null;
+        searchStatus.textContent = "";
+        searchRetry.hidden = true;
+        mapStatus.textContent = "";
+        mapNote.textContent = "";
+        mapRetry.hidden = true;
+        if (mapReady) drawPoints([], token); // no points of the last search
+        recordsPanel.hidden = true;
+        photosPanel.hidden = true;
+        recordsList.replaceChildren();
+        photosGrid.replaceChildren();
+        clearButton.hidden = !query;
+        document.querySelectorAll(".maplibregl-popup").forEach(popup => popup.remove());
+        if (!query) {
+          if (map) map.jumpTo({ center: [-23.9, 15.9], zoom: 6 });
+          loadMap();
+          return;
+        }
+        searchStatus.textContent = "Searching…";
+        try {
+          const species = await findSpecies(query);
+          if (token !== searchToken) return;
+          if (!species) {
+            searchStatus.textContent =
+              "No species found. Try the full scientific name, for example Caretta caretta.";
+            mapNote.textContent = "No records to show.";
+            if (mapAvailable()) await drawPoints([], token);
+            return;
+          }
+          current = {
+            ...species,
+            ids: new Set(),
+            records: [],
+            photos: [],
+            features: [],
+            total: 0,
+            offset: 0,
+            batch: AUTO_LOAD,
+            done: false,
+            fitted: false,
+            shownRows: 0,
+            shownPhotos: 0,
+            rowLimit: ROWS_STEP,
+            photoLimit: PHOTOS_STEP,
+          };
+          await loadRecords();
+        } catch (error) {
+          if (token !== searchToken) return;
+          searchStatus.textContent = error.status === 429
+            ? "Too many requests. Wait a minute, then try again."
+            : "The search failed. Please try again.";
+          searchRetry.hidden = false;
+        }
+      }
+
+      searchForm.addEventListener("submit", event => {
+        event.preventDefault();
+        search(true);
+      });
+      clearButton.addEventListener("click", () => {
+        input.value = "";
+        search(true);
+        input.focus();
+      });
+      searchRetry.addEventListener("click", () => {
+        if (current) loadRecords();
+        else search(false);
+      });
+      recordsMore.addEventListener("click", () => {
+        current.rowLimit += ROWS_STEP;
+        renderLists();
+      });
+      photosMore.addEventListener("click", () => {
+        current.photoLimit += PHOTOS_STEP;
+        renderLists();
+      });
+      loadMore.addEventListener("click", () => {
+        current.batch = PAGE_SIZE;
+        loadRecords();
+      });
+      window.addEventListener("popstate", () => {
+        input.value = new URLSearchParams(location.search).get("q") || "";
+        search(false);
+      });
+
       statsRetry.addEventListener("click", loadStats);
       mapRetry.addEventListener("click", loadMap);
 
+      input.value = new URLSearchParams(location.search).get("q") || "";
       loadStats();
-      loadMap();
+      search(false);
     </script>
   </body>
 </html>
