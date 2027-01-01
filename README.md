@@ -4,7 +4,11 @@ Search for a species to see its distribution, national legal status, and
 conservation sources. For example, search for *Asparagus squarrosus* on the
 [homepage](https://nosbiodiv.cv/).
 
-![Homepage search for Asparagus squarrosus](docs/homepage-search.png)
+![Homepage search for Asparagus squarrosus, with a species card and two local records](docs/homepage-search.png)
+
+*Plant photo: [Duarte Frade](https://commons.wikimedia.org/wiki/File:Asparagus_squarrosus_4440515.jpg),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Text in the card:
+[Wikipedia](https://en.wikipedia.org/wiki/Asparagus_squarrosus), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
 | Source | Published status | Page |
 | --- | --- | --- |
