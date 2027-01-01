@@ -11,6 +11,7 @@ from app.schemas import (
     Coordinates,
     NameMatch,
     Occurrence,
+    OccurrencePhoto,
     Species,
     Taxonomy,
 )
@@ -119,6 +120,19 @@ def _media(raw: dict[str, Any]) -> list[str]:
     ][:5]
 
 
+def _photos(raw: dict[str, Any]) -> list[OccurrencePhoto]:
+    return [
+        OccurrencePhoto(
+            url=m["identifier"],
+            creator=m.get("creator") or m.get("rightsHolder"),
+            license=m.get("license"),
+            page=m.get("references"),
+        )
+        for m in raw.get("media") or []
+        if m.get("identifier") and m.get("type") == "StillImage"
+    ][:5]
+
+
 def to_occurrence(raw: dict[str, Any]) -> Occurrence:
     lat, lon = raw.get("decimalLatitude"), raw.get("decimalLongitude")
     coords = (
@@ -146,6 +160,7 @@ def to_occurrence(raw: dict[str, Any]) -> Occurrence:
         recorded_by=raw.get("recordedBy"),
         license=raw.get("license"),
         media=_media(raw),
+        photos=_photos(raw),
         url=f"https://www.gbif.org/occurrence/{key}" if key else None,
         taxonomy=_taxonomy(raw),
     )

@@ -85,6 +85,44 @@ def test_gbif_occurrence_without_coordinates():
     assert occ.media == []
 
 
+def test_gbif_occurrence_photos_keep_their_credits():
+    photo = {
+        "type": "StillImage",
+        "identifier": "https://example.test/1.jpg",
+        "creator": "A. Silva",
+        "rightsHolder": "Someone else",
+        "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+        "references": "https://example.test/photos/1",
+    }
+    occ = gbif.to_occurrence(
+        {
+            "key": 1,
+            "media": [
+                photo,
+                {"type": "Sound", "identifier": "https://example.test/2.mp3"},
+                {"type": "StillImage", "license": "no address"},
+                {"type": "StillImage", "identifier": "https://example.test/3.jpg", "rightsHolder": "Museum"},
+            ],
+        }
+    )
+    assert [p.model_dump() for p in occ.photos] == [
+        {
+            "url": "https://example.test/1.jpg",
+            "creator": "A. Silva",
+            "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+            "page": "https://example.test/photos/1",
+        },
+        {"url": "https://example.test/3.jpg", "creator": "Museum", "license": None, "page": None},
+    ]
+    assert len(occ.media) == 3  # unchanged: every media address, sounds included
+
+
+def test_gbif_occurrence_has_at_most_five_photos():
+    media = [{"type": "StillImage", "identifier": f"https://example.test/{n}.jpg"} for n in range(7)]
+    assert len(gbif.to_occurrence({"key": 1, "media": media}).photos) == 5
+    assert gbif.to_occurrence({"key": 1}).photos == []
+
+
 def test_gbif_species_prefers_portuguese_then_english():
     species = gbif.to_species(GBIF_SPECIES)
     assert species.gbif_key == 2481518

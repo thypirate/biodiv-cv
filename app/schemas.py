@@ -176,6 +176,16 @@ class GeoJSONFeatureCollection(BaseModel):
     sources: list[str] = Field(default_factory=list)
 
 
+class OccurrencePhoto(BaseModel):
+    """A photo with what is needed to credit it. Its licence can differ from
+    the licence of the record."""
+
+    url: str
+    creator: str | None = Field(None, description="Who took the photo, or who holds the rights")
+    license: str | None = Field(None, description="Licence of the photo, as the source states it")
+    page: str | None = Field(None, description="Page of the photo at its publisher")
+
+
 class Occurrence(Linked):
     id: str
     source: Literal["gbif", "inaturalist", "obis"]
@@ -196,6 +206,10 @@ class Occurrence(Linked):
     recorded_by: str | None = None
     license: str | None = None
     media: list[str] = Field(default_factory=list)
+    photos: list[OccurrencePhoto] = Field(
+        default_factory=list,
+        description="Photos with their credits, at most 5. GBIF records only for now",
+    )
     url: str | None = None
     taxonomy: Taxonomy = Field(default_factory=Taxonomy)
 
