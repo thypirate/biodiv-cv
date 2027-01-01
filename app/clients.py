@@ -9,7 +9,7 @@ from typing import Any, TypeVar
 import httpx
 from fastapi import HTTPException
 
-from app import monitoring
+from app import monitoring, telemetry
 from app.config import settings
 
 log = logging.getLogger("cvbio.http")
@@ -77,10 +77,25 @@ async def get_json(
     Raises HTTPException(502/504) so a failing upstream surfaces as a clear
     gateway error rather than a 500.
     """
+    with telemetry.span(f"GET {source}", "client"):
+        telemetry.set_attribute("http.request.method", "GET")
+        telemetry.set_attribute("server.address", httpx.URL(url).host)
+        telemetry.set_attribute("cvbio.source", source)
+        return await _get_json(url, params=params, headers=headers, source=source)
+
+
+async def _get_json(
+    url: str,
+    *,
+    params: dict[str, Any] | None,
+    headers: dict[str, str] | None,
+    source: str,
+) -> Any:
     attempts = settings.http_retries + 1
     last_exc: Exception | None = None
 
     for attempt in range(attempts):
+        telemetry.set_attribute("cvbio.attempts", attempt + 1)
         try:
             response = await client().get(url, params=_clean(params), headers=headers)
         except httpx.TimeoutException as exc:
@@ -88,6 +103,7 @@ async def get_json(
         except httpx.HTTPError as exc:
             last_exc = exc
         else:
+            telemetry.set_attribute("http.response.status_code", response.status_code)
             if response.status_code == 404:
                 return None
             if response.status_code < 400:

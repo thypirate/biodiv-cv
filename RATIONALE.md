@@ -617,3 +617,25 @@ Planet pages is still fine.
 **Test.** `test_sources_lists_licences` checks that the source is gone.
 `test_protected_areas_geojson_uses_source_polygon` keeps the polygon branch
 covered with a patched row.
+
+## 17. Optional OpenTelemetry tracing
+
+**Problem.** `/health` counts events since the last restart. It cannot show why
+one request was slow, or which upstream it waited for.
+
+**Change.** `app/telemetry.py` sends traces over OTLP when
+`OTEL_EXPORTER_OTLP_ENDPOINT` is set. Three places create spans: the request
+middleware, `cached_redis` and `get_json`. Three GBIF calls had no source name
+and counted as `upstream` in `/health`; they now count as `GBIF`.
+
+**Why our own spans.** The automatic packages are in beta and record full URLs,
+user agents and peer addresses. They also add a trace header to upstream calls.
+Our spans hold a fixed list of attributes and no data about the caller.
+
+**Why it is safe.** With no endpoint, every hook does nothing. A setup error is
+logged and the API starts anyway. Shutdown waits 5 seconds at most for the last
+spans, because the library alone can take 30.
+
+**Test.** `tests/test_telemetry.py` checks the exact attributes, that a marker
+sent in the query, user agent or an exception never reaches a span, the
+parent links, each cache result and the shutdown limit.

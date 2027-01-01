@@ -13,7 +13,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
-from app import clients, database, monitoring
+from app import clients, database, monitoring, telemetry
 from app.config import settings
 from app.rate_limiter import limiter
 from app.redis_db import close_redis, init_redis
@@ -45,17 +45,21 @@ deprecation policy.
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.database = await database.open_database()
+    telemetry.setup()
     try:
-        await init_redis()
-        await clients.startup()
+        app.state.database = await database.open_database()
         try:
-            yield
+            await init_redis()
+            await clients.startup()
+            try:
+                yield
+            finally:
+                await clients.shutdown()
+                await close_redis()
         finally:
-            await clients.shutdown()
-            await close_redis()
+            await app.state.database.close()
     finally:
-        await app.state.database.close()
+        await telemetry.shutdown()
 
 
 def _handle_rate_limit(request: Request, exc: Exception) -> Response:
@@ -90,8 +94,38 @@ app.add_middleware(
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
+_HTTP_METHODS = {"GET", "HEAD", "POST", "PUT", "DELETE", "CONNECT", "OPTIONS", "TRACE", "PATCH"}
+
+
+def _record_response(request: Request, method: str, status: int) -> None:
+    """Describe the response on the server span. The route is known only after
+    routing, and the path of an unknown one is not recorded."""
+    route = getattr(request.scope.get("route"), "path", None) or "unmatched"
+    telemetry.rename(f"{method} {route}")
+    telemetry.set_attribute("http.route", route)
+    telemetry.set_attribute("http.response.status_code", status)
+
+
 @app.middleware("http")
 async def monitor_and_version(request: Request, call_next):
+    """Trace each non-health request; `_monitor_and_version` does the rest."""
+    if request.url.path == "/health":
+        return await _monitor_and_version(request, call_next)
+    method = request.method if request.method in _HTTP_METHODS else "_OTHER"
+    with telemetry.span(method, "server", headers=request.headers):
+        telemetry.set_attribute("http.request.method", method)
+        try:
+            response = await _monitor_and_version(request, call_next)
+        except Exception:
+            _record_response(request, method, 500)
+            raise
+        _record_response(request, method, response.status_code)
+        if response.status_code >= 500:
+            telemetry.mark_failed(str(response.status_code))
+        return response
+
+
+async def _monitor_and_version(request: Request, call_next):
     """Add the contract version header and count each non-health response.
 
     An unhandled exception is counted as a 5xx before it is re-raised, so the

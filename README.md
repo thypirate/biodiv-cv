@@ -298,6 +298,10 @@ errors, and failed calls to external sources.
 Hosting platforms use the same health check to confirm that the service is
 running. These checks are not included in request totals.
 
+The API can also send OpenTelemetry traces, which show where a request spent
+its time: the cache, an external source, or retries. Tracing is off unless
+`OTEL_EXPORTER_OTLP_ENDPOINT` is set.
+
 ## Repository layout
 
 - `app/` — website and API code

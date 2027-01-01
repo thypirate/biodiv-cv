@@ -176,14 +176,14 @@ async def species_detail(key: int) -> dict[str, Any] | None:
 
 @cached_redis(ttl=settings.cache_ttl_long)
 async def vernacular_names(key: int) -> list[str]:
-    data = await get_json(f"{BASE}/species/{key}/vernacularNames", params={"limit": 100})
+    data = await get_json(f"{BASE}/species/{key}/vernacularNames", params={"limit": 100}, source="GBIF")
     return _pick_vernacular((data or {}).get("results", []))[:8]
 
 
 @cached_redis(ttl=settings.cache_ttl_long)
 async def match_name(name: str) -> dict[str, Any] | None:
     """Fuzzy-match a scientific name to a GBIF backbone key."""
-    data = await get_json(f"{BASE}/species/match", params={"name": name, "strict": False})
+    data = await get_json(f"{BASE}/species/match", params={"name": name, "strict": False}, source="GBIF")
     if not data or not data.get("usageKey"):
         return None
     return data
@@ -191,7 +191,7 @@ async def match_name(name: str) -> dict[str, Any] | None:
 
 @cached_redis(ttl=settings.cache_ttl_long)
 async def iucn_category(key: int) -> ConservationStatus | None:
-    data = await get_json(f"{BASE}/species/{key}/iucnRedListCategory")
+    data = await get_json(f"{BASE}/species/{key}/iucnRedListCategory", source="GBIF")
     if not data or not data.get("category"):
         return None
     return ConservationStatus(

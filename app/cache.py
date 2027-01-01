@@ -12,6 +12,7 @@ from typing import Any
 from fastapi import HTTPException
 from fastapi.encoders import jsonable_encoder
 
+from app import telemetry
 from app.config import settings
 from app.redis_db import acquire_lock, get_cache, is_available, release_lock, set_cache
 
@@ -38,6 +39,21 @@ def _lock_ttl_seconds(timeout: float, retries: int) -> int:
 
 _LOCK_TTL_SECONDS = _lock_ttl_seconds(settings.http_timeout, settings.http_retries)
 _LOCK_POLL_SECONDS = 0.2
+
+
+# How each counter is named on a span. `writes` is not an outcome of a call.
+_RESULTS = {
+    "hits": "hit",
+    "fresh": "fresh",
+    "coalesced": "coalesced",
+    "fallbacks": "fallback",
+    "errors": "error",
+}
+
+
+def _count(outcome: str) -> None:
+    _redis_stats[outcome] += 1
+    telemetry.set_attribute("cvbio.cache.result", _RESULTS[outcome])
 
 
 def _key(prefix: str, args: tuple, kwargs: dict) -> str:
@@ -118,14 +134,14 @@ def cached_redis(ttl: int = 300):
 
     def decorator(func):
         prefix = f"{func.__module__}.{func.__qualname__}"
+        span_name = f"cache {func.__module__.rpartition('.')[2]}.{func.__name__}"
 
-        @wraps(func)
-        async def wrapper(*args, **kwargs):
+        async def cached_call(*args, **kwargs):
             key = _key(prefix, args, kwargs)
             while True:
                 fresh, value = await _read(key, ttl)
                 if fresh:
-                    _redis_stats["hits"] += 1
+                    _count("hits")
                     return value
 
                 flight = _flights.get(key)
@@ -137,7 +153,7 @@ def cached_redis(ttl: int = 300):
                     if flight.cancelled():
                         continue  # the caller of the upstream was cancelled; try again
                     raise
-                _redis_stats["coalesced"] += 1
+                _count("coalesced")
                 return result
 
             stale = value
@@ -153,7 +169,7 @@ def cached_redis(ttl: int = 300):
                     await asyncio.sleep(_LOCK_POLL_SECONDS)
                     fresh, cached = await _read(key, ttl)
                     if fresh:
-                        _redis_stats["coalesced"] += 1
+                        _count("coalesced")
                         flight.set_result(cached)
                         return cached
 
@@ -166,15 +182,15 @@ def cached_redis(ttl: int = 300):
                         isinstance(exc, HTTPException) and exc.status_code in (502, 504)
                     )
                     if upstream_failed and stale is not None:
-                        _redis_stats["fallbacks"] += 1
+                        _count("fallbacks")
                         flight.set_result(stale)
                         return stale
-                    _redis_stats["errors"] += 1
+                    _count("errors")
                     flight.set_exception(exc)
                     flight.exception()  # no waiter may read it; do not log a warning
                     raise
 
-                _redis_stats["fresh"] += 1
+                _count("fresh")
                 payload = json.dumps({"t": time.time(), "v": jsonable_encoder(result)})
                 if await set_cache(key, payload, _retention(ttl)):
                     _redis_stats["writes"] += 1
@@ -187,6 +203,11 @@ def cached_redis(ttl: int = 300):
                     await release_lock(lock_key, token)
                 finally:
                     _flights.pop(key, None)
+
+        @wraps(func)
+        async def wrapper(*args, **kwargs):
+            with telemetry.span(span_name):
+                return await cached_call(*args, **kwargs)
 
         return wrapper
 
