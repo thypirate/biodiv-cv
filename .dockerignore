@@ -13,3 +13,7 @@ Dockerfile
 .dockerignore
 db/*.sqlite3
 db/__pycache__/
+
+# Private agent notes
+handoff.md
+handoff-archive/

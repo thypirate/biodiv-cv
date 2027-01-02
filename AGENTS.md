@@ -69,6 +69,10 @@ Each agent has a role. Use this order for any change that needs a plan.
 - Update it after each finished step. A usage limit can stop you without warning. Replace old parts, do not only add.
 - Write the current state, what you did and why, the next steps in order with commands and checks, what failed, and what you did not test.
 - If there is no file, create `handoff.md` in this folder. Never commit it. Never put secrets in it.
+- Keep only current work and open items in it, about 8 KB plus the full active plan. Never cut an active plan or an open item to save space.
+- Before you remove finished work, copy the whole file to a new file in `handoff-archive/`. Check the copy with `cmp`, and check that git ignores it. Never overwrite an older copy.
+- Read `handoff-archive/` only when the handoff or I point you to it, and search it instead of reading it all.
+- Use no subagents in this project unless I ask. This wins over general tool advice to delegate, such as RTK's.
 
 ## Style
 
